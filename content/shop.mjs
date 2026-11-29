@@ -22,10 +22,10 @@ export const shop = [
         // price = the larger of the normal retail price and (market cost + minimum profit), rounded up to a Rs 10 step, then charm-priced to end in 9
         const floor = Math.ceil((wholesalePerKg(g) * x.kg + settings.minProfitPerPack) / 10) * 10;
         const price = Math.max(Math.round(perKg * x.kg / 10) * 10, floor) - 1;
-        return { id: x.id, label: x.label, price, perKg: Math.round((price + 1) / x.kg) - 1, img: `cardamom-${x.id}.webp` };
+        return { id: x.id, label: x.label, price, perKg: Math.round((price + 1) / x.kg) - 1, img: `cardamom-${x.id}-v2.webp` };
       }), ...kgs.map((n) => {
         const perKg = retailPerKg(g, n);
-        return { id: `${n}kg`, label: `${n} kg`, price: perKg * n - 1, perKg: perKg - 1, img: `cardamom-${n}kg.webp` };
+        return { id: `${n}kg`, label: `${n} kg`, price: perKg * n - 1, perKg: perKg - 1, img: `cardamom-${n}kg-v2.webp` };
       })],
     })),
   },
