@@ -14,13 +14,13 @@ import {
 function validFrom() { return new Date().toISOString().slice(0, 10); }
 function validUntil() { const d = new Date(); d.setUTCDate(d.getUTCDate() + 2); return d.toISOString().slice(0, 10); }
 function shopLd() {
-  const g0 = shop[0];
   const offers = [];
-  for (const g of g0.grades) for (const v of g.variants) {
-    if (!['25g', '50g', '100g', '500g', '1kg'].includes(v.id)) continue;
+  for (const prod of [shop[0], shop[2]]) for (const g of prod.grades) for (const v of g.variants) {
+    if (!['25g', '50g', '100g', '250g', '500g', '1kg'].includes(v.id)) continue;
+    const pepper = prod.id === 'black-pepper';
     offers.push({
-      '@type': 'Product', name: `Senvora green cardamom ${g.sub || g.label}, ${v.label} pouch`,
-      description: `Whole green cardamom (elaichi) pods, ${g.label} ${g.sub || ''}, from Idukki, Kerala. ${v.label} pack.`.replace(/\s+/g, ' '),
+      '@type': 'Product', name: pepper ? `Senvora black pepper, ${v.label} pouch` : `Senvora green cardamom ${g.sub || g.label}, ${v.label} pouch`,
+      description: (pepper ? `Whole black peppercorns, sourced from Kerala. ${v.label} pack.` : `Whole green cardamom (elaichi) pods, ${g.label} ${g.sub || ''}, from Idukki, Kerala. ${v.label} pack.`).replace(/\s+/g, ' '),
       brand: { '@type': 'Brand', name: site.name }, category: 'Spices',
       image: absUrl(`assets/packs/${v.img}`),
       offers: { '@type': 'Offer', priceCurrency: 'INR', price: String(v.price), availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', priceValidUntil: validUntil(), validFrom: validFrom(), url: absUrl('products/'), seller: { '@id': `${site.url}/#organization` } },
@@ -55,32 +55,20 @@ function homeMain(ctx) {
   return `
     <div id="top"></div>
     <canvas class="float-pod" data-float-pod data-frames="${href(ctx, 'assets/pod/f')}" data-count="62" width="560" height="273" aria-hidden="true"></canvas>
-    <section class="hero" aria-labelledby="hero-title" data-pod="0.78,0.52,340,-4,0" data-pod-m="0.74,0.87,300,-4,0">
-      <div class="hero-bg">
-        <picture>
-          <source media="(max-width: 720px)" srcset="${ugc('hero-m-750.webp')}" />
-          <img src="${ugc('hero-1600.webp')}" srcset="${ugc('hero-900.webp')} 900w, ${ugc('hero-1600.webp')} 1600w" sizes="70vw" alt="A sack full of fresh green cardamom pods from Idukki, Kerala" width="1600" height="900" fetchpriority="high" decoding="async" />
-        </picture>
-        <a class="price-chip" href="${href(ctx, 'products/green-cardamom-price-list/')}" aria-label="See today's cardamom price list">
-          <span>Fresh green cardamom · 7mm</span>
-          <b>₹${heroPrice}<small>/kg</small></b>
-          <em>Updated ${updatedLabel}</em>
-        </a>
-      </div>
-      <div class="hero-haze"></div>
-      <div class="hero-copy reveal">
+    <section class="range-hero" aria-labelledby="hero-title" data-pod="0.78,0.52,340,-4,0" data-pod-m="0.74,0.87,300,-4,0">
+      <a class="range-banner" href="${href(ctx, 'products/')}" aria-label="Shop the Senvora Spices range">
+        <img src="${href(ctx, 'assets/range-banner-1672.webp')}" srcset="${href(ctx, 'assets/range-banner-900.webp')} 900w, ${href(ctx, 'assets/range-banner-1672.webp')} 1672w" sizes="(max-width: 1400px) 100vw, 1400px" alt="Senvora Spices range: black pepper, green cardamom and tea powder pouches. Small pod, big difference." width="1672" height="941" fetchpriority="high" decoding="async" />
+      </a>
+      <div class="range-copy">
         <p class="eyebrow">Buy cardamom (elaichi) · Idukki, Kerala</p>
         <h1 id="hero-title">Pure Cardamom.<br /><em>Rooted in Idukki.</em></h1>
-        <p class="hero-lede">Green cardamom (elaichi) grown on our own farm in Idukki, Kerala. Order 25 g to 10 kg packs on WhatsApp, or ask for wholesale and export rates.</p>
+        <p class="hero-lede">Green cardamom (elaichi) grown on our own farm in Idukki, Kerala, plus black pepper and tea powder. Add packs to your cart and order on WhatsApp, or ask for wholesale and export rates.</p>
         <p class="hero-markets">Supplying buyers across <a href="${href(ctx, 'india/')}">India</a> and importers in the <a href="${href(ctx, 'markets/uae/')}">UAE</a>, <a href="${href(ctx, 'markets/saudi-arabia/')}">Saudi Arabia</a>, <a href="${href(ctx, 'markets/qatar/')}">Qatar</a> and the <a href="${href(ctx, 'markets/')}">Gulf</a>.</p>
         <div class="hero-actions">
-          <a class="solid-button" href="${href(ctx, 'products/')}">Shop cardamom <span aria-hidden="true">↗</span></a>
-          <a class="text-button" href="${waHello}" target="_blank" rel="noopener" data-track="whatsapp"><span class="phone-dot">✦</span> Order on WhatsApp</a>
+          <a class="solid-button" href="${href(ctx, 'products/')}">Shop our range <span aria-hidden="true">↗</span></a>
+          <a class="text-button" href="${href(ctx, 'products/green-cardamom-price-list/')}">Cardamom price today: ₹${heroPrice}/kg <span aria-hidden="true">→</span></a>
         </div>
-        <div class="hero-proof"><span>Grown on our own farm</span><i></i><span>Carefully selected</span><i></i><span>Export-ready quality</span></div>
       </div>
-      <div class="hero-origin"><span class="origin-pin"></span><span>Idukki, Kerala<br />India</span></div>
-      <div class="hero-bottom-line"></div>
     </section>
 
     <section class="intro-section" id="story" aria-labelledby="story-title" data-pod="0.5,0.62,230,10,1">
@@ -341,7 +329,7 @@ function productsIndexMain(ctx) {
   <section class="inner-hero compact">
     ${breadcrumbs(ctx, [{ name: 'Products' }])}
     <h1 class="page-title">Shop <em>Senvora Spices.</em></h1>
-    <p class="page-lede">Choose a weight and order on WhatsApp. Retail packs from Idukki, Kerala.</p>
+    <p class="page-lede">Add packs to your cart and place your order on WhatsApp. Green cardamom from Idukki, plus black pepper and tea powder.</p>
   </section>
   <div class="content-wrap">
     <div class="shop-grid">${shop.map((p) => orderPanel(ctx, p)).join('')}</div>
@@ -350,9 +338,9 @@ function productsIndexMain(ctx) {
       <h2 class="h2-small">How ordering works</h2>
       <ol class="how-steps">
         <li><strong>Choose</strong><span>Pick the grade, weight and quantity.</span></li>
-        <li><strong>Send</strong><span>Tap Order on WhatsApp. Your message is filled in for you.</span></li>
-        <li><strong>Confirm</strong><span>We confirm today\u2019s price, availability and delivery.</span></li>
-        <li><strong>Receive</strong><span>Payment and dispatch are agreed with you on WhatsApp.</span></li>
+        <li><strong>Add to cart</strong><span>Add as many packs as you like, then open your cart.</span></li>
+        <li><strong>Place order</strong><span>Add your name, city and PIN code, then tap Place Order. Your order message opens in WhatsApp, filled in for you.</span></li>
+        <li><strong>Confirm</strong><span>We confirm price, availability, delivery and payment with you on WhatsApp.</span></li>
       </ol>
       <ul class="trust-row"><li>Direct from Idukki, Kerala</li><li>Size-wise daily prices</li><li>Sample on request</li></ul>
     </section>
@@ -390,7 +378,7 @@ function productSpecPage(ctx, prod, { crumb, rows, faq, links }) {
         ${specTable(rows)}
       </aside>
     </div>
-    <p class="price-updated">Prices updated ${priceUpdated}.</p>
+    <p class="price-updated">${prod.id === 'black-pepper' ? 'Prices follow the public market rate and can change.' : `Prices updated ${priceUpdated}.`}</p>
     <p class="shop-more">${links}</p>
     <section>
       <h2 class="h2-small">Frequently asked questions</h2>
@@ -400,9 +388,9 @@ function productSpecPage(ctx, prod, { crumb, rows, faq, links }) {
 }
 
 const teaFaq = [
-  { q: 'Do you sell tea powder in retail and wholesale?', a: 'Yes. Choose a retail pack above and order on WhatsApp, or message us for wholesale quantities.' },
+  { q: 'Do you sell tea powder in retail and wholesale?', a: 'Yes. Choose a retail pack above and add it to your cart, or message us for wholesale quantities.' },
   { q: 'Can I order tea powder with green cardamom?', a: 'Yes. Many customers order both for chai. See our {link:products/green-cardamom/|green cardamom}.' },
-  { q: 'How do I order?', a: 'Pick the weight and quantity, tap Order on WhatsApp, and send the message. We confirm availability, delivery and payment on WhatsApp.' },
+  { q: 'How do I order?', a: 'Pick the weight and quantity, tap Add to cart, then open your cart and tap Place Order. We confirm availability, delivery and payment on WhatsApp.' },
 ];
 
 function teaMain(ctx) {
@@ -410,6 +398,23 @@ function teaMain(ctx) {
     crumb: 'Tea powder',
     rows: [['Product', 'Tea powder'], ['Retail packs', '250 g, 500 g, 1 kg'], ['Wholesale', 'On request'], ['Order', 'WhatsApp']],
     faq: teaFaq,
+    links: 'Wholesale quantities? <a href="' + waHello + '" target="_blank" rel="noopener">WhatsApp us</a> · {link:products/|All products}',
+  });
+}
+
+const pepperFaq = [
+  { q: 'Where does your black pepper come from?', a: 'Our black pepper is sourced from Kerala, India, and packed by Senvora Spices. Our green cardamom is grown on our own farm in Idukki.' },
+  { q: 'Do you sell whole peppercorns or ground pepper?', a: 'We sell whole black peppercorns. Whole pepper keeps its aroma and heat far longer than ready-ground powder, so grind it fresh when you cook.' },
+  { q: 'Which pack sizes are available?', a: '100 g, 250 g, 500 g and 1 kg pouches. Message us on WhatsApp for larger quantities.' },
+  { q: 'Can I order pepper together with cardamom?', a: 'Yes. Add both to your cart and place one order. See our {link:products/green-cardamom/|green cardamom}.' },
+  { q: 'How do I order?', a: 'Pick the weight and quantity, tap Add to cart, then open your cart and tap Place Order. We confirm availability, delivery and payment on WhatsApp.' },
+];
+
+function pepperMain(ctx) {
+  return productSpecPage(ctx, shop[2], {
+    crumb: 'Black pepper',
+    rows: [['Product', 'Whole black peppercorns'], ['Sourced from', 'Kerala, India'], ['Retail packs', '100 g, 250 g, 500 g, 1 kg'], ['Wholesale', 'On request'], ['Order', 'Cart, then WhatsApp']],
+    faq: pepperFaq,
     links: 'Wholesale quantities? <a href="' + waHello + '" target="_blank" rel="noopener">WhatsApp us</a> · {link:products/|All products}',
   });
 }
@@ -774,6 +779,7 @@ export function englishPages() {
     render: greenMain,
   });
   add({ path: 'products/green-cardamom-price-list/', alternates: { en: 'products/green-cardamom-price-list/', ar: 'ar/green-cardamom-price/' }, alt: 'ar/green-cardamom-price/', title: 'Cardamom Price Today: Elaichi Rate per Kg', description: 'Cardamom price today: green elaichi rate per kg by size and grade (8 mm, 7 mm, 6 mm). Retail and wholesale from Idukki, following the Spices Board auction.', crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Price list' }], faq: priceFaq, jsonld: priceLd, render: priceListMain });
+  add({ path: 'products/black-pepper/', title: 'Black Pepper: Whole Peppercorns from Kerala', description: 'Buy whole black pepper (kali mirch) from Kerala in 100 g, 250 g, 500 g and 1 kg pouches. Add to cart and order on WhatsApp.', keywords: ['black pepper', 'kali mirch', 'Kerala black pepper', 'buy black pepper online'], crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Black pepper' }], faq: pepperFaq, render: pepperMain });
   add({ path: 'products/tea-powder/', title: 'Tea Powder: Wholesale and Retail', description: 'Tea powder from Senvora Spices for wholesale and retail buyers, supplied alongside green cardamom from Idukki, Kerala. Request a quote.', crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Tea powder' }], faq: teaFaq, render: teaMain });
   add({ path: 'products/cardamom-seeds/', title: 'Cardamom Seeds from Idukki, Kerala', description: 'Selected cardamom seeds from Idukki, Kerala for aroma-led food and beverage applications. Availability and specification confirmed on enquiry.', crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Cardamom seeds' }], faq: seedsFaq, render: seedsMain });
   { const g = { ...guidePage, crumbs: [{ name: 'Green cardamom guide' }] }; add({ path: g.path, alternates: { en: g.path, ar: `ar/${g.path}` }, alt: `ar/${g.path}`, title: g.metaTitle, description: g.metaDescription, crumbs: g.crumbs, faq: g.faq, render: (ctx) => indiaMain(ctx, g) }); }

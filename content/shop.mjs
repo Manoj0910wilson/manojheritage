@@ -5,6 +5,10 @@ export const priceUpdated = updatedLabel;
 const smalls = [{ id: '25g', label: '25 g', kg: 0.025 }, { id: '50g', label: '50 g', kg: 0.05 }, { id: '100g', label: '100 g', kg: 0.1 }, { id: '500g', label: '500 g', kg: 0.5 }];
 const kgs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
+// Black pepper: retail price per kg follows the public market retail rate (about Rs 900/kg). Change PEPPER_PER_KG to reprice every pack.
+export const PEPPER_PER_KG = 900;
+const pepperPacks = [{ id: '100g', label: '100 g', kg: 0.1, mult: 1.1 }, { id: '250g', label: '250 g', kg: 0.25, mult: 1.02 }, { id: '500g', label: '500 g', kg: 0.5, mult: 1 }, { id: '1kg', label: '1 kg', kg: 1, mult: 1 }];
+
 export const shop = [
   {
     id: 'green-cardamom',
@@ -41,6 +45,19 @@ export const shop = [
         { id: '500g', label: '500 g', price: 329, perKg: 659, img: 'tea-500g.webp' },
         { id: '1kg', label: '1 kg', price: 639, perKg: 639, img: 'tea-1kg.webp' },
       ],
+    }],
+  },
+  {
+    id: 'black-pepper',
+    name: 'Black Pepper',
+    short: 'Whole black peppercorns, sourced from Kerala. Choose a weight.',
+    link: 'products/black-pepper/',
+    alt: 'Senvora Spices black pepper pouch',
+    grades: [{
+      id: 'pepper', label: '', variants: pepperPacks.map((x) => {
+        const price = Math.round(PEPPER_PER_KG * x.kg * x.mult / 10) * 10 - 1;
+        return { id: x.id, label: x.label, price, perKg: Math.round((price + 1) / x.kg) - 1, img: `pepper-${x.id}-v2.webp` };
+      }),
     }],
   },
 ];

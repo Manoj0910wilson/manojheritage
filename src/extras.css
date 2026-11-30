@@ -725,3 +725,19 @@ h2 { line-height: 1.12; }
   .cart-left .op-error { color: #ffb4a8; }
   .cart-row { grid-template-columns: 1fr 1fr; }
 }
+
+/* ---------- Home: range banner hero ---------- */
+.range-hero { background: var(--ivory); padding: 96px clamp(16px, 4vw, 48px) 8px; }
+.range-banner { display: block; max-width: 1400px; margin: 0 auto; border-radius: 24px; overflow: hidden; box-shadow: 0 18px 50px rgba(19,33,25,.18); line-height: 0; }
+.range-banner img { width: 100%; height: auto; display: block; transition: transform .6s ease; }
+.range-banner:hover img { transform: scale(1.015); }
+.range-copy { max-width: 1400px; margin: 0 auto; padding: 36px 8px 28px; display: grid; gap: 14px; }
+.range-copy h1 { margin: 0; font-family: var(--serif); font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05; color: var(--leaf); font-weight: 600; }
+.range-copy h1 em { color: var(--gold-em); }
+.range-copy .hero-lede, .range-copy .hero-markets { max-width: 760px; margin: 0; }
+.range-copy .hero-actions { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+@media (max-width: 720px) {
+  .range-hero { padding: 76px 12px 4px; }
+  .range-banner { border-radius: 16px; }
+  .range-copy { padding: 24px 6px 20px; }
+}
