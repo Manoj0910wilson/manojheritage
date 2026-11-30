@@ -648,7 +648,7 @@ export const articles = [
     readTime: '4 min read',
     title: 'Cardamom substitute and pod-to-powder conversion',
     metaTitle: 'Cardamom Substitute and Pod to Powder Conversion',
-    summary: 'Quick answer: about 8 whole green pods equal 1 teaspoon of ground cardamom. If you have none, a pinch of cinnamon with a little ginger or nutmeg is the closest simple swap.',
+    summary: 'Quick answer: about 8 green pods equal 1 teaspoon of ground cardamom. With none, a pinch of cinnamon and a little ginger or nutmeg is the closest swap.',
     faq: [
       { q: 'How much ground cardamom equals one pod?', a: 'As a rough guide, one green pod gives about 1/8 teaspoon of ground cardamom, so 8 pods is about 1 teaspoon. Freshly ground seeds are stronger than shop-bought powder, so start with less.' },
       { q: 'What can I use instead of cardamom?', a: 'The closest simple swap is a pinch of cinnamon with a little ginger or nutmeg. None of them tastes the same, so add a small amount and adjust.' },
