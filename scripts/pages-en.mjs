@@ -71,6 +71,18 @@ function homeMain(ctx) {
       </div>
     </section>
 
+    <section class="range-strip" id="shop-range" aria-labelledby="range-strip-title">
+      <div class="range-strip-head"><h2 id="range-strip-title">Shop the range</h2><a class="arrow-link" href="${href(ctx, 'products/')}">All products <span>↗</span></a></div>
+      <div class="range-strip-grid">
+        ${[shop[0], shop[2], shop[1]].map((p) => {
+          const vs = p.grades.flatMap((g) => g.variants);
+          const from = Math.min(...vs.map((v) => v.price));
+          const pic = (vs.find((v) => v.id === '250g') || vs[0]).img;
+          return `<a class="shop-tile" href="${href(ctx, p.link)}"><img src="${href(ctx, 'assets/packs/' + pic)}" alt="${esc(p.alt)}" width="400" height="400" loading="lazy" decoding="async" /><span class="shop-tile-body"><strong>${p.name}</strong><span>${p.short}</span><em>From ₹${from.toLocaleString('en-IN')}</em></span><span class="shop-tile-cta">Choose pack <span aria-hidden="true">→</span></span></a>`;
+        }).join('')}
+      </div>
+    </section>
+
     <section class="intro-section" id="story" aria-labelledby="story-title" data-pod="0.5,0.62,230,10,1">
       <div class="section-kicker">01 / The farm</div>
       <div class="intro-grid">

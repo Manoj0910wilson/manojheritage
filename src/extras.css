@@ -741,3 +741,26 @@ h2 { line-height: 1.12; }
   .range-banner { border-radius: 16px; }
   .range-copy { padding: 24px 6px 20px; }
 }
+
+/* ---------- Home: shop the range strip ---------- */
+.range-strip { background: var(--ivory); padding: 8px clamp(16px, 4vw, 48px) 56px; }
+.range-strip-head, .range-strip-grid { max-width: 1400px; margin: 0 auto; }
+.range-strip-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 8px 20px; }
+.range-strip-head h2 { margin: 0; font-family: var(--serif); font-size: clamp(26px, 3vw, 36px); color: var(--leaf); }
+.range-strip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.shop-tile { display: flex; flex-direction: column; background: #fff; border-radius: 20px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 8px 28px rgba(19,33,25,.10); transition: transform .25s ease, box-shadow .25s ease; }
+.shop-tile:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(19,33,25,.16); }
+.shop-tile img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; background: #dbe4d2; display: block; }
+.shop-tile-body { display: grid; gap: 6px; padding: 18px 20px 6px; font-size: 15px; line-height: 1.45; }
+.shop-tile-body strong { font-family: var(--serif); font-size: 22px; color: var(--leaf); }
+.shop-tile-body em { font-style: normal; font-weight: 700; color: var(--leaf); }
+.shop-tile-cta { padding: 8px 20px 20px; font-weight: 600; color: var(--leaf); }
+@media (max-width: 860px) {
+  .range-strip-grid { grid-template-columns: 1fr; gap: 14px; }
+  .shop-tile { display: grid; grid-template-columns: 112px 1fr; grid-template-rows: auto auto; align-items: center; column-gap: 14px; padding: 12px; border-radius: 16px; }
+  .shop-tile img { grid-row: 1 / 3; width: 112px; height: 112px; aspect-ratio: auto; border-radius: 12px; }
+  .shop-tile-body { padding: 0; align-self: end; gap: 2px; }
+  .shop-tile-body strong { font-size: 19px; }
+  .shop-tile-body > span { display: none; }
+  .shop-tile-cta { padding: 0; align-self: start; font-size: 14px; }
+}
