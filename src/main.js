@@ -402,3 +402,17 @@ document.querySelectorAll('[data-cflow]').forEach((root) => {
   stage.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); });
   show(0);
 });
+
+
+/* ---------- Home: spice switcher for the look-inside section ---------- */
+document.querySelectorAll('[data-ex-tab]').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const key = tab.dataset.exTab;
+    document.querySelectorAll('[data-ex-tab]').forEach((t) => {
+      const on = t === tab;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-ex-set]').forEach((el) => { el.hidden = el.dataset.exSet !== key; });
+  });
+});

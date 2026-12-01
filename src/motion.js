@@ -144,14 +144,14 @@ export function initFloatingPod() {
 /* ---------------- Exploded product view ---------------- */
 export function initExplode() {
   const track = document.querySelector('[data-explode-track]');
-  const stage = document.querySelector('[data-explode-stage]');
-  if (!track || !stage) return;
+  const stages = [...document.querySelectorAll('[data-explode-stage]')];
+  if (!track || !stages.length) return;
   const update = () => {
     const r = track.getBoundingClientRect();
     const range = Math.max(1, track.offsetHeight - window.innerHeight);
     const raw = clamp(-r.top / range);
     const p = reduced() ? 1 : smooth(clamp(raw / 0.78));
-    stage.style.setProperty('--p', p.toFixed(4));
+    stages.forEach((st) => st.style.setProperty('--p', p.toFixed(4)));
   };
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);

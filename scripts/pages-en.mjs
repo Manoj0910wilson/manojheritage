@@ -120,14 +120,21 @@ function homeMain(ctx) {
 
     <section class="explode" id="products" data-explode aria-labelledby="explode-title">
       <div class="explode-head">
-        <div class="section-kicker">02 / The cardamom</div>
-        <h2 id="explode-title">Inside a<br /><em>cardamom pod.</em></h2>
-        <p>Keep scrolling and the pod opens up: the whole pod, the pod split open, and the seeds that carry the aroma.</p>
+        <div class="section-kicker">02 / Look inside</div>
+        <h2 id="explode-title">Look inside<br /><em>our spices.</em></h2>
+        <div class="explode-tabs" role="group" aria-label="Choose a spice">
+          <button type="button" class="explode-tab is-active" data-ex-tab="cardamom" aria-pressed="true">Green cardamom</button>
+          <button type="button" class="explode-tab" data-ex-tab="pepper" aria-pressed="false">Black pepper</button>
+          <button type="button" class="explode-tab" data-ex-tab="tea" aria-pressed="false">Tea powder</button>
+        </div>
+        <p data-ex-set="cardamom">Keep scrolling and the pod opens up: the whole pod, the pod split open, and the seeds that carry the aroma.</p>
+        <p data-ex-set="pepper" hidden>Keep scrolling: whole peppercorns, crushed pepper and freshly ground pepper.</p>
+        <p data-ex-set="tea" hidden>Keep scrolling: the fresh leaf, the dried leaf and the finished tea powder.</p>
       </div>
       <div class="explode-track" data-explode-track>
         <div class="explode-sticky">
           <div class="explode-glow"></div>
-          <div class="explode-stage" data-explode-stage>
+          <div class="explode-stage" data-explode-stage data-ex-set="cardamom">
             <div class="ex ex-seeds"><img src="${stage('seeds.webp')}" alt="Cardamom seeds" width="380" height="237" loading="lazy" decoding="async" /></div>
             <img class="ex ex-seed es1" src="${stage('seed-1.webp')}" alt="" width="184" height="114" loading="lazy" />
             <img class="ex ex-seed es2" src="${stage('seed-1.webp')}" alt="" width="184" height="114" loading="lazy" />
@@ -138,14 +145,43 @@ function homeMain(ctx) {
             <span class="ex-label ex-label-open">02 · Inside the pod</span>
             <span class="ex-label ex-label-seeds">03 · The seeds</span>
           </div>
+          <div class="explode-stage" data-explode-stage data-ex-set="pepper" hidden>
+            <div class="ex ex-seeds"><img src="${stage('pepper-ground.webp')}" alt="A mound of freshly ground black pepper" width="391" height="312" loading="lazy" decoding="async" /></div>
+            <img class="ex ex-seed es1" src="${stage('pepper-seed.webp')}" alt="" width="184" height="186" loading="lazy" />
+            <img class="ex ex-seed es2" src="${stage('pepper-seed.webp')}" alt="" width="184" height="186" loading="lazy" />
+            <img class="ex ex-seed es3" src="${stage('pepper-seed.webp')}" alt="" width="184" height="186" loading="lazy" />
+            <div class="ex ex-open"><img src="${stage('pepper-crushed.webp')}" alt="Crushed black pepper" width="399" height="317" loading="lazy" decoding="async" /></div>
+            <div class="ex ex-whole"><img src="${stage('pepper-whole.webp')}" alt="A cluster of whole black peppercorns" width="395" height="336" loading="lazy" decoding="async" /></div>
+            <span class="ex-label ex-label-whole">01 · Whole peppercorns</span>
+            <span class="ex-label ex-label-open">02 · Crushed</span>
+            <span class="ex-label ex-label-seeds">03 · Freshly ground</span>
+          </div>
+          <div class="explode-stage" data-explode-stage data-ex-set="tea" hidden>
+            <div class="ex ex-seeds"><img src="${stage('tea-powder.webp')}" alt="A mound of dark tea powder" width="391" height="312" loading="lazy" decoding="async" /></div>
+            <div class="ex ex-open"><img src="${stage('tea-dried.webp')}" alt="Dried black tea leaves" width="399" height="317" loading="lazy" decoding="async" /></div>
+            <div class="ex ex-whole"><img src="${stage('tea-leaf.webp')}" alt="A fresh tea leaf and bud" width="395" height="336" loading="lazy" decoding="async" /></div>
+            <span class="ex-label ex-label-whole">01 · Fresh leaf</span>
+            <span class="ex-label ex-label-open">02 · Dried leaf</span>
+            <span class="ex-label ex-label-seeds">03 · Tea powder</span>
+          </div>
         </div>
       </div>
-      <div class="stage-cards">
+      <div class="stage-cards" data-ex-set="cardamom">
         <article class="info-card"><span class="card-index">01 · WHOLE POD</span><h3>What buyers judge first</h3><p>Colour, size, aroma and cleanliness are what we select for, and what we invite you to check against your own specification in a sample.</p></article>
         <article class="info-card"><span class="card-index">02 · INSIDE THE POD</span><h3>Where the aroma lives</h3><p>The husk protects small dark seeds until the pod is opened, which is why whole pods hold their fragrance well in storage and transit.</p></article>
         <article class="info-card"><span class="card-index">03 · THE SEEDS</span><h3>Where it is used</h3><p>Arabic coffee, tea and karak, sweets and desserts, rice dishes and spice blends. <a class="arrow-link" href="${href(ctx, 'journal/cardamom-in-arabic-coffee/')}">Cardamom in Arabic coffee <span>↗</span></a></p></article>
       </div>
-      <div class="detail-strip">
+      <div class="stage-cards" data-ex-set="pepper" hidden>
+        <article class="info-card"><span class="card-index">01 · WHOLE PEPPERCORNS</span><h3>Sourced from Kerala</h3><p>We sell whole black peppercorns. Look for dark, firm, wrinkled berries of fairly even size and a sharp aroma when crushed.</p></article>
+        <article class="info-card"><span class="card-index">02 · CRUSHED</span><h3>Crack it fresh</h3><p>Crushing whole pepper just before cooking releases its aroma and heat. A mortar or a coarse grinder does the job.</p></article>
+        <article class="info-card"><span class="card-index">03 · FRESHLY GROUND</span><h3>Grind as you cook</h3><p>Ground pepper fades faster than whole berries, so keep them whole and grind what you need. <a class="arrow-link" href="${href(ctx, 'journal/whole-vs-ground-black-pepper-how-to-buy-and-store/')}">Whole vs ground pepper <span>↗</span></a></p></article>
+      </div>
+      <div class="stage-cards" data-ex-set="tea" hidden>
+        <article class="info-card"><span class="card-index">01 · FRESH LEAF</span><h3>Where tea begins</h3><p>Black tea starts as a fresh green leaf and bud picked from the tea plant.</p></article>
+        <article class="info-card"><span class="card-index">02 · DRIED LEAF</span><h3>Withered, rolled, dried</h3><p>The leaf is withered, rolled and dried, which turns it dark and gives black tea its strong flavour.</p></article>
+        <article class="info-card"><span class="card-index">03 · TEA POWDER</span><h3>Ready for daily chai</h3><p>Our tea powder is made for strong, everyday chai. Wholesale on request. <a class="arrow-link" href="${href(ctx, 'products/tea-powder/')}">Tea powder <span>↗</span></a></p></article>
+      </div>
+      <div class="detail-strip" data-ex-set="cardamom">
         <dl>
           <div><dt>Origin</dt><dd>Idukki, Kerala</dd></div>
           <div><dt>Source</dt><dd>Our own farm, Idukki</dd></div>

@@ -763,3 +763,15 @@ h2 { line-height: 1.12; }
 .cflow-caption > span { font-size: 15px; color: var(--muted); }
 .cflow-caption .solid-button { margin-top: 8px; }
 @media (prefers-reduced-motion: reduce) { .cflow-item { transition: none; } }
+
+/* ---------- Look-inside spice switcher ---------- */
+.explode-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 22px; }
+.explode-tab { height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(23,60,43,.4); background: transparent; color: var(--leaf); font: 600 15px var(--sans, inherit); cursor: pointer; }
+.explode-tab:hover { background: rgba(23,60,43,.07); }
+.explode-tab.is-active { background: var(--leaf); color: var(--ivory); border-color: var(--leaf); }
+[data-ex-set][hidden] { display: none !important; }
+
+/* Pepper and tea cutouts carry transparent padding so the drop shadow is not clipped */
+.explode-stage[data-ex-set="pepper"] .ex:not(.ex-seed) img,
+.explode-stage[data-ex-set="tea"] .ex:not(.ex-seed) img { width: 150%; max-width: none; margin: -6% -25% -14%; }
+.explode-stage[data-ex-set="pepper"] .ex-whole img { filter: none; }
