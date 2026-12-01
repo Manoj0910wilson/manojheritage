@@ -374,3 +374,31 @@ document.querySelectorAll('[data-order]').forEach((panel) => {
   document.addEventListener('click', () => closeAll());
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
 })();
+
+
+/* ---------- Home: 3D coverflow ---------- */
+document.querySelectorAll('[data-cflow]').forEach((root) => {
+  const items = [...root.querySelectorAll('[data-cf-item]')];
+  const caps = [...root.querySelectorAll('[data-cf-caption]')];
+  const n = items.length;
+  let cur = 0;
+  const show = (i) => {
+    cur = ((i % n) + n) % n;
+    items.forEach((el, k) => {
+      let off = k - cur;
+      if (off > n / 2) off -= n;
+      if (off < -n / 2) off += n;
+      el.dataset.pos = String(off);
+      el.setAttribute('tabindex', off === 0 ? '0' : '-1');
+    });
+    caps.forEach((el, k) => { el.hidden = k !== cur; });
+  };
+  items.forEach((el, k) => el.addEventListener('click', (e) => { if (k !== cur) { e.preventDefault(); show(k); } }));
+  root.querySelector('[data-cf-prev]').addEventListener('click', () => show(cur - 1));
+  root.querySelector('[data-cf-next]').addEventListener('click', () => show(cur + 1));
+  let x0 = null;
+  const stage = root.querySelector('.cflow-stage');
+  stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); });
+  show(0);
+});

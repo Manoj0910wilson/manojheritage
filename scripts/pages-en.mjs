@@ -71,15 +71,29 @@ function homeMain(ctx) {
       </div>
     </section>
 
-    <section class="range-strip" id="shop-range" aria-labelledby="range-strip-title">
-      <div class="range-strip-head"><h2 id="range-strip-title">Shop the range</h2><a class="arrow-link" href="${href(ctx, 'products/')}">All products <span>↗</span></a></div>
-      <div class="range-strip-grid">
-        ${[shop[0], shop[2], shop[1]].map((p) => {
+    <section class="cflow" id="shop-range" aria-labelledby="cflow-title" data-cflow>
+      <div class="cflow-head">
+        <div class="section-kicker">The range</div>
+        <h2 id="cflow-title">Discover <em>what is inside.</em></h2>
+      </div>
+      <div class="cflow-stage">
+        ${[shop[0], shop[2], shop[1]].map((p, n) => {
           const vs = p.grades.flatMap((g) => g.variants);
-          const from = Math.min(...vs.map((v) => v.price));
           const pic = (vs.find((v) => v.id === '250g') || vs[0]).img;
-          return `<a class="shop-tile" href="${href(ctx, p.link)}"><img src="${href(ctx, 'assets/packs/' + pic)}" alt="${esc(p.alt)}" width="400" height="400" loading="lazy" decoding="async" /><span class="shop-tile-body"><strong>${p.name}</strong><span>${p.short}</span><em>From ₹${from.toLocaleString('en-IN')}</em></span><span class="shop-tile-cta">Choose pack <span aria-hidden="true">→</span></span></a>`;
+          return `<a class="cflow-item" data-cf-item href="${href(ctx, p.link)}" data-pos="${n === 0 ? 0 : n === 1 ? 1 : -1}" aria-label="${esc(p.name)}"><img src="${href(ctx, 'assets/packs/' + pic)}" alt="${esc(p.alt)}" width="400" height="400" ${n === 0 ? '' : 'loading="lazy" '}decoding="async" /></a>`;
         }).join('')}
+      </div>
+      <div class="cflow-controls">
+        <button type="button" class="cflow-arrow" data-cf-prev aria-label="Previous product">‹</button>
+        <div class="cflow-captions">
+          ${[shop[0], shop[2], shop[1]].map((p, n) => {
+            const vs = p.grades.flatMap((g) => g.variants);
+            const from = Math.min(...vs.map((v) => v.price));
+            const line = { 'green-cardamom': 'From our own farm in Idukki, Kerala', 'black-pepper': 'Whole peppercorns, sourced from Kerala', 'tea-powder': 'Premium tea powder for daily chai' }[p.id];
+            return `<div class="cflow-caption" data-cf-caption${n === 0 ? '' : ' hidden'}><strong>${p.name}</strong><span>${line} · From ₹${from.toLocaleString('en-IN')}</span><a class="solid-button" href="${href(ctx, p.link)}">Shop ${p.name.toLowerCase()} <span aria-hidden="true">↗</span></a></div>`;
+          }).join('')}
+        </div>
+        <button type="button" class="cflow-arrow" data-cf-next aria-label="Next product">›</button>
       </div>
     </section>
 
@@ -106,8 +120,8 @@ function homeMain(ctx) {
 
     <section class="explode" id="products" data-explode aria-labelledby="explode-title">
       <div class="explode-head">
-        <div class="section-kicker">02 / The product</div>
-        <h2 id="explode-title">Discover<br /><em>what is inside.</em></h2>
+        <div class="section-kicker">02 / The cardamom</div>
+        <h2 id="explode-title">Inside a<br /><em>cardamom pod.</em></h2>
         <p>Keep scrolling and the pod opens up: the whole pod, the pod split open, and the seeds that carry the aroma.</p>
       </div>
       <div class="explode-track" data-explode-track>
