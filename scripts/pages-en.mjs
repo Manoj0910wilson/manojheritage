@@ -415,7 +415,7 @@ function pepperMain(ctx) {
     crumb: 'Black pepper',
     rows: [['Product', 'Whole black peppercorns'], ['Sourced from', 'Kerala, India'], ['Retail packs', '100 g, 250 g, 500 g, 1 kg'], ['Wholesale', 'On request'], ['Order', 'Cart, then WhatsApp']],
     faq: pepperFaq,
-    links: 'Wholesale quantities? <a href="' + waHello + '" target="_blank" rel="noopener">WhatsApp us</a> · {link:products/|All products}',
+    links: 'Wholesale quantities? <a href="' + waHello + '" target="_blank" rel="noopener">WhatsApp us</a> · {link:journal/black-pepper-price-per-kg-india-what-decides-it/|what decides pepper price} · {link:journal/whole-vs-ground-black-pepper-how-to-buy-and-store/|whole vs ground pepper} · {link:products/|All products}',
   });
 }
 
