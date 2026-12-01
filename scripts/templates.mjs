@@ -169,7 +169,7 @@ function footer(ctx) {
       </div>
     </div>
     ${social}
-    <div class="footer-bottom"><span>© ${year} Senvora Spices. All rights reserved.</span><span>Idukki, Kerala, India</span></div>
+    <div class="footer-bottom"><span>© ${year} Senvora Spices. All rights reserved.</span><span>Udyam Registration No. UDYAM-TN-02-0531426</span><span>Idukki, Kerala, India</span></div>
   </footer>`;
 }
 
@@ -328,6 +328,7 @@ export function organizationLd() {
     description: 'Senvora Spices sources premium green cardamom from Idukki, Kerala, India for buyers in India and importers in the Gulf.',
     email: site.email,
     telephone: site.phoneTel,
+    identifier: { '@type': 'PropertyValue', propertyID: 'Udyam Registration Number', value: 'UDYAM-TN-02-0531426' },
     areaServed: [{ '@type': 'Country', name: 'India' }, ...markets.map((m) => ({ '@type': 'Country', name: m.name }))],
     knowsAbout: ['Green cardamom', 'Elaichi', 'Idukki cardamom', 'Cardamom grading', 'Cardamom export', 'Cardamom for Arabic coffee', 'Kerala spices'],
     contactPoint: [{
