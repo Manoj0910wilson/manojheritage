@@ -5,8 +5,12 @@
 import { readFileSync } from 'node:fs';
 
 export const settings = {
-  retailMargin: 0.15,      // retail packs (1-10 kg): 15% over the market-based price
-  wholesaleMargin: 0.00,   // wholesale (wholesaleMinKg and above) is priced at the market-based rate, ~Rs 50-100 under comparable Idukki sellers
+  retailMargin: 0.25,      // retail packs (1-10 kg): 25% over the cost (or market-based price, whichever is higher)
+  wholesaleMargin: 0.06,   // wholesale (wholesaleMinKg and above): 6% over the cost (or market-based price, whichever is higher)
+  // Your real buying cost per kg. 8 mm is the confirmed retail-shop rate (Dec 2026). The other grades are
+  // ESTIMATES scaled from 8 mm by their grade multiplier: replace them with the real quoted rates.
+  buyCostPerKg: { '8mm': 3900 },
+  buyCostRefGrade: '8mm',
   wholesaleMinKg: 25,
   minProfitPerPack: 50,    // every retail pack must earn at least this many rupees over the market-based cost
   smoothDays: 3,           // average the last N auction days so the price does not jump daily
@@ -30,11 +34,18 @@ const data = JSON.parse(readFileSync(new URL('./prices-data.json', import.meta.u
 const hist = [...(data.history || [])].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, settings.smoothDays);
 export const basisAvg = hist.reduce((s, h) => s + h.avg, 0) / Math.max(1, hist.length);
 
+export const costPerKg = (g) => {
+  const c = settings.buyCostPerKg || {};
+  if (c[g.id]) return c[g.id];
+  const ref = grades.find((x) => x.id === settings.buyCostRefGrade);
+  return ref && c[ref.id] ? c[ref.id] * (g.mult / ref.mult) : 0;
+};
+const baseCost = (g) => Math.max(basisAvg * g.mult, costPerKg(g));
 const round = (n) => Math.round(n / settings.roundTo) * settings.roundTo;
 const tierOff = (kg) => settings.tiers.filter((t) => kg >= t.fromKg).pop().off;
 
-export const retailPerKg = (g, kg = 1) => round(basisAvg * g.mult * (1 + settings.retailMargin) * (1 - tierOff(kg)));
-export const wholesalePerKg = (g) => round(basisAvg * g.mult * (1 + settings.wholesaleMargin));
+export const retailPerKg = (g, kg = 1) => round(baseCost(g) * (1 + settings.retailMargin) * (1 - tierOff(kg)));
+export const wholesalePerKg = (g) => round(baseCost(g) * (1 + settings.wholesaleMargin));
 
 const d = new Date((data.updated || data.auctionDate) + 'T00:00:00Z');
 export const updatedLabel = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
