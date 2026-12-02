@@ -1,8 +1,8 @@
 // Retail shop data. Prices come from content/pricing.mjs (auction-linked, margin applied).
-import { grades, defaultGradeId, retailPerKg, wholesalePerKg, settings, updatedLabel } from './pricing.mjs';
+import { grades, defaultGradeId, retailPerKg, wholesalePerKg, costPackPrice, settings, updatedLabel } from './pricing.mjs';
 
 export const priceUpdated = updatedLabel;
-const smalls = [{ id: '25g', label: '25 g', kg: 0.025 }, { id: '50g', label: '50 g', kg: 0.05 }, { id: '100g', label: '100 g', kg: 0.1 }, { id: '500g', label: '500 g', kg: 0.5 }];
+const smalls = [{ id: '25g', label: '25 g', kg: 0.025 }, { id: '50g', label: '50 g', kg: 0.05 }, { id: '100g', label: '100 g', kg: 0.1 }, { id: '250g', label: '250 g', kg: 0.25 }, { id: '500g', label: '500 g', kg: 0.5 }];
 const kgs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 // Black pepper: retail price per kg follows the public market retail rate (about Rs 900/kg). Change PEPPER_PER_KG to reprice every pack.
@@ -25,11 +25,11 @@ export const shop = [
         const perKg = retailPerKg(g, x.kg);
         // price = the larger of the normal retail price and (market cost + minimum profit), rounded up to a Rs 10 step, then charm-priced to end in 9
         const floor = Math.ceil((wholesalePerKg(g) * x.kg + settings.minProfitPerPack) / 10) * 10;
-        const price = Math.max(Math.round(perKg * x.kg / 10) * 10, floor) - 1;
-        return { id: x.id, label: x.label, price, perKg: Math.round((price + 1) / x.kg) - 1, img: `cardamom-${x.id}-v2.webp` };
+        const price = costPackPrice(g, x.kg) ?? Math.max(Math.round(perKg * x.kg / 10) * 10, floor) - 1;
+        return { id: x.id, label: x.label, price, perKg: Math.round((price + 1) / x.kg) - 1, img: `cardamom-${x.id === '250g' ? '500g' : x.id}-v2.webp` };
       }), ...kgs.map((n) => {
         const perKg = retailPerKg(g, n);
-        return { id: `${n}kg`, label: `${n} kg`, price: perKg * n - 1, perKg: perKg - 1, img: `cardamom-${n}kg-v2.webp` };
+        return { id: `${n}kg`, label: `${n} kg`, price: (costPackPrice(g, n) ?? perKg * n - 1), perKg: perKg - 1, img: `cardamom-${n}kg-v2.webp` };
       })],
     })),
   },

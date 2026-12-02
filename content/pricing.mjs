@@ -9,7 +9,7 @@ export const settings = {
   wholesaleMargin: 0.00,   // wholesale (wholesaleMinKg and above) is priced at the market-based rate
   // Grades bought at a known real cost: priced as cost plus these margins, never below the market-based price.
   // Add other grades here when you have their real buying rate.
-  costBased: { '8mm': { cost: 3900, retail: 0.085, wholesale: 0.06 } },
+  costBased: { '8mm': { cost: 3900, wholesale: 0.06, profit: { upTo100g: 50, g250: 125, g500: 250, perKgAbove: 500 } } },
   minProfitPerPack: 50,    // every retail pack must earn at least this many rupees over the market-based cost
   smoothDays: 3,           // average the last N auction days so the price does not jump daily
   roundTo: 10,             // round prices to the nearest Rs 10
@@ -38,7 +38,11 @@ const market = (g) => basisAvg * g.mult;
 const round = (n) => Math.round(n / settings.roundTo) * settings.roundTo;
 const tierOff = (kg) => settings.tiers.filter((t) => kg >= t.fromKg).pop().off;
 
-export const retailPerKg = (g, kg = 1) => round(Math.max(market(g), costPerKg(g)) * (1 + (cb(g) ? cb(g).retail : settings.retailMargin)) * (1 - tierOff(kg)));
+// Fixed rupee profit per retail pack for cost-based grades: up to 100 g, 250 g, 500 g, then a per-kg profit from 1 kg up.
+const packProfit = (g, kg) => { const p = cb(g).profit; return kg <= 0.1 ? p.upTo100g : kg <= 0.25 ? p.g250 : kg <= 0.5 ? p.g500 : p.perKgAbove * kg; };
+// Pack price = real cost + fixed profit, rounded up to a Rs 10 step, charm-priced to end in 9. Returns null for grades that are not cost-based.
+export const costPackPrice = (g, kg) => (cb(g) ? Math.ceil((cb(g).cost * kg + packProfit(g, kg)) / 10) * 10 - 1 : null);
+export const retailPerKg = (g, kg = 1) => cb(g) ? Math.round((cb(g).cost * kg + packProfit(g, kg)) / kg / 10) * 10 : round(Math.max(market(g), costPerKg(g)) * (1 + settings.retailMargin) * (1 - tierOff(kg)));
 export const wholesalePerKg = (g) => round(Math.max(market(g), costPerKg(g)) * (1 + (cb(g) ? cb(g).wholesale : settings.wholesaleMargin)));
 
 const d = new Date((data.updated || data.auctionDate) + 'T00:00:00Z');
