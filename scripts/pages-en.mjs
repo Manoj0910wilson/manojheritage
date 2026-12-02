@@ -461,7 +461,7 @@ function teaMain(ctx) {
     crumb: 'Tea powder',
     rows: [['Product', 'Tea powder'], ['Retail packs', '250 g, 500 g, 1 kg'], ['Wholesale', 'On request'], ['Order', 'WhatsApp']],
     faq: teaFaq,
-    links: 'Wholesale quantities? <a href="' + waHello + '" target="_blank" rel="noopener">WhatsApp us</a> · {link:products/|All products}',
+    links: 'Wholesale quantities? <a href="' + waHello + '" target="_blank" rel="noopener">WhatsApp us</a> · {link:journal/how-to-make-strong-masala-chai-tea-powder-cardamom/|how to make strong masala chai} · {link:journal/ctc-tea-powder-how-to-choose-and-store/|CTC tea powder: how to choose and store} · {link:products/|All products}',
   });
 }
 
