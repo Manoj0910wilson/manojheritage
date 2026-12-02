@@ -9,7 +9,7 @@ export const settings = {
   wholesaleMargin: 0.00,   // wholesale (wholesaleMinKg and above) is priced at the market-based rate
   // Grades bought at a known real cost: priced as cost plus these margins, never below the market-based price.
   // Add other grades here when you have their real buying rate.
-  costBased: { '8mm': { cost: 3900, retail: 0.25, wholesale: 0.06 } },
+  costBased: { '8mm': { cost: 3900, retail: 0.233, wholesale: 0.06 } },
   minProfitPerPack: 50,    // every retail pack must earn at least this many rupees over the market-based cost
   smoothDays: 3,           // average the last N auction days so the price does not jump daily
   roundTo: 10,             // round prices to the nearest Rs 10
