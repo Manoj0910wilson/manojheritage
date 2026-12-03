@@ -21,6 +21,7 @@ export function festiveHome(ctx) {
           <div class="fest-actions">
             <a class="fest-btn fest-btn-solid" href="${href(ctx, 'products/')}">Shop the range</a>
             <a class="fest-btn fest-btn-line" href="${href(ctx, 'journal/how-to-make-strong-masala-chai-tea-powder-cardamom/')}">Winter chai guide</a>
+            <a class="fest-btn fest-btn-line" href="${href(ctx, 'journal/cardamom-in-christmas-baking-plum-cake-cookies/')}">Christmas baking guide</a>
           </div>
         </div>
         <div class="fest-globe-wrap">
