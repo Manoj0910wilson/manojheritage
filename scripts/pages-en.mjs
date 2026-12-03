@@ -555,6 +555,14 @@ function seedsMain(ctx) {
         <p>Whole pods protect the seeds, so aroma lasts longer in storage, and size and colour are easy to check by eye. Seeds save the step of removing the husk, which suits blenders who want only the kernel. Because seeds lose fragrance faster once out of the pod, they are best bought in quantities you can use within a reasonable time. Our note on {link:journal/cardamom-pods-vs-seeds-vs-powder/|pods vs seeds vs powder} compares the forms in more detail.</p>
         <h2>Where cardamom seeds are used</h2>
         <p>Seeds are used in spice and masala blends, bakery and sweet recipes, beverage mixes, rice and meat dishes, and in coffee and tea preparations where the husk is not wanted. Aroma, cleanliness and dryness matter most, so tell us how you will use them and we can advise on the right form.</p>
+        <h2>Seeds, pods and powder at a glance</h2>
+        <div class="cmp-wrap"><table class="cmp-table"><thead><tr><th>Form</th><th>Aroma in storage</th><th>Easy to inspect</th><th>Best for</th></tr></thead><tbody>
+          <tr><td>Whole pods</td><td>Longest, the husk protects the seeds</td><td>Yes, size and colour show at a glance</td><td>Chai, coffee blends, gifting, resale</td></tr>
+          <tr><td>Seeds</td><td>Shorter once out of the pod</td><td>Less, check dryness and cleanliness</td><td>Blends, bakery, mixes where husk is not wanted</td></tr>
+          <tr><td>Ground</td><td>Shortest, fades quickly</td><td>No</td><td>Immediate use only</td></tr>
+        </tbody></table></div>
+        <h2>What to tell us when you enquire</h2>
+        <ul><li>What you will make with the seeds, such as a masala blend, a bakery recipe or a beverage mix.</li><li>How much you need, and whether it is a one-time or regular order.</li><li>Where it needs to be delivered, in India or abroad.</li><li>Any packing size you prefer. See {link:shipping-and-returns/|shipping and returns} for how we send, and {link:export/|our export process} for overseas orders.</li></ul>
         <h2>Origin: Idukki, Kerala</h2>
         <p>Our cardamom comes from Idukki in the Western Ghats, a cool, humid, shaded region long known for green cardamom. You can read more in our {link:green-cardamom-guide/|complete green cardamom guide} and in why {link:journal/why-idukki-cardamom-has-a-character-of-its-own/|Idukki cardamom has a character of its own}.</p>
         <h2>Storage and handling</h2>
@@ -598,6 +606,10 @@ function marketsIndexMain(ctx) {
         <span class="arrow-link">View market <span>↗</span></span>
       </a>`).join('')}
     </div>
+    <section>
+      <h2 class="h2-small">Read in Arabic</h2>
+      <div class="chip-row"><a href="${href(ctx, 'ar/')}" hreflang="ar" lang="ar">الصفحة الرئيسية</a><a href="${href(ctx, 'ar/green-cardamom-guide/')}" hreflang="ar" lang="ar">دليل الهيل الأخضر</a>${markets.filter((m) => Object.hasOwn(marketsAr, m.slug)).map((m) => `<a href="${href(ctx, `ar/markets/${m.slug}/`)}" hreflang="ar" lang="ar">${m.ar}</a>`).join('')}</div>
+    </section>
     <section class="prose">
       <h2>Why the Gulf</h2>
       <p>Across the Arabian Peninsula, cardamom is part of daily hospitality, from the cup of Arabic coffee offered to every guest to the sweets served at celebrations. That steady, culture-driven demand makes the region one of the world’s most important markets for green cardamom, and aroma is what buyers care about most.</p>

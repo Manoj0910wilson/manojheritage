@@ -781,3 +781,7 @@ h2 { line-height: 1.12; }
 
 .byline { margin: 0 0 22px; font-size: 14px; color: var(--muted, #4a574f); }
 .byline a { color: inherit; text-decoration: underline; }
+.cmp-wrap { overflow-x: auto; margin: 10px 0 22px; }
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
+.cmp-table th, .cmp-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cmp-table th { font-weight: 700; color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
