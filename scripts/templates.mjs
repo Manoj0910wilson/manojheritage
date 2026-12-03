@@ -146,6 +146,16 @@ function footer(ctx) {
         <a href="${href(ctx, 'journal/cardamom-in-arabic-coffee/')}">Cardamom in Arabic coffee</a>
         <a href="${href(ctx, 'journal/how-to-import-cardamom-from-india/')}">How to import from India</a>
         <a href="${href(ctx, 'journal/building-clearer-conversations-across-the-supply-chain/')}">Clear supply-chain talks</a>
+        <a href="${href(ctx, 'journal/how-long-does-green-cardamom-last/')}">How long cardamom lasts</a>
+        <a href="${href(ctx, 'journal/cardamom-packing-for-export-what-to-specify/')}">Packing for export</a>
+
+        <h3 class="footer-sub">Pepper and tea</h3>
+        <a href="${href(ctx, 'products/black-pepper/')}">Black pepper</a>
+        <a href="${href(ctx, 'products/tea-powder/')}">Tea powder</a>
+        <a href="${href(ctx, 'journal/black-pepper-price-per-kg-india-what-decides-it/')}">What decides pepper price</a>
+        <a href="${href(ctx, 'journal/whole-vs-ground-black-pepper-how-to-buy-and-store/')}">Whole vs ground pepper</a>
+        <a href="${href(ctx, 'journal/how-to-make-strong-masala-chai-tea-powder-cardamom/')}">Strong masala chai</a>
+        <a href="${href(ctx, 'journal/ctc-tea-powder-how-to-choose-and-store/')}">Choosing CTC tea powder</a>
       </div>
       <div><h3>Markets</h3>
         <a href="${href(ctx, 'india/')}">India</a>

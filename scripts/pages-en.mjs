@@ -196,6 +196,23 @@ function homeMain(ctx) {
       <p class="pack-line">Retail packs <strong>25 g to 10 kg</strong> · Wholesale on request · <a href="${href(ctx, 'products/green-cardamom-price-list/')}">Cardamom price today</a> · Now also <a href="${href(ctx, 'products/tea-powder/')}">tea powder</a></p>
     </section>
 
+    <section class="guide-chips" aria-labelledby="guides-title">
+      <div class="section-kicker">Popular guides</div>
+      <h2 id="guides-title">Read before you buy</h2>
+      <div class="chip-row">
+        <a href="${href(ctx, 'products/green-cardamom-price-list/')}">Cardamom price today</a>
+        <a href="${href(ctx, 'journal/indian-cardamom-grades-agb-ageb-explained/')}">Cardamom grades explained</a>
+        <a href="${href(ctx, 'journal/how-long-does-green-cardamom-last/')}">How long cardamom lasts</a>
+        <a href="${href(ctx, 'journal/how-to-store-green-cardamom-keep-aroma/')}">How to store cardamom</a>
+        <a href="${href(ctx, 'products/cardamom-seeds/')}">Cardamom seeds</a>
+        <a href="${href(ctx, 'journal/cardamom-packing-for-export-what-to-specify/')}">Packing for export</a>
+        <a href="${href(ctx, 'journal/how-to-make-strong-masala-chai-tea-powder-cardamom/')}">Strong masala chai</a>
+        <a href="${href(ctx, 'journal/whole-vs-ground-black-pepper-how-to-buy-and-store/')}">Whole vs ground pepper</a>
+        <a href="${href(ctx, 'markets/')}">Gulf markets</a>
+        <a href="${href(ctx, 'journal/')}">All articles</a>
+      </div>
+    </section>
+
     <section class="markets-section" id="markets" aria-labelledby="markets-title" data-pod="0.455,0.62,230,8,1">
       <div class="markets-visual"><img class="markets-photo" src="${img('markets.webp')}" alt="Green cardamom pods in a wooden spoon on jute cloth, the way they are used in chai and Arabic coffee" width="1400" height="1102" loading="lazy" decoding="async" /></div>
       <div class="markets-copy"><div class="section-kicker">03 / From our hills</div><h2 id="markets-title">From Idukki<br /><em>to Gulf kitchens.</em></h2><p>Rooted in Kerala. Prepared for the world. Senvora Spices is building thoughtful supply relationships with buyers who value a traceable beginning and a distinctive finish, starting with the Gulf.</p>
@@ -782,9 +799,12 @@ function journalIndexMain(ctx) {
 }
 
 function articleMain(ctx, a) {
-  const related = articles.filter((x) => x.slug !== a.slug)
-    .map((x, i) => ({ x, score: (x.tag === a.tag ? 10 : 0) + i }))
-    .sort((m, n) => n.score - m.score).map((m) => m.x).slice(0, 3);
+  // Rotating related guides: each article links to the next two in its own topic (wrapping round) plus the next one overall,
+  // so every article receives the same number of internal links and older pages are not starved by newer ones.
+  const sameTag = articles.filter((x) => x.tag === a.tag);
+  const nextIn = (list, from) => { const i = list.findIndex((x) => x.slug === from.slug); return list.slice(i + 1).concat(list.slice(0, i)); };
+  const related = [];
+  for (const x of [...nextIn(sameTag, a).slice(0, 2), ...nextIn(articles, a)]) if (!related.includes(x) && related.length < 3) related.push(x);
   return `
   <article>
   ${pageHero(ctx, {

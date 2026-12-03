@@ -775,3 +775,6 @@ h2 { line-height: 1.12; }
 .explode-stage[data-ex-set="pepper"] .ex:not(.ex-seed) img,
 .explode-stage[data-ex-set="tea"] .ex:not(.ex-seed) img { width: 150%; max-width: none; margin: -6% -25% -14%; }
 .explode-stage[data-ex-set="pepper"] .ex-whole img { filter: none; }
+
+.guide-chips { max-width: 1240px; margin: 0 auto; padding: 70px clamp(22px, 7vw, 112px) 10px; }
+.guide-chips h2 { margin: 10px 0 24px; font-family: var(--serif, 'Source Serif 4', Georgia, serif); font-size: clamp(32px, 4vw, 44px); color: var(--leaf, #173c2b); font-weight: 600; }
