@@ -1,5 +1,6 @@
 import './style.css';
 import './extras.css';
+import './festive.css';
 import { initFloatingPod, initExplode, initParallax } from './motion.js';
 
 const body = document.body;

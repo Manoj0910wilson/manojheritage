@@ -1,6 +1,7 @@
 import { site } from '../content/site.mjs';
 import { articles } from '../content/articles.mjs';
 import { markets } from '../content/markets.mjs';
+import { festiveOn } from '../content/festive.mjs';
 
 /* ---------- helpers ---------- */
 export const esc = (value = '') => String(value)
@@ -169,6 +170,7 @@ function footer(ctx) {
       </div>
     </div>
     ${social}
+    ${festiveOn ? '<p class="fest-wish">Wishing you a happy Christmas and a fragrant New Year</p>' : ''}
     <div class="footer-bottom"><span>© ${year} Senvora Spices. All rights reserved.</span><span>Udyam Registration No. UDYAM-TN-02-0531426</span><span>Idukki, Kerala, India</span></div>
   </footer>`;
 }
@@ -422,7 +424,7 @@ export function layout(ctx, page, mainHtml) {
     ${analytics}
     <script>document.documentElement.classList.add('js')</script>
   </head>
-  <body class="${page.bodyClass || 'on-page'}" data-root="${ctx.root}" data-lang="${ctx.lang}">
+  <body class="${page.bodyClass || 'on-page'}${festiveOn && !isAr ? ' festive' : ''}" data-root="${ctx.root}" data-lang="${ctx.lang}">
     ${header(ctx, page)}
     <main id="main">${mainHtml}</main>
     ${footer(ctx)}

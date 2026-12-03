@@ -2,6 +2,8 @@ import { marketsAr } from '../content/markets-ar.mjs';
 import { guidePage } from '../content/guide.mjs';
 import { indiaPages, cityPages } from '../content/india.mjs';
 import { shop, priceUpdated } from '../content/shop.mjs';
+import { festiveOn } from '../content/festive.mjs';
+import { festiveHome } from './festive.mjs';
 import { grades, retailPerKg, wholesalePerKg, settings, updatedLabel } from '../content/pricing.mjs';
 import {
   site, articles, markets, href, inline, plainText, esc, pageHero, ctaBand, faqList, stepsList, specTable,
@@ -70,6 +72,8 @@ function homeMain(ctx) {
         </div>
       </div>
     </section>
+
+    ${festiveOn ? festiveHome(ctx) : ''}
 
     <section class="cflow" id="shop-range" aria-labelledby="cflow-title" data-cflow>
       <div class="cflow-head">
