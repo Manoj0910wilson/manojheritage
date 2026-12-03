@@ -41,6 +41,23 @@ function priceLd() {
   }];
 }
 
+
+// Product + price markup for each product page (AggregateOffer over the real retail packs, returns policy stated).
+function productLd(prod, url, name, description, image) {
+  const prices = prod.grades.flatMap((g) => g.variants).map((v) => v.price);
+  return [{
+    '@context': 'https://schema.org', '@type': 'Product', name, description,
+    brand: { '@type': 'Brand', name: site.name }, category: 'Spices', image: absUrl(image),
+    url: absUrl(url),
+    offers: {
+      '@type': 'AggregateOffer', priceCurrency: 'INR', lowPrice: String(Math.min(...prices)), highPrice: String(Math.max(...prices)), offerCount: prices.length,
+      availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', priceValidUntil: validUntil(), url: absUrl(url),
+      seller: { '@id': `${site.url}/#organization` },
+      hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'IN', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' },
+    },
+  }];
+}
+
 const journalClasses = ['one', 'two', 'three'];
 const sampleWa = whatsappLink('Hello Senvora Spices, I would like to request a cardamom sample.');
 
@@ -712,6 +729,39 @@ export const generalFaq = [
   { q: 'How do I place an order?', a: 'Send us your requirements, approve a sample, receive a quotation and confirm the order. The full process is on the {link:export/|export process page}.' },
 ];
 
+
+const shippingFaq = [
+  { q: 'Do you offer cash on delivery?', a: 'No. We take advance payment only, by UPI or bank transfer, and confirm the details on WhatsApp when you order.' },
+  { q: 'Can I return the spices?', a: 'These are food products, so we cannot accept returns or exchanges once the parcel is delivered. If your parcel arrives damaged or wrong, tell us on WhatsApp within 24 hours with a photo and we will make it right.' },
+  { q: 'How long does delivery take?', a: 'We pack your order with care and send it by a tracked courier. The dispatch date, courier and delivery charge are confirmed on WhatsApp before you pay.' },
+  { q: 'Will I get a bill?', a: 'Yes, we send a bill with your order.' },
+];
+
+function shippingMain(ctx) {
+  return `
+  ${pageHero(ctx, {
+    kicker: 'Orders and delivery',
+    h1: 'Shipping, payment<br /><em>and returns.</em>',
+    lede: 'How ordering from Senvora Spices works, in plain words.',
+    crumbs: [{ name: 'Shipping and returns' }],
+  })}
+  <div class="content-wrap narrow">
+    <h2>How to order</h2>
+    <p>Add your pack to the cart and send the order to us on WhatsApp. We confirm availability, the delivery charge and the dispatch date with you before you pay.</p>
+    <h2>Payment</h2>
+    <p>We take advance payment by UPI or bank transfer. We start packing once payment is received. Cash on delivery is not available. We send a bill with every order.</p>
+    <h2>Delivery</h2>
+    <p>We send orders within India by a tracked courier and share the tracking details with you. The delivery charge depends on your location and the weight of the parcel, and we confirm it on WhatsApp before you pay. Delivery time depends on your pin code and the courier.</p>
+    <h2>Returns and replacements</h2>
+    <p>Our products are food, packed for your order, so we cannot accept returns or exchanges after delivery. If your parcel arrives damaged or you receive the wrong item, please message us on WhatsApp within 24 hours with a clear photo of the parcel and the product. We will review it quickly and make it right.</p>
+    <h2>Wholesale and export orders</h2>
+    <p>Wholesale quantities and Gulf export orders follow terms we agree with you in writing, including price basis, packing, payment and shipping. See our {link:export/|export process}.</p>
+    <h2>Questions</h2>
+    <p>Message us on <a href="${waHello}" target="_blank" rel="noopener">WhatsApp</a> or write to <a href="mailto:${site.email}">${site.email}</a>.</p>
+    ${faqList(shippingFaq, ctx)}
+  </div>`;
+}
+
 function faqMain(ctx) {
   return `
   ${pageHero(ctx, {
@@ -813,7 +863,7 @@ function articleMain(ctx, a) {
     lede: esc(a.summary),
     crumbs: [{ name: 'Journal', path: 'journal/' }, { name: esc(a.title) }],
   })}
-  <div class="content-wrap narrow article-body">${articleBody(a.body, ctx)}</div>
+  <div class="content-wrap narrow article-body"><p class="byline">By <strong>${esc(site.author.name)}</strong>, ${esc(site.author.title)} · Idukki, Kerala · <a href="${href(ctx, 'about/')}">About us</a></p>${articleBody(a.body, ctx)}</div>
   </article>
   <div class="content-wrap">
     ${a.faq ? `<section><h2 class="h2-small">Quick answers</h2>${faqList(a.faq, ctx)}</section>` : ''}
@@ -861,13 +911,14 @@ export function englishPages() {
     path: 'products/green-cardamom/', title: 'Green Cardamom Grades and Specification',
     description: 'Whole green cardamom (elaichi) from Idukki, Kerala: 8 mm bold, 7 mm and small pods. Retail packs, bulk wholesale and Gulf supply. Specification, uses and FAQs.',
     alternates: { en: 'products/green-cardamom/', ar: 'ar/green-cardamom/' }, alt: 'ar/green-cardamom/',
+    jsonld: () => productLd(shop[0], 'products/green-cardamom/', 'Senvora green cardamom (elaichi), whole pods, Idukki', 'Whole green cardamom pods from Idukki, Kerala, in 8 mm, 7 mm and 6 mm sizes and 25 g to 10 kg packs.', 'assets/packs/cardamom-50g-v2.webp'),
     crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Whole green cardamom' }], faq: greenFaq,
     product: { name: 'Whole green cardamom', description: 'Whole dried green cardamom pods (Elettaria cardamomum) from Idukki, Kerala, India, selected for colour and aroma and prepared for export.', category: 'Spices' },
     render: greenMain,
   });
   add({ path: 'products/green-cardamom-price-list/', alternates: { en: 'products/green-cardamom-price-list/', ar: 'ar/green-cardamom-price/' }, alt: 'ar/green-cardamom-price/', title: 'Cardamom Price Today: Elaichi Rate per Kg', description: 'Cardamom price today: green elaichi rate per kg by size and grade (8 mm, 7 mm, 6 mm). Retail and wholesale from Idukki, following the Spices Board auction.', crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Price list' }], faq: priceFaq, jsonld: priceLd, render: priceListMain });
-  add({ path: 'products/black-pepper/', title: 'Black Pepper: Whole Peppercorns from Kerala', description: 'Buy whole black pepper (kali mirch) from Kerala in 100 g, 250 g, 500 g and 1 kg pouches. Add to cart and order on WhatsApp.', keywords: ['black pepper', 'kali mirch', 'Kerala black pepper', 'buy black pepper online'], crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Black pepper' }], faq: pepperFaq, render: pepperMain });
-  add({ path: 'products/tea-powder/', title: 'Tea Powder: Wholesale and Retail', description: 'Tea powder from Senvora Spices for wholesale and retail buyers, supplied alongside green cardamom from Idukki, Kerala. Request a quote.', crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Tea powder' }], faq: teaFaq, render: teaMain });
+  add({ path: 'products/black-pepper/', title: 'Black Pepper: Whole Peppercorns from Kerala', description: 'Buy whole black pepper (kali mirch) from Kerala in 100 g, 250 g, 500 g and 1 kg pouches. Add to cart and order on WhatsApp.', keywords: ['black pepper', 'kali mirch', 'Kerala black pepper', 'buy black pepper online'], crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Black pepper' }], faq: pepperFaq, jsonld: () => productLd(shop[2], 'products/black-pepper/', 'Senvora whole black pepper (kali mirch), Kerala', 'Whole black peppercorns, sourced from Kerala, in 100 g to 1 kg pouches.', 'assets/packs/pepper-100g-v2.webp'), render: pepperMain });
+  add({ path: 'products/tea-powder/', title: 'Tea Powder: Wholesale and Retail', description: 'Tea powder from Senvora Spices for wholesale and retail buyers, supplied alongside green cardamom from Idukki, Kerala. Request a quote.', crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Tea powder' }], faq: teaFaq, jsonld: () => productLd(shop[1], 'products/tea-powder/', 'Senvora tea powder for daily chai', 'Premium tea powder for strong everyday chai, in 250 g to 1 kg pouches. Wholesale on request.', 'assets/packs/tea-250g.webp'), render: teaMain });
   add({ path: 'products/cardamom-seeds/', title: 'Cardamom Seeds from Idukki, Kerala', description: 'Selected cardamom seeds from Idukki, Kerala for aroma-led food and beverage applications. Availability and specification confirmed on enquiry.', crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Cardamom seeds' }], faq: seedsFaq, render: seedsMain });
   { const g = { ...guidePage, crumbs: [{ name: 'Green cardamom guide' }] }; add({ path: g.path, alternates: { en: g.path, ar: `ar/${g.path}` }, alt: `ar/${g.path}`, title: g.metaTitle, description: g.metaDescription, crumbs: g.crumbs, faq: g.faq, render: (ctx) => indiaMain(ctx, g) }); }
   for (const d of indiaPages) add({ path: d.path, title: d.metaTitle, description: d.metaDescription, keywords: d.keywords, geo: d.geo, locale: 'en_IN', crumbs: d.path === 'india/' ? [{ name: 'India' }] : [{ name: 'India', path: 'india/' }, { name: d.crumbName }], faq: d.faq, render: (ctx) => indiaMain(ctx, d) });
@@ -882,6 +933,7 @@ export function englishPages() {
     });
   }
   add({ path: 'export/', title: 'Export Process: Order Cardamom from India', description: 'How Senvora Spices works with importers: requirements, samples, quotation, packing, documents and shipment, with FOB, CFR and CIF delivery terms explained.', crumbs: [{ name: 'Export process' }], render: exportMain });
+  add({ path: 'shipping-and-returns/', title: 'Shipping, Payment and Returns | Senvora Spices', description: 'How ordering works at Senvora Spices: advance payment by UPI or bank transfer, tracked courier delivery within India, no cash on delivery and no returns on food.', crumbs: [{ name: 'Shipping and returns' }], faq: shippingFaq, render: shippingMain });
   add({ path: 'faq/', alternates: { en: 'faq/', ar: 'ar/faq/' }, alt: 'ar/faq/', title: 'FAQ: Buying Cardamom from India', description: 'Answers to common questions from importers about Senvora Spices’ green cardamom: samples, minimum orders, prices, delivery terms, documents and storage.', crumbs: [{ name: 'FAQ' }], faq: generalFaq, render: faqMain });
   add({ path: 'contact/', title: 'Contact', description: 'Contact Senvora Spices by email, phone or WhatsApp, or send your cardamom requirements through our enquiry form.', crumbs: [{ name: 'Contact' }], render: contactMain });
   add({ path: 'request-a-sample/', title: 'Request a Cardamom Sample', description: 'Request a sample of green cardamom from Idukki, Kerala. Tell Senvora Spices your requirements and destination and we will reply with next steps.', crumbs: [{ name: 'Request a sample' }], render: sampleMain });

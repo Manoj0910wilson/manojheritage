@@ -39,7 +39,7 @@ const articleLd = (ctx, a) => ({
   datePublished: site.published, dateModified: site.published,
   mainEntityOfPage: absUrl(ctx.path),
   image: absUrl('og-image.jpg'),
-  author: { '@type': 'Organization', name: site.name, url: `${site.url}/` },
+  author: { '@type': 'Person', name: site.author.name, jobTitle: site.author.title, worksFor: { '@id': `${site.url}/#organization` }, url: `${site.url}/about/` },
   publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: absUrl('assets/senvora-spices-logo.png') } },
 });
 // No Product markup on purpose: Google requires a price, review or rating for Product rich results,

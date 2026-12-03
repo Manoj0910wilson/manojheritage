@@ -169,6 +169,7 @@ function footer(ctx) {
         <a href="${href(ctx, 'about/')}">About us</a>
         <a href="${href(ctx, 'export/')}">Export process</a>
         <a href="${href(ctx, 'faq/')}">FAQ</a>
+        <a href="${href(ctx, 'shipping-and-returns/')}">Shipping and returns</a>
         <a href="${href(ctx, 'journal/')}">Journal</a>
         <a href="${href(ctx, 'contact/')}">Contact</a>
         <a href="${href(ctx, 'ar/')}" hreflang="ar" lang="ar">العربية</a>
