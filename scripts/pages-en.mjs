@@ -81,7 +81,7 @@ function homeMain(ctx) {
       <div class="range-copy">
         <p class="eyebrow">Buy cardamom (elaichi) · Idukki, Kerala</p>
         <h1 id="hero-title">Pure Cardamom.<br /><em>Rooted in Idukki.</em></h1>
-        <p class="hero-lede">Green cardamom (elaichi) grown on our own farm in Idukki, Kerala, plus black pepper and tea powder. Add packs to your cart and order on WhatsApp, or ask for wholesale and export rates.</p>
+        <p class="hero-lede">Green cardamom (elaichi) from Idukki, Kerala, plus black pepper and tea powder. Add packs to your cart and order on WhatsApp, or ask for wholesale and export rates.</p>
         <p class="hero-markets">Supplying buyers across <a href="${href(ctx, 'india/')}">India</a> and importers in the <a href="${href(ctx, 'markets/uae/')}">UAE</a>, <a href="${href(ctx, 'markets/saudi-arabia/')}">Saudi Arabia</a>, <a href="${href(ctx, 'markets/qatar/')}">Qatar</a> and the <a href="${href(ctx, 'markets/')}">Gulf</a>.</p>
         <div class="hero-actions">
           <a class="solid-button" href="${href(ctx, 'products/')}">Shop our range <span aria-hidden="true">↗</span></a>
@@ -110,7 +110,7 @@ function homeMain(ctx) {
           ${[shop[0], shop[2], shop[1]].map((p, n) => {
             const vs = p.grades.flatMap((g) => g.variants);
             const from = Math.min(...vs.map((v) => v.price));
-            const line = { 'green-cardamom': 'From our own farm in Idukki, Kerala', 'black-pepper': 'Whole peppercorns, sourced from Kerala', 'tea-powder': 'Premium tea powder for daily chai' }[p.id];
+            const line = { 'green-cardamom': 'From Idukki, Kerala', 'black-pepper': 'Whole peppercorns, sourced from Kerala', 'tea-powder': 'Premium tea powder for daily chai' }[p.id];
             return `<div class="cflow-caption" data-cf-caption${n === 0 ? '' : ' hidden'}><strong>${p.name}</strong><span>${line} · From ₹${from.toLocaleString('en-IN')}</span><a class="solid-button" href="${href(ctx, p.link)}">Shop ${p.name.toLowerCase()} <span aria-hidden="true">↗</span></a></div>`;
           }).join('')}
         </div>
@@ -119,21 +119,21 @@ function homeMain(ctx) {
     </section>
 
     <section class="intro-section" id="story" aria-labelledby="story-title" data-pod="0.5,0.62,230,10,1">
-      <div class="section-kicker">01 / The farm</div>
+      <div class="section-kicker">01 / The origin</div>
       <div class="intro-grid">
         <h2 id="story-title">A small pod.<br /><em>A lasting impression.</em></h2>
         <div class="intro-text">
-          <p>We believe exceptional cardamom begins with exceptional care. From our own farm in Idukki to careful selection and preparation, every pod carries the character of its origin.</p>
+          <p>We believe exceptional cardamom begins with exceptional care. From Idukki to careful selection and preparation, every pod carries the character of its origin.</p>
           <a class="arrow-link" href="${href(ctx, 'about/')}">Our story <span>↗</span></a>
         </div>
       </div>
       <div class="intro-photos">
         <figure class="photo photo-tall">
-          <img src="${img('plant.webp')}" alt="Cardamom plants growing in the shade of tall trees on our farm in Idukki" width="1000" height="1500" loading="lazy" decoding="async" />
+          <img src="${img('plant.webp')}" alt="Cardamom plants growing in the shade of tall trees in Idukki" width="1000" height="1500" loading="lazy" decoding="async" />
           <figcaption>Grown in the shade of the hills</figcaption>
         </figure>
         <figure class="photo photo-wide">
-          <img src="${img('farmers.webp')}" alt="A handful of freshly picked green cardamom pods from our farm" width="900" height="1158" loading="lazy" decoding="async" />
+          <img src="${img('farmers.webp')}" alt="A handful of freshly picked green cardamom pods from Idukki" width="900" height="1158" loading="lazy" decoding="async" />
           <figcaption>Picked and sorted by hand</figcaption>
         </figure>
       </div>
@@ -205,7 +205,7 @@ function homeMain(ctx) {
       <div class="detail-strip" data-ex-set="cardamom">
         <dl>
           <div><dt>Origin</dt><dd>Idukki, Kerala</dd></div>
-          <div><dt>Source</dt><dd>Our own farm, Idukki</dd></div>
+          <div><dt>Source</dt><dd>Idukki, Kerala</dd></div>
           <div><dt>Format</dt><dd>Whole green cardamom</dd></div>
         </dl>
         <a class="solid-button" href="${href(ctx, 'products/green-cardamom/')}">See specifications <span aria-hidden="true">↗</span></a>
@@ -265,14 +265,14 @@ function aboutMain(ctx) {
   <div class="content-wrap">
     <section class="prose">
       <h2>Our story</h2>
-      <figure class="about-photo"><img src="${href(ctx, 'assets/ugc/dewy.webp')}" alt="Young green cardamom pods and a white-and-pink flower on the plant on our farm in Idukki" width="1600" height="900" loading="lazy" decoding="async" /><figcaption>Young pods and a cardamom flower on our farm in Idukki</figcaption></figure>
+      <figure class="about-photo"><img src="${href(ctx, 'assets/ugc/dewy.webp')}" alt="Young green cardamom pods and a white-and-pink flower on the plant in Idukki" width="1600" height="900" loading="lazy" decoding="async" /><figcaption>Young pods and a cardamom flower in Idukki</figcaption></figure>
       <p>Cardamom is often called the queen of spices, and Kerala’s Idukki district is one of the places it has long been grown. We started Senvora Spices to bring that harvest to buyers who care about where their ingredients begin, and who want a supplier that communicates clearly.</p>
-      <p>We grow our cardamom on our own farm in Idukki, and we select pods carefully for colour, aroma and condition before they are prepared for export. Our focus today is on importers, wholesalers and food and beverage businesses in the Gulf, where cardamom is part of everyday hospitality.</p>
+      <p>We source our cardamom from Idukki, and we select pods carefully for colour, aroma and condition before they are prepared for export. Our focus today is on importers, wholesalers and food and beverage businesses in the Gulf, where cardamom is part of everyday hospitality.</p>
     </section>
     <section class="prose">
       <h2>Senvora Spices at a glance</h2>
       <ul>
-        <li><strong>What we are:</strong> Senvora Spices, also written Senvora Spices Idukki, a green cardamom (elaichi) grower and supplier based in Pallivasal, Idukki, Kerala, India, selling cardamom grown on its own farm. We are not affiliated with other businesses that use a similar name.</li>
+        <li><strong>What we are:</strong> Senvora Spices, also written Senvora Spices Idukki, a green cardamom (elaichi) supplier based in Pallivasal, Idukki, Kerala, India, selling cardamom sourced from Idukki. We are not affiliated with other businesses that use a similar name.</li>
         <li><strong>What we supply:</strong> whole green cardamom pods; cardamom seeds on request.</li>
         <li><strong>Who we supply:</strong> wholesalers, traders, masala and chai blenders, coffee blenders, restaurants, retail packers and importers.</li>
         <li><strong>Where we supply:</strong> India, and the UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain.</li>
@@ -286,7 +286,7 @@ function aboutMain(ctx) {
     <section>
       <h2 class="h2-small">What we stand for</h2>
       <div class="card-grid three">
-        <article class="info-card"><span class="card-index">01</span><h3>A traceable origin</h3><p>We grow it on our own farm in Idukki, so we can tell you exactly where your cardamom came from and who grew it.</p></article>
+        <article class="info-card"><span class="card-index">01</span><h3>A traceable origin</h3><p>We source it from Idukki, so we can tell you where your cardamom came from.</p></article>
         <article class="info-card"><span class="card-index">02</span><h3>Careful selection</h3><p>Pods are chosen for a clean aroma, even colour and good condition, because small differences are easy to taste.</p></article>
         <article class="info-card"><span class="card-index">03</span><h3>Clear communication</h3><p>Written specifications, samples before orders, and straight answers on availability, packing and paperwork.</p></article>
       </div>
@@ -504,7 +504,7 @@ function teaMain(ctx) {
 }
 
 const pepperFaq = [
-  { q: 'Where does your black pepper come from?', a: 'Our black pepper is sourced from Kerala, India, and packed by Senvora Spices. Our green cardamom is grown on our own farm in Idukki.' },
+  { q: 'Where does your black pepper come from?', a: 'Our black pepper is sourced from Kerala, India, and packed by Senvora Spices. Our green cardamom is from Idukki.' },
   { q: 'Do you sell whole peppercorns or ground pepper?', a: 'We sell whole black peppercorns. Whole pepper keeps its aroma and heat far longer than ready-ground powder, so grind it fresh when you cook.' },
   { q: 'Which pack sizes are available?', a: '100 g, 250 g, 500 g and 1 kg pouches. Message us on WhatsApp for larger quantities.' },
   { q: 'Can I order pepper together with cardamom?', a: 'Yes. Add both to your cart and place one order. See our {link:products/green-cardamom/|green cardamom}.' },
@@ -721,7 +721,7 @@ function exportMain(ctx) {
 }
 
 export const generalFaq = [
-  { q: 'Where does your cardamom come from?', a: 'Our green cardamom comes from Idukki, Kerala, in the Western Ghats of southern India, and is grown on our own farm.' },
+  { q: 'Where does your cardamom come from?', a: 'Our green cardamom comes from Idukki, Kerala, in the Western Ghats of southern India, and is selected and packed by us.' },
   { q: 'Which products do you supply?', a: 'Our main product is whole green cardamom. Cardamom seeds are available on enquiry. See the {link:products/|products page}.' },
   { q: 'Which countries do you supply?', a: 'India is one of our main markets (see {link:india/|buying cardamom in India}). We also supply importers in the Gulf: the {link:markets/uae/|UAE}, {link:markets/saudi-arabia/|Saudi Arabia}, {link:markets/qatar/|Qatar}, {link:markets/kuwait/|Kuwait}, {link:markets/oman/|Oman} and {link:markets/bahrain/|Bahrain}. Buyers from other countries are welcome to enquire.' },
   { q: 'Can I get a sample before ordering?', a: 'Yes. Samples are available on request. Use the {link:request-a-sample/|sample request page} and tell us your requirements and destination.' },
@@ -910,7 +910,7 @@ export function englishPages() {
   add({
     path: '',
     title: 'Buy Cardamom (Elaichi) Online, Idukki',
-    description: 'Buy cardamom (elaichi) direct from our Idukki farm: 8, 7 and 6 mm green pods, 1 to 10 kg packs, bulk wholesale. Live prices, India and Gulf.',
+    description: 'Buy cardamom (elaichi) direct from Idukki, Kerala: 8, 7 and 6 mm green pods, 1 to 10 kg packs, bulk wholesale. Live prices, India and Gulf.',
     bodyClass: 'is-home',
     alternates: { en: '', ar: 'ar/' }, alt: 'ar/',
     jsonld: () => [organizationLd(), websiteLd()],

@@ -544,9 +544,9 @@ export const articles = [
     readTime: '4 min read',
     title: 'Buy cardamom (elaichi) online in India: a simple guide',
     metaTitle: 'Buy Cardamom (Elaichi) Online in India: Guide',
-    summary: 'Quick answer: buy whole green cardamom direct from the farm, choose pod size by use, and compare prices on the same day.',
+    summary: 'Quick answer: buy whole green cardamom direct from Kerala growers or packers, choose pod size by use, and compare prices on the same day.',
     body: [
-      'Quick answer: for the best aroma, buy whole green cardamom (elaichi) from a grower or packer in Kerala, pick the pod size that suits your use, and compare quotes for the same grade on the same day. Senvora Spices sells from our own farm in Idukki. See the live {link:products/|shop prices}.',
+      'Quick answer: for the best aroma, buy whole green cardamom (elaichi) from a grower or packer in Kerala, pick the pod size that suits your use, and compare quotes for the same grade on the same day. Senvora Spices sells from Idukki. See the live {link:products/|shop prices}.',
       '## Which cardamom should you buy?',
       'Small green cardamom is the one used in chai, sweets, biryani and Arabic coffee. Bigger pods (8 mm) look impressive and suit gifting and premium use. 7 mm is the everyday choice, and 6 mm or smaller suits grinding and blends. See {link:journal/green-cardamom-sizes-explained/|green cardamom sizes explained}.',
       '## What to check before you buy',
@@ -638,7 +638,7 @@ export const articles = [
       '## Keep the aroma strong',
       'Cardamom loses fragrance once the pod is opened or ground. Buy whole pods, store them airtight and crush only what you need. Read {link:journal/how-to-store-green-cardamom-keep-aroma/|how to store green cardamom} and {link:journal/cardamom-pods-vs-seeds-vs-powder/|pods vs seeds vs powder}.',
       '## Where to buy',
-      'Senvora Spices packs green cardamom from our own farm in Idukki, Kerala in 25 g to 10 kg pouches. See {link:products/|our retail packs} or check the {link:products/green-cardamom-price-list/|cardamom price today}.',
+      'Senvora Spices packs green cardamom from Idukki, Kerala in 25 g to 10 kg pouches. See {link:products/|our retail packs} or check the {link:products/green-cardamom-price-list/|cardamom price today}.',
     ],
   },
   {
@@ -666,7 +666,7 @@ export const articles = [
       '## How many pods to use',
       'For chai, coffee and biryani amounts, read {link:journal/how-many-cardamom-pods-for-chai-coffee-biryani/|how many cardamom pods for chai, coffee and biryani}.',
       '## Where to buy',
-      'Senvora Spices packs whole green cardamom from our own farm in Idukki, Kerala in 25 g to 10 kg pouches. See {link:products/|our retail packs}.',
+      'Senvora Spices packs whole green cardamom from Idukki, Kerala in 25 g to 10 kg pouches. See {link:products/|our retail packs}.',
     ],
   },
   {
