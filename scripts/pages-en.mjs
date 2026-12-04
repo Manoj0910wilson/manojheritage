@@ -402,6 +402,8 @@ function priceListMain(ctx) {
       <td data-label="Wholesale, ${settings.wholesaleMinKg} kg and above">${inrk(wholesalePerKg(g))}</td>
       <td><a class="arrow-link" href="${whatsappLink(`Hello Senvora Spices, please send me a wholesale quotation for green cardamom ${g.code} ${g.name}.\n\nQuantity (kg):\nCity / country:`)}" target="_blank" rel="noopener">Quote <span>↗</span></a></td>
     </tr>`).join('');
+  const qa = (id) => { const g = grades.find((x) => x.id === id); return { g, retail: inrk(retailPerKg(g, 1) - 1), wh: inrk(wholesalePerKg(g)) }; };
+  const q8 = qa('8mm'), q7 = qa('7mm'), q6 = qa('6mm');
   return `
   <section class="inner-hero compact">
     ${breadcrumbs(ctx, [{ name: 'Products', path: 'products/' }, { name: 'Price list' }])}
@@ -409,6 +411,7 @@ function priceListMain(ctx) {
     <p class="page-lede">Today’s green cardamom (elaichi) rate per kg, by size and grade, from Idukki, Kerala. Updated ${priceUpdated}, following the daily Spices Board of India cardamom auction.</p>
   </section>
   <div class="content-wrap">
+    <p class="quick-answer"><strong>Quick answer, ${priceUpdated}:</strong> green cardamom (elaichi) from Idukki is ${q8.retail} for 8 mm Extra Bold, ${q7.retail} for 7 mm Bold and ${q6.retail} for 6 mm in a 1 kg retail pack. Wholesale from ${settings.wholesaleMinKg} kg is ${q8.wh} (8 mm), ${q7.wh} (7 mm) and ${q6.wh} (6 mm). Prices follow the Spices Board auction and change often, so confirm on WhatsApp before you pay.</p>
     <div class="price-table-wrap">
       <table class="price-table">
         <thead><tr><th scope="col">Size and grade</th><th scope="col">Best for</th><th scope="col">Retail (1 kg pack)</th><th scope="col">Wholesale (${settings.wholesaleMinKg} kg and above)</th><th scope="col"><span class="sr-only">Quote</span></th></tr></thead>
@@ -433,6 +436,9 @@ const priceFaq = [
   { q: 'What do AGEB, AGB and AGS mean?', a: 'They are Alleppey Green grades: Extra Bold, Bold and Superior. Larger, greener, more uniform pods sit in higher grades. See {link:journal/indian-cardamom-grades-agb-ageb-explained/|grades explained}.' },
   { q: 'What is the minimum for wholesale prices?', a: 'Wholesale prices apply from 25 kg. For export or larger quantities, message us on WhatsApp for a quotation.' },
   { q: 'What is the price of 1 kg of green cardamom today?', a: 'The table above shows today\u2019s retail rate per kg for each grade at a 1 kg pack, and the wholesale rate from 25 kg. It updates every day.' },
+  { q: 'Why does the cardamom price change so often?', a: 'Cardamom is sold at regular Spices Board auctions, and the rate moves with how much arrives, how much buyers want and the quality of the lots. Demand tends to rise before festivals and the wedding season. See {link:journal/elaichi-price-today-kerala-auction-rate/|how to read the auction rate}.' },
+  { q: 'How do I compare prices for 100 g, 250 g and 500 g packs?', a: 'Divide the pack price by the weight to get the price per kg. Smaller packs cost more per kg because packing and handling are spread over fewer grams. Compare packs of the same size and grade, and see the {link:products/|retail packs}.' },
+  { q: 'Do you deliver, and how do I pay?', a: 'We send by tracked courier. Payment is in advance by UPI or bank transfer, and the delivery charge is confirmed on WhatsApp. Details are on our {link:shipping-and-returns/|shipping and returns} page.' },
   { q: 'Is the price final?', a: 'Prices are indicative and follow the market. We confirm the final price, availability and delivery on WhatsApp before you pay.' },
 ];
 

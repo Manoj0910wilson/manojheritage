@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 
 export const settings = {
   retailMargin: 0.15,      // retail packs (1-10 kg): 15% over the market-based price
+  wholesaleMinKg: 25,      // wholesale starts at this many kg (shown on the price page; confirm it is your real minimum)
   wholesaleMargin: 0.00,   // wholesale (wholesaleMinKg and above) is priced at the market-based rate
   // Grades bought at a known real cost: priced as cost plus these margins, never below the market-based price.
   // Add other grades here when you have their real buying rate.
