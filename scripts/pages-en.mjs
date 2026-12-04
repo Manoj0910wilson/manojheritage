@@ -205,7 +205,7 @@ function homeMain(ctx) {
       <div class="detail-strip" data-ex-set="cardamom">
         <dl>
           <div><dt>Origin</dt><dd>Idukki, Kerala</dd></div>
-          <div><dt>Source</dt><dd>Our own farm, Idukki</dd></div>
+          <div><dt>Source</dt><dd>Our own 5-acre farm, Muthanmudi, Idukki</dd></div>
           <div><dt>Format</dt><dd>Whole green cardamom</dd></div>
         </dl>
         <a class="solid-button" href="${href(ctx, 'products/green-cardamom/')}">See specifications <span aria-hidden="true">↗</span></a>
@@ -269,6 +269,17 @@ function aboutMain(ctx) {
       <p>Cardamom is often called the queen of spices, and Kerala’s Idukki district is one of the places it has long been grown. We started Senvora Spices to bring that harvest to buyers who care about where their ingredients begin, and who want a supplier that communicates clearly.</p>
       <p>We grow our cardamom on our own farm in Idukki, and we select pods carefully for colour, aroma and condition before they are prepared for export. Our focus today is on importers, wholesalers and food and beverage businesses in the Gulf, where cardamom is part of everyday hospitality.</p>
     </section>
+    <section class="prose" id="our-farm">
+      <h2>Our farm in Muthanmudi, Idukki</h2>
+      <ul>
+        <li><strong>Where:</strong> Muthanmudi, Pallivasal, Idukki district, Kerala.</li>
+        <li><strong>Size:</strong> 5 acres of green cardamom.</li>
+        <li><strong>Experience:</strong> about 25 years. The farm was started by our grandfather and is run by our family.</li>
+        <li><strong>Harvest:</strong> August to December, in 5 rounds as the pods ripen.</li>
+        <li><strong>Drying:</strong> we rent a drying facility for drying and moisture control after harvest.</li>
+        <li><strong>Why it matters:</strong> because the cardamom comes from our own plants, we can tell you where each lot grew and when it was picked.</li>
+      </ul>
+    </section>
     <section class="prose">
       <h2>Senvora Spices at a glance</h2>
       <ul>
@@ -293,7 +304,7 @@ function aboutMain(ctx) {
     </section>
     <section class="prose">
       <h2>Where our cardamom grows</h2>
-      <p>Idukki sits in the Western Ghats, a cool, humid, rainy landscape that suits cardamom. Plants grow under tall shade trees, and pods are picked by hand in rounds as they ripen. You can read more in our journal note on {link:journal/why-idukki-cardamom-has-a-character-of-its-own/|why Idukki cardamom has a character of its own}.</p>
+      <p>Idukki sits in the Western Ghats, a cool, humid, rainy landscape that suits cardamom. Plants grow under tall shade trees, and pods are picked in 5 rounds between August and December as they ripen. You can read more in our journal note on {link:journal/why-idukki-cardamom-has-a-character-of-its-own/|why Idukki cardamom has a character of its own}.</p>
       <h2>Who we work with</h2>
       <p>We talk to spice importers and wholesalers, coffee and tea blenders, bakeries and sweet makers, and food manufacturers. If you buy for the {link:markets/uae/|UAE}, {link:markets/saudi-arabia/|Saudi Arabia}, {link:markets/qatar/|Qatar}, {link:markets/kuwait/|Kuwait}, {link:markets/oman/|Oman} or {link:markets/bahrain/|Bahrain}, we would be glad to hear from you. Buyers from other countries are welcome to get in touch too.</p>
       <h2>Working with us</h2>
