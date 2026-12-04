@@ -1,7 +1,7 @@
 {
   "source": "Spices Board of India, small cardamom daily auction",
   "updated": "2026-12-04",
-  "auctionDate": "2026-12-03",
+  "auctionDate": "2026-12-04",
   "history": [
     {
       "date": "2026-11-17",
@@ -67,6 +67,11 @@
       "date": "2026-12-03",
       "avg": 2815.4,
       "max": 3206
+    },
+    {
+      "date": "2026-12-04",
+      "avg": 2825.37,
+      "max": 3545
     }
   ]
 }
