@@ -384,7 +384,7 @@ export function layout(ctx, page, mainHtml) {
   const ld = [...(page.jsonld || [])].map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`).join('\n    ');
   const analytics = site.analyticsId
     ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${site.analyticsId}"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${site.analyticsId}');</script>`
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());var tt={};try{if(/[?&]internal=1/.test(location.search))localStorage.setItem('sv_internal','1');if(/[?&]internal=0/.test(location.search))localStorage.removeItem('sv_internal');if(localStorage.getItem('sv_internal')==='1')tt.traffic_type='internal'}catch(e){}gtag('config','${site.analyticsId}',tt);</script>`
     : '';
   const gsc = site.searchConsoleVerification ? `<meta name="google-site-verification" content="${esc(site.searchConsoleVerification)}" />` : '';
   const ogImage = absUrl('og-image.jpg');
