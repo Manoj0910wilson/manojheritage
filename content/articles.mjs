@@ -10,6 +10,11 @@ export const articles = [
     title: 'Green cardamom price per kg: what decides it',
     metaTitle: 'Green Cardamom Price per Kg: What Decides It',
     summary: 'Quick answer: cardamom prices follow the daily Spices Board of India auction, then vary by grade, size and pack. Here is how to read them.',
+    faq: [
+      { q: 'Why is there no single price for green cardamom?', a: 'The price moves with every Spices Board auction and also depends on grade, pod size, pack size and quantity. Check the live rates on our price list and compare quotes for the same grade on the same day.' },
+      { q: 'From what quantity does the wholesale rate apply?', a: 'Wholesale rates usually apply from 25 kg. Retail packs of 1 kg to 10 kg cost slightly more per kg because packing and handling are spread over fewer kilos.' },
+      { q: 'Is delivery included in the price?', a: 'No. Delivery is extra and is confirmed when you order. See shipping and returns for how we send.' },
+    ],
     body: [
       'Quick answer: green cardamom has no single price. It moves every auction day, and the price you pay depends on grade, pod size, pack size and quantity. For current grade-wise rates, see our {link:products/green-cardamom-price-list/|green cardamom price list}.',
       '## Where the daily price comes from',
@@ -191,6 +196,11 @@ export const articles = [
     title: 'How to buy green cardamom (elaichi) in bulk in India',
     metaTitle: 'How to Buy Green Cardamom in Bulk in India',
     summary: 'A practical checklist for wholesalers, masala makers, sweet makers and hotels buying green elaichi in bulk: what to check, what to ask and how to avoid surprises.',
+    faq: [
+      { q: 'What should I check before buying cardamom in bulk?', a: 'Check colour (bright, even green), aroma (strong, sweet, fresh), broken or empty pods, stalks, dust and small stones. Compare pod size across the whole sample, not just the best handful.' },
+      { q: 'Should I buy against a sample?', a: 'Yes. Ask for a sample drawn from the lot you will actually receive, agree in writing what it represents, and keep a sealed sample of each delivery for comparison.' },
+      { q: 'What should I tell the supplier in my first message?', a: 'Mention the size you prefer, the colour and aroma you expect, the packing you want and the country you are shipping to. You can send all of this on our sample request page.' },
+    ],
     body: [
       'Green cardamom, or elaichi, is one of the most valuable spices a business can buy, and small differences in quality change both flavour and cost. Whether you run a spice wholesale shop, a masala or chai blending unit, a mithai kitchen or a hotel, a few simple checks help you buy well.',
       '## Know what you are buying',
@@ -217,6 +227,11 @@ export const articles = [
     title: 'Green vs black cardamom: the differences buyers should know',
     metaTitle: 'Green vs Black Cardamom: Key Differences',
     summary: 'Green and black cardamom are different spices with different flavours and uses. Here is how to tell them apart before you order.',
+    faq: [
+      { q: 'Are green and black cardamom the same spice?', a: 'No. They come from different plants. Green cardamom (Elettaria cardamomum) is small, light green and sweet, while black cardamom (Amomum subulatum) is large, dark and smoky.' },
+      { q: 'Which cardamom is used in chai, sweets and Arabic coffee?', a: 'Green cardamom. Black cardamom is used mainly in savoury, slow-cooked dishes and some spice blends.' },
+      { q: 'Can I swap one for the other in a recipe?', a: 'Not really. The flavours are very different, so the two are not interchangeable. State the spice, form and size clearly when you order.' },
+    ],
     body: [
       'Many first-time buyers ask whether green and black cardamom are the same spice at different stages. They are not. They come from different plants and are used in different ways, so ordering the wrong one is a costly mistake.',
       '## Appearance',
@@ -261,6 +276,11 @@ export const articles = [
     title: 'How to store green cardamom so it keeps its aroma',
     metaTitle: 'How to Store Green Cardamom to Keep Its Aroma',
     summary: 'Quick answer: keep whole green cardamom pods in an airtight container, away from heat, light and moisture, and grind only what you need.',
+    faq: [
+      { q: 'How should I store green cardamom?', a: 'Keep it whole in an airtight container, such as a glass jar or sealed food-grade bag, in a cool, dry place away from sunlight.' },
+      { q: 'Is it better to store whole pods or ground cardamom?', a: 'Whole pods. The pod protects the seeds, so aroma lasts far longer than in seeds or powder. Crush the pods just before use.' },
+      { q: 'What should I keep cardamom away from?', a: 'Strong smells, heat, light and moisture. Spices absorb nearby odours, and moisture can lead to mould.' },
+    ],
     body: [
       'Cardamom is valued for its aroma, and aroma is exactly what is lost when it is stored badly. The good news is that the rules are simple, for a home kitchen and for a warehouse.',
       '## Keep it whole',
@@ -401,6 +421,11 @@ export const articles = [
     title: 'Why is cardamom so expensive? What drives the price',
     metaTitle: 'Why Is Cardamom So Expensive? What Drives Price',
     summary: 'Quick answer: cardamom is labour-intensive to grow, pick and dry, and prices move with crop size, grade and demand.',
+    faq: [
+      { q: 'Why is cardamom so expensive?', a: 'It needs a lot of hand work. Pods ripen at different times, so they are picked by hand in several rounds, then cleaned, dried and sorted by size and quality.' },
+      { q: 'Does the cardamom price change from year to year?', a: 'Yes. Weather, rainfall and plant health change how much a region produces. A smaller crop tends to push prices up and a larger one tends to ease them, and demand from the Gulf and India also matters.' },
+      { q: 'Why do bigger pods cost more?', a: 'Larger, greener, more uniform pods are generally priced higher than smaller or mixed lots, because sorting for size and colour takes extra time.' },
+    ],
     body: [
       'Cardamom is often called the queen of spices, and it is one of the costliest spices by weight. The reasons are practical, and understanding them helps buyers read a quotation.',
       '## It is grown with a lot of hand work',
@@ -427,6 +452,11 @@ export const articles = [
     title: 'Cardamom harvest season in Kerala: when are pods picked?',
     metaTitle: 'Kerala Cardamom Harvest Season Explained',
     summary: 'Quick answer: in Kerala, cardamom is picked by hand in rounds over several months, mainly in the second half of the year.',
+    faq: [
+      { q: 'When is the cardamom harvest in Kerala?', a: 'There is no single day. Pods are picked by hand in rounds over many months, with the main picking in the later part of the year. On our farm in Muthanmudi, Idukki, we pick from August to December in 5 rounds.' },
+      { q: 'Why is cardamom picked in rounds?', a: 'Pods on one plant ripen at different times, so pickers return to the same plants again and again to cut each pod at the right stage.' },
+      { q: 'How does the season affect what I can buy?', a: 'Availability and quality can vary through the season. If you need a particular size or steady supply, tell your supplier the quantity and timing early.' },
+    ],
     body: [
       'Buyers often ask when the new crop arrives. In Idukki and the wider Kerala cardamom hills, harvesting is not a single day. Pods are picked by hand in rounds, roughly every few weeks, over many months, with the main picking falling in the later part of the year.',
       '## Why picking happens in rounds',
@@ -451,6 +481,11 @@ export const articles = [
     title: 'Cardamom pods vs seeds vs powder: which should you buy?',
     metaTitle: 'Cardamom Pods vs Seeds vs Powder: Which to Buy',
     summary: 'Quick answer: whole pods keep aroma longest; seeds and powder are convenient but lose fragrance faster.',
+    faq: [
+      { q: 'Which lasts longer: pods, seeds or powder?', a: 'Whole pods last longest because the husk keeps the oils sealed in. Seeds fade faster once out of the pod, and ground powder fades fastest.' },
+      { q: 'Which form is best for chai and Arabic coffee?', a: 'Whole pods, crushed just before use, for the freshest aroma.' },
+      { q: 'When are seeds or powder the better choice?', a: 'When you do not want the husk, or you want convenience, for example in some blends and sweets. Keep them sealed and use them sooner.' },
+    ],
     body: [
       'Cardamom is sold in three common forms: whole pods, loose seeds and ground powder. Each suits a different use.',
       '## Whole green pods',
@@ -475,6 +510,11 @@ export const articles = [
     title: 'How long does green cardamom last? Shelf life and storage',
     metaTitle: 'How Long Does Green Cardamom Last?',
     summary: 'Quick answer: stored whole, sealed, cool and dry, green cardamom keeps its aroma for many months; ground cardamom fades much sooner.',
+    faq: [
+      { q: 'How long does whole green cardamom last?', a: 'Kept sealed in a cool, dry place away from light, whole pods hold their fragrance for many months. Seeds and ground cardamom lose aroma sooner.' },
+      { q: 'What shortens the shelf life of cardamom?', a: 'Moisture is the biggest risk, followed by heat, direct sunlight and strong nearby smells. Opening the container often also lets aroma escape.' },
+      { q: 'How can I tell if cardamom has gone stale?', a: 'Pale pods that feel damp or smell weak when lightly crushed have usually lost quality. A good pod smells strong and sweet.' },
+    ],
     body: [
       'Whole green cardamom keeps well when it is protected from air, heat, light and moisture. Kept sealed in a cool, dry place, whole pods hold their fragrance for many months. Ground cardamom and loose seeds lose aroma faster.',
       '## What shortens shelf life',
@@ -499,6 +539,11 @@ export const articles = [
     title: 'How to check green cardamom quality at home: 6 simple tests',
     metaTitle: 'Check Green Cardamom Quality: 6 Simple Tests',
     summary: 'Quick answer: judge colour, size, dryness, cleanliness, aroma and seeds. Good pods are green, even, dry, clean and strongly fragrant.',
+    faq: [
+      { q: 'How can I check green cardamom quality at home?', a: 'Do six simple checks on a sample in good light: colour, size and uniformity, dryness, cleanliness, aroma, and the seeds inside the pod.' },
+      { q: 'What does good cardamom smell like?', a: 'Crush one pod gently. A good pod gives a strong, sweet, fresh fragrance straight away. A weak or musty smell suggests age or poor storage.' },
+      { q: 'What should the seeds inside look like?', a: 'Dark, plump and slightly sticky with natural oil, not pale, shrivelled or dusty.' },
+    ],
     body: [
       'You do not need a laboratory to judge green cardamom. Six simple checks, done on a sample in good light, tell you a lot before you place an order.',
       '## 1. Colour',
@@ -545,6 +590,11 @@ export const articles = [
     title: 'Buy cardamom (elaichi) online in India: a simple guide',
     metaTitle: 'Buy Cardamom (Elaichi) Online in India: Guide',
     summary: 'Quick answer: buy whole green cardamom direct from the farm, choose pod size by use, and compare prices on the same day.',
+    faq: [
+      { q: 'Which cardamom should I buy for chai and sweets?', a: 'Small green cardamom (elaichi). 7 mm is the everyday size, 8 mm suits gifting and premium use, and 6 mm or smaller suits grinding and blends.' },
+      { q: 'How much does cardamom cost?', a: 'The price follows the daily Spices Board auction and then changes by grade and pack size. See our live grade-wise green cardamom prices.' },
+      { q: 'Do you deliver across India?', a: 'Yes, we send by tracked courier across India, including Chennai, Bengaluru, Hyderabad, Delhi and North India. Payment is in advance and the delivery charge is confirmed on WhatsApp.' },
+    ],
     body: [
       'Quick answer: for the best aroma, buy whole green cardamom (elaichi) from a grower or packer in Kerala, pick the pod size that suits your use, and compare quotes for the same grade on the same day. Senvora Spices sells from our own farm in Idukki. See the live {link:products/|shop prices}.',
       '## Which cardamom should you buy?',
