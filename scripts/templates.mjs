@@ -383,8 +383,7 @@ export function layout(ctx, page, mainHtml) {
     : '';
   const ld = [...(page.jsonld || [])].map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`).join('\n    ');
   const analytics = site.analyticsId
-    ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${site.analyticsId}"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());var tt={};try{if(/[?&]internal=1/.test(location.search))localStorage.setItem('sv_internal','1');if(/[?&]internal=0/.test(location.search))localStorage.removeItem('sv_internal');if(localStorage.getItem('sv_internal')==='1')tt.traffic_type='internal'}catch(e){}gtag('config','${site.analyticsId}',tt);</script>`
+    ? `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());var tt={};try{if(/[?&]internal=1/.test(location.search))localStorage.setItem('sv_internal','1');if(/[?&]internal=0/.test(location.search))localStorage.removeItem('sv_internal');if(localStorage.getItem('sv_internal')==='1')tt.traffic_type='internal'}catch(e){}gtag('config','${site.analyticsId}',tt);(function(){var l=function(){var x=document.createElement('script');x.async=true;x.src='https://www.googletagmanager.com/gtag/js?id=${site.analyticsId}';document.head.appendChild(x)};var go=function(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(l)};if(document.readyState==='complete')go();else addEventListener('load',go)})();</script>`
     : '';
   const gsc = site.searchConsoleVerification ? `<meta name="google-site-verification" content="${esc(site.searchConsoleVerification)}" />` : '';
   const ogImage = absUrl('og-image.jpg');
@@ -429,6 +428,7 @@ export function layout(ctx, page, mainHtml) {
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?${fonts}&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><style>.hero-stage .pod-image{opacity:1!important}</style></noscript>
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fonts}&display=swap" /></noscript>
+    ${page.preloadSet ? `<link rel="preload" as="image" type="image/webp" imagesrcset="${page.preloadSet.srcset.map((x) => { const [u, w] = x.split(' '); return href(ctx, u) + ' ' + w; }).join(', ')}" imagesizes="${page.preloadSet.sizes}" />` : ''}
     ${page.preload ? `<link rel="preload" as="image" href="${href(ctx, page.preload)}" type="image/webp" />` : ''}
     <link rel="stylesheet" href="${href(ctx, 'assets/site.css')}?v=${ctx.version}" />
     ${ld}
