@@ -764,6 +764,8 @@ const shippingFaq = [
   { q: 'Can I return the spices?', a: 'These are food products, so we cannot accept returns or exchanges once the parcel is delivered. If your parcel arrives damaged or wrong, tell us on WhatsApp within 24 hours with a photo and we will make it right.' },
   { q: 'How long does delivery take?', a: 'We pack your order with care and send it by a tracked courier. The dispatch date, courier and delivery charge are confirmed on WhatsApp before you pay.' },
   { q: 'Will I get a bill?', a: 'Yes, we send a bill with your order.' },
+  { q: 'Do you ship outside India?', a: 'Retail orders ship within India. For export we currently quote the Gulf countries (UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain) on request. For any other country, message us on WhatsApp with your quantity and we will tell you if we can supply.' },
+  { q: 'Do you replace or refund a damaged parcel?', a: 'Yes. If a parcel arrives damaged or wrong, send us a photo on WhatsApp within 24 hours. We will send a replacement, or refund you if the item cannot be replaced.' },
 ];
 
 function shippingMain(ctx) {
