@@ -8,5 +8,5 @@ export const festiveOn = festiveSettings.enabled && today >= festiveSettings.sta
 
 // Small Santa hat on the header logo only. Separate from the full theme above. English pages only.
 // Set `enabled: false` to remove it. It also removes itself after `endsOn` (the site is rebuilt daily).
-export const hatSettings = { enabled: false, startsOn: '2026-12-01', endsOn: '2027-01-05' };
+export const hatSettings = { enabled: true, startsOn: '2026-12-01', endsOn: '2027-01-05' };
 export const hatOn = hatSettings.enabled && today >= hatSettings.startsOn && today <= hatSettings.endsOn;

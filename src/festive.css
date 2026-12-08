@@ -44,5 +44,7 @@
 
 /* Small Santa hat on the header logo (see hatSettings in content/festive.mjs). Not affected by the logo's colour filter. */
 .site-header .brand { position: relative; }
-.brand-hat { position: absolute; left: 3%; width: 12%; aspect-ratio: 64 / 60; bottom: 79%; transform: rotate(8deg); transform-origin: 50% 100%; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,.18)); }
-.brand-hat svg { display: block; }
+.brand-hat { position: absolute; left: 1.5%; width: 14%; aspect-ratio: 360 / 322; bottom: 75%; pointer-events: none; transform-origin: 55% 88%; animation: bh-sway 3.6s ease-in-out infinite alternate; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.2)); }
+.brand-hat img { display: block; width: 100%; height: 100%; }
+@keyframes bh-sway { from { transform: rotate(-2.5deg); } to { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .brand-hat { animation: none; } }

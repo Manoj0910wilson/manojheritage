@@ -2,7 +2,7 @@ import { site } from '../content/site.mjs';
 import { articles } from '../content/articles.mjs';
 import { markets } from '../content/markets.mjs';
 import { festiveOn, hatOn } from '../content/festive.mjs';
-const santaHat = '<span class="brand-hat" aria-hidden="true"><svg viewBox="0 0 64 60" width="100%" height="100%"><path d="M10 44 C12 26 24 12 44 10 C47 9 49 11 49 14 C49 22 52 34 56 44 Z" fill="#c8222b"/><path d="M30 14 C26 24 24 34 25 44 L10 44 C12 28 20 18 30 14 Z" fill="#a31a22" opacity=".55"/><circle cx="49" cy="12" r="7" fill="#fff" stroke="#d8d1c2" stroke-width="1.2"/><rect x="5" y="41" width="56" height="13" rx="6.5" fill="#fff" stroke="#d8d1c2" stroke-width="1.2"/></svg></span>';
+const santaHat = (ctx) => `<span class="brand-hat" aria-hidden="true"><img src="${href(ctx, 'assets/santa-hat.webp')}" alt="" width="360" height="322" decoding="async" /></span>`;
 
 /* ---------- helpers ---------- */
 export const esc = (value = '') => String(value)
@@ -71,7 +71,7 @@ function header(ctx, page) {
   <a class="skip-link" href="#main">${isAr ? 'تخطَّ إلى المحتوى' : 'Skip to content'}</a>
   <header class="site-header" data-header>
     <a class="brand" href="${href(ctx, isAr ? 'ar/' : '')}" aria-label="Senvora Spices home">
-      <img src="${href(ctx, 'assets/senvora-spices-logo.svg')}" alt="Senvora Spices" width="196" height="47" />${hatOn && !isAr ? santaHat : ''}
+      <img src="${href(ctx, 'assets/senvora-spices-logo.svg')}" alt="Senvora Spices" width="196" height="47" />${hatOn && !isAr ? santaHat(ctx) : ''}
     </a>
     <nav class="desktop-nav" aria-label="${isAr ? 'التنقل الرئيسي' : 'Primary navigation'}">${links}</nav>
     <div class="header-actions">
