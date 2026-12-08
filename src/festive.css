@@ -41,3 +41,8 @@
 /* keep the hanging lights clear of page titles and breadcrumbs on inner pages */
 .festive.on-page main { padding-top: 40px; }
 .fest-home { z-index: 3; }
+
+/* Small Santa hat on the header logo (see hatSettings in content/festive.mjs). Not affected by the logo's colour filter. */
+.site-header .brand { position: relative; }
+.brand-hat { position: absolute; left: 3%; width: 12%; aspect-ratio: 64 / 60; bottom: 79%; transform: rotate(8deg); transform-origin: 50% 100%; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,.18)); }
+.brand-hat svg { display: block; }
