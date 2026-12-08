@@ -46,6 +46,7 @@ export const costPackPrice = (g, kg) => (cb(g) ? Math.ceil((cb(g).cost * kg + pa
 export const retailPerKg = (g, kg = 1) => cb(g) ? Math.round((cb(g).cost * kg + packProfit(g, kg)) / kg / 10) * 10 : round(Math.max(market(g), costPerKg(g)) * (1 + settings.retailMargin) * (1 - tierOff(kg)));
 export const wholesalePerKg = (g) => round(Math.max(market(g), costPerKg(g)) * (1 + (cb(g) ? cb(g).wholesale : settings.wholesaleMargin)));
 
+export const updatedISO = data.updated || data.auctionDate;
 const d = new Date((data.updated || data.auctionDate) + 'T00:00:00Z');
 export const updatedLabel = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 export const auctionLabel = data.auctionDate ? new Date(data.auctionDate + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : updatedLabel;

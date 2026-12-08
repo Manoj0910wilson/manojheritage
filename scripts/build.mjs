@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { build as esbuild } from 'esbuild';
 import { site } from '../content/site.mjs';
 import { articles } from '../content/articles.mjs';
+import { updatedISO } from '../content/pricing.mjs';
 import { makeCtx, layout, absUrl, plainText, breadcrumbLd, faqLd } from './templates.mjs';
 import { englishPages } from './pages-en.mjs';
 import { arabicPages } from './pages-ar.mjs';
@@ -36,7 +37,7 @@ const sitemap = [];
 const articleLd = (ctx, a) => ({
   '@context': 'https://schema.org', '@type': 'Article',
   headline: a.title, description: a.summary, inLanguage: 'en',
-  datePublished: site.published, dateModified: site.published,
+  datePublished: site.published, dateModified: /price|elaichi|100g-250g|festive/.test(ctx.path) ? updatedISO : site.contentModified,
   mainEntityOfPage: absUrl(ctx.path),
   image: absUrl('og-image.jpg'),
   author: { '@type': 'Person', name: site.author.name, jobTitle: site.author.title, worksFor: { '@id': `${site.url}/#organization` }, url: `${site.url}/about/` },
@@ -89,7 +90,7 @@ const urlEntry = (p) => {
       + `<xhtml:link rel="alternate" hreflang="x-default" href="${absUrl(p.alternates.en)}"/>`
     : '';
   const priority = p.path === '' ? '1.0' : /^(products|markets)\//.test(p.path) ? '0.9' : '0.7';
-  return `<url><loc>${absUrl(p.path)}</loc><lastmod>${site.published}</lastmod><priority>${priority}</priority>${alts}</url>`;
+  return `<url><loc>${absUrl(p.path)}</loc><lastmod>${/^(|products\/|products\/green-cardamom\/|products\/green-cardamom-price-list\/|ar\/|ar\/products\/.*)$|price|elaichi/.test(p.path) ? updatedISO : site.contentModified}</lastmod><priority>${priority}</priority>${alts}</url>`;
 };
 await writeFile(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap.map(urlEntry).join('\n')}\n</urlset>\n`);
 // Backup sitemaps: no hreflang extensions (some crawlers fetch the plain format more reliably)

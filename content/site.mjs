@@ -30,6 +30,7 @@ export const site = {
 
   // Dates used in article markup and the sitemap.
   published: '2026-11-06',
+  contentModified: '2026-12-08',
   // Shown as the writer on journal articles (first name only). Change here to rename everywhere.
   author: { name: 'Manoj', title: 'Founder, Senvora Spices' },
 };

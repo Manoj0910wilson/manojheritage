@@ -64,6 +64,21 @@ const sampleWa = whatsappLink('Hello Senvora Spices, I would like to request a c
 /* =========================================================
    HOME (keeps the approved animated design, now pre-rendered)
    ========================================================= */
+const homeFaq = [
+  { q: 'Where does Senvora Spices\u2019 green cardamom come from?', a: 'It comes from our own 5-acre farm at Muthanmudi, Pallivasal, Idukki, Kerala. We pick from August to December in 5 rounds as the pods ripen.' },
+  { q: 'What is the cardamom (elaichi) price today?', a: 'Cardamom prices change every day with the Spices Board auction. Our live rate for each size, retail and wholesale, is on the {link:products/green-cardamom-price-list/|cardamom price list}.' },
+  { q: 'Which size should I buy: 8 mm, 7 mm or 6 mm?', a: '8 mm Extra Bold pods are the largest and plumpest, a good choice when you want the pods to look and smell their best. 7 mm Bold suits daily chai, sweets and baking. 6 mm is a value size for blends, bakery and mixes. Read the {link:journal/which-cardamom-grade-should-i-buy/|grade guide} to compare.' },
+  { q: 'How do I order green cardamom online in India?', a: 'Choose a size and weight in the {link:products/|shop} and send the order on WhatsApp +91 89395 35151. We take advance payment by UPI or bank transfer and send by tracked courier. See {link:shipping-and-returns/|shipping and returns}.' },
+  { q: 'Do you sell cardamom wholesale or for export?', a: 'Yes. Wholesale prices apply from 25 kg, and we quote Gulf export orders on request. See {link:india/bulk-cardamom-wholesale/|bulk and wholesale} and the {link:export/|export process}.' },
+];
+const aboutFaq = [
+  { q: 'Who runs Senvora Spices?', a: 'Senvora Spices is a family-run business founded by Manoj. The family has farmed cardamom at Muthanmudi, Pallivasal, Idukki for about 25 years, since his grandfather started the farm.' },
+  { q: 'Where is the Senvora Spices farm?', a: 'Our own 5-acre cardamom farm is at Muthanmudi, Pallivasal, in the Idukki district of Kerala. The business address is in Chennai, Tamil Nadu.' },
+  { q: 'When is the cardamom harvested?', a: 'We pick from August to December, in 5 rounds, as the pods ripen.' },
+  { q: 'How is the cardamom dried?', a: 'After picking, the pods are dried at a drying facility that we rent.' },
+  { q: 'Is Senvora cardamom certified organic?', a: 'We do not claim organic status or any certification on this site. We are registered as a micro enterprise under Udyam (UDYAM-TN-02-0531426). We will add FSSAI and export registrations here only once we hold them.' },
+];
+
 function homeMain(ctx) {
   const img = (name) => href(ctx, `assets/img/${name}`);
   const stage = (name) => href(ctx, `assets/stages/${name}`);
@@ -248,7 +263,11 @@ function homeMain(ctx) {
           <a class="outline-button dark-outline" href="${href(ctx, 'request-a-sample/')}">Request a sample <span>↗</span></a>
         </div>
       </div>
-    </section>`;
+    </section>
+    <section class="content-wrap narrow home-faq" aria-labelledby="home-faq-title">
+      <h2 id="home-faq-title" class="h2-small">Common questions</h2>
+      ${faqList(homeFaq, ctx)}
+    </section>`.replace(/\{link:([^|}]+)\|([^}]+)\}/g, (_, p, l) => `<a href="${href(ctx, p)}">${l}</a>`);
 }
 
 /* =========================================================
@@ -309,6 +328,8 @@ function aboutMain(ctx) {
       <p>We talk to spice importers and wholesalers, coffee and tea blenders, bakeries and sweet makers, and food manufacturers. If you buy for the {link:markets/uae/|UAE}, {link:markets/saudi-arabia/|Saudi Arabia}, {link:markets/qatar/|Qatar}, {link:markets/kuwait/|Kuwait}, {link:markets/oman/|Oman} or {link:markets/bahrain/|Bahrain}, we would be glad to hear from you. Buyers from other countries are welcome to get in touch too.</p>
       <h2>Working with us</h2>
       <p>Read how an order works on our {link:export/|export process page}, browse the {link:faq/|frequently asked questions}, or {link:request-a-sample/|request a sample} to begin.</p>
+      <h2>About Senvora Spices: common questions</h2>
+      ${faqList(aboutFaq, ctx)}
     </section>
   </div>
   ${ctaBand(ctx, { kicker: 'Start a conversation', title: 'Tell us what you are looking for.', text: 'A short message is enough. We will reply with next steps.', primary: { label: 'Request a sample', path: 'request-a-sample/' }, secondary: { label: 'Chat on WhatsApp', path: waHello, external: true } })}`
@@ -934,9 +955,10 @@ export function englishPages() {
     bodyClass: 'is-home',
     alternates: { en: '', ar: 'ar/' }, alt: 'ar/',
     jsonld: () => [organizationLd(), websiteLd()],
+    faq: homeFaq,
     render: homeMain,
   });
-  add({ path: 'about/', title: 'About Senvora Spices Idukki, Kerala', description: 'Senvora Spices (Idukki, Kerala) supplies premium green cardamom from Pallivasal, Idukki to buyers in India and the Gulf. Our story, values and how we work.', crumbs: [{ name: 'About' }], render: aboutMain });
+  add({ path: 'about/', title: 'About Senvora Spices Idukki, Kerala', description: 'Senvora Spices (Idukki, Kerala) supplies premium green cardamom from Pallivasal, Idukki to buyers in India and the Gulf. Our story, values and how we work.', crumbs: [{ name: 'About' }], faq: aboutFaq, render: aboutMain });
   add({ path: 'cart/', title: 'Your Cart', description: 'Review your Senvora Spices cart and place your cardamom order.', noindex: true, bodyClass: 'on-page is-cart', render: cartMain });
   add({ path: 'products/', title: 'Shop Green Cardamom: 25 g to 10 kg Packs, Idukki', description: 'Shop green cardamom (elaichi) from Idukki, Kerala. Choose 8 mm, 7 mm or 6 mm pods and a 25 g to 10 kg pack, then order on WhatsApp. Bulk wholesale available.', crumbs: [{ name: 'Products' }], jsonld: shopLd, render: productsIndexMain });
   add({
