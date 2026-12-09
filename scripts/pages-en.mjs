@@ -91,7 +91,7 @@ function homeMain(ctx) {
     <canvas class="float-pod" data-float-pod data-frames="${href(ctx, 'assets/pod/f')}" data-count="62" width="560" height="273" aria-hidden="true"></canvas>
     <section class="range-hero" aria-labelledby="hero-title" data-pod="0.78,0.52,340,-4,0" data-pod-m="0.74,0.87,300,-4,0">
       <a class="range-banner" href="${href(ctx, 'products/')}" aria-label="Shop the Senvora Spices range">
-        <picture><source media="(max-width: 720px)" srcset="${href(ctx, 'assets/m/hero-m.webp')}" width="780" height="900" /><img src="${href(ctx, 'assets/range-banner-900.webp')}" srcset="${href(ctx, 'assets/range-banner-640.webp')} 640w, ${href(ctx, 'assets/range-banner-900.webp')} 900w, ${href(ctx, 'assets/range-banner-1672.webp')} 1400w" sizes="(max-width: 1400px) 100vw, 1400px" alt="Senvora Spices: green cardamom from our own farm in Idukki, Kerala, with black pepper and tea powder" width="1400" height="788" fetchpriority="high" decoding="async" /></picture>
+        <picture><source media="(max-width: 720px)" srcset="${href(ctx, 'assets/m/hero-m2.webp')}" width="780" height="617" /><img src="${href(ctx, 'assets/range-banner-900.webp')}" srcset="${href(ctx, 'assets/range-banner-640.webp')} 640w, ${href(ctx, 'assets/range-banner-900.webp')} 900w, ${href(ctx, 'assets/range-banner-1672.webp')} 1400w" sizes="(max-width: 1400px) 100vw, 1400px" alt="Senvora Spices: green cardamom from our own farm in Idukki, Kerala, with black pepper and tea powder" width="1400" height="788" fetchpriority="high" decoding="async" /></picture>
       </a>
       <div class="range-copy">
         <p class="eyebrow">Buy cardamom (elaichi) · Idukki, Kerala</p>
@@ -992,7 +992,7 @@ export function englishPages() {
 
   add({
     path: '',
-    preloadMobile: 'assets/m/hero-m.webp',
+    preloadMobile: 'assets/m/hero-m2.webp',
     preloadSet: { media: '(min-width: 721px)', srcset: ['assets/range-banner-640.webp 640w', 'assets/range-banner-900.webp 900w', 'assets/range-banner-1672.webp 1400w'], sizes: '(max-width: 1400px) 100vw, 1400px' },
     title: 'Buy Cardamom (Elaichi) Online, Idukki',
     description: 'Buy cardamom (elaichi) direct from our Idukki farm: 8, 7 and 6 mm green pods, 1 to 10 kg packs, bulk wholesale. Live prices, India and Gulf.',

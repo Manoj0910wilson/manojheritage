@@ -14,8 +14,8 @@
   /* ---------- hero ---------- */
   body:has(.m-range) .range-hero { padding: 0; position: relative; background: var(--ivory); }
   body:has(.m-range) .range-banner { max-width: none; margin: 0; border-radius: 0; box-shadow: none; background: transparent; }
-  body:has(.m-range) .range-banner img { width: 100%; height: auto; aspect-ratio: 780 / 900; object-fit: cover; transition: none; }
-  body:has(.m-range) .range-copy { position: relative; z-index: 3; margin-top: -28px; padding: 0 24px 8px; gap: 10px; }
+  body:has(.m-range) .range-banner img { width: 100%; height: auto; aspect-ratio: 780 / 617; object-fit: cover; transition: none; }
+  body:has(.m-range) .range-copy { position: relative; z-index: 3; margin-top: 6px; padding: 0 24px 8px; gap: 10px; }
   body:has(.m-range) .range-copy .eyebrow { color: var(--gold-text); }
   body:has(.m-range) .range-copy h1 { font-size: clamp(36px, 11vw, 44px); line-height: 1.04; letter-spacing: -.4px; }
   body:has(.m-range) .range-copy .hero-lede { font-size: 14.5px; line-height: 1.6; max-width: 34ch; }
