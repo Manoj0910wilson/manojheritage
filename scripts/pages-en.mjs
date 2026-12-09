@@ -91,7 +91,7 @@ function homeMain(ctx) {
     <canvas class="float-pod" data-float-pod data-frames="${href(ctx, 'assets/pod/f')}" data-count="62" width="560" height="273" aria-hidden="true"></canvas>
     <section class="range-hero" aria-labelledby="hero-title" data-pod="0.78,0.52,340,-4,0" data-pod-m="0.74,0.87,300,-4,0">
       <a class="range-banner" href="${href(ctx, 'products/')}" aria-label="Shop the Senvora Spices range">
-        <img src="${href(ctx, 'assets/range-banner-900.webp')}" srcset="${href(ctx, 'assets/range-banner-640.webp')} 640w, ${href(ctx, 'assets/range-banner-900.webp')} 900w, ${href(ctx, 'assets/range-banner-1672.webp')} 1400w" sizes="(max-width: 1400px) 100vw, 1400px" alt="Senvora Spices range: black pepper, green cardamom and tea powder pouches. Small pod, big difference." width="1400" height="788" fetchpriority="high" decoding="async" />
+        <picture><source media="(max-width: 720px)" srcset="${href(ctx, 'assets/m/hero-m.webp')}" width="780" height="900" /><img src="${href(ctx, 'assets/range-banner-900.webp')}" srcset="${href(ctx, 'assets/range-banner-640.webp')} 640w, ${href(ctx, 'assets/range-banner-900.webp')} 900w, ${href(ctx, 'assets/range-banner-1672.webp')} 1400w" sizes="(max-width: 1400px) 100vw, 1400px" alt="Senvora Spices: green cardamom from our own farm in Idukki, Kerala, with black pepper and tea powder" width="1400" height="788" fetchpriority="high" decoding="async" /></picture>
       </a>
       <div class="range-copy">
         <p class="eyebrow">Buy cardamom (elaichi) · Idukki, Kerala</p>
@@ -106,6 +106,48 @@ function homeMain(ctx) {
     </section>
 
     ${festiveOn ? festiveHome(ctx) : ''}
+
+    <section class="m-only m-range" aria-labelledby="m-range-title">
+      <div class="m-kick">Our products</div>
+      <h2 id="m-range-title">Our range</h2>
+      <div class="m-best">
+        ${[shop[0], shop[2], shop[1]].map((p, n) => {
+          const vs = p.grades.flatMap((g) => g.variants);
+          const from = Math.min(...vs.map((v) => v.price));
+          const label = { 'green-cardamom': 'Cardamom', 'black-pepper': 'Black pepper', 'tea-powder': 'Tea powder' }[p.id] || p.name;
+          return `<a href="${href(ctx, p.link)}"><img src="${href(ctx, `assets/m/pk${n + 1}.webp`)}" alt="${esc(p.alt)}" width="140" height="140" loading="lazy" decoding="async" /><b>${esc(label)}</b><span>from ₹${from.toLocaleString('en-IN')}</span></a>`;
+        }).join('')}
+      </div>
+    </section>
+
+    <section class="m-only m-story" aria-labelledby="m-story-title">
+      <div class="m-pad">
+        <div class="m-kick">The farm</div>
+        <h2 id="m-story-title">A small pod.<br /><em>A lasting impression.</em></h2>
+        <p>Our grandfather started this farm at Muthanmudi, Pallivasal, Idukki about 25 years ago. We pick from August to December, in five rounds, as the pods ripen.</p>
+        <p class="m-facts">5 acres <i>·</i> 25 years <i>·</i> 5 pickings</p>
+      </div>
+      <img class="m-blob m-blob-plant" src="${href(ctx, 'assets/m/plant-m.webp')}" alt="Cardamom plants growing in the shade on our farm in Idukki" width="620" height="741" loading="lazy" decoding="async" />
+      <img class="m-blob m-blob-hand" src="${href(ctx, 'assets/m/hand-m.webp')}" alt="A handful of freshly picked green cardamom pods from our farm" width="620" height="654" loading="lazy" decoding="async" />
+      <div class="m-pad">
+        <div class="m-kick">Picked and sorted</div>
+        <h2>Chosen for colour,<br /><em>aroma and size</em></h2>
+        <p>Pods are picked and sorted by hand, then selected for colour, aroma and condition before they are prepared for sale.</p>
+        <a class="m-link" href="${href(ctx, 'products/')}">View the range</a>
+      </div>
+    </section>
+
+    <section class="m-only m-gallery" aria-labelledby="m-gallery-title">
+      <div class="m-kick">From the farm</div>
+      <h2 id="m-gallery-title">Idukki, <em>as it grows</em></h2>
+      <div class="m-grid">
+        <img src="${href(ctx, 'assets/m/g0.webp')}" alt="Green cardamom pods and a flower on the plant" width="480" height="480" loading="lazy" decoding="async" />
+        <img src="${href(ctx, 'assets/m/g1.webp')}" alt="Black pepper vines with green berries" width="480" height="480" loading="lazy" decoding="async" />
+        <img src="${href(ctx, 'assets/m/g2.webp')}" alt="Cardamom stalks in the shade on the farm" width="480" height="480" loading="lazy" decoding="async" />
+        <img src="${href(ctx, 'assets/m/g3.webp')}" alt="A hand holding green cardamom pods" width="480" height="480" loading="lazy" decoding="async" />
+      </div>
+      <p class="m-follow">Follow <a href="https://www.instagram.com/senvora_spices/" target="_blank" rel="noopener">@senvora_spices</a></p>
+    </section>
 
     <section class="cflow" id="shop-range" aria-labelledby="cflow-title" data-cflow>
       <div class="cflow-head">
@@ -949,7 +991,8 @@ export function englishPages() {
 
   add({
     path: '',
-    preloadSet: { srcset: ['assets/range-banner-640.webp 640w', 'assets/range-banner-900.webp 900w', 'assets/range-banner-1672.webp 1400w'], sizes: '(max-width: 1400px) 100vw, 1400px' },
+    preloadMobile: 'assets/m/hero-m.webp',
+    preloadSet: { media: '(min-width: 721px)', srcset: ['assets/range-banner-640.webp 640w', 'assets/range-banner-900.webp 900w', 'assets/range-banner-1672.webp 1400w'], sizes: '(max-width: 1400px) 100vw, 1400px' },
     title: 'Buy Cardamom (Elaichi) Online, Idukki',
     description: 'Buy cardamom (elaichi) direct from our Idukki farm: 8, 7 and 6 mm green pods, 1 to 10 kg packs, bulk wholesale. Live prices, India and Gulf.',
     bodyClass: 'is-home',

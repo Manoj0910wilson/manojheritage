@@ -429,7 +429,8 @@ export function layout(ctx, page, mainHtml) {
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?${fonts}&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><style>.hero-stage .pod-image{opacity:1!important}</style></noscript>
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fonts}&display=swap" /></noscript>
-    ${page.preloadSet ? `<link rel="preload" as="image" type="image/webp" imagesrcset="${page.preloadSet.srcset.map((x) => { const [u, w] = x.split(' '); return href(ctx, u) + ' ' + w; }).join(', ')}" imagesizes="${page.preloadSet.sizes}" />` : ''}
+    ${page.preloadSet ? `<link rel="preload" as="image" type="image/webp" imagesrcset="${page.preloadSet.srcset.map((x) => { const [u, w] = x.split(' '); return href(ctx, u) + ' ' + w; }).join(', ')}" imagesizes="${page.preloadSet.sizes}"${page.preloadSet.media ? ` media="${page.preloadSet.media}"` : ''} />` : ''}
+    ${page.preloadMobile ? `<link rel="preload" as="image" type="image/webp" href="${href(ctx, page.preloadMobile)}" media="(max-width: 720px)" />` : ''}
     ${page.preload ? `<link rel="preload" as="image" href="${href(ctx, page.preload)}" type="image/webp" />` : ''}
     <link rel="stylesheet" href="${href(ctx, 'assets/site.css')}?v=${ctx.version}" />
     ${ld}

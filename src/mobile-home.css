@@ -1,0 +1,73 @@
+/* Mobile home page: minimal, ink-wash photo style.
+   Everything is scoped to the home page (it is the only page with .m-range)
+   and to phones, so desktop and every other page are untouched. */
+.m-only { display: none; }
+
+@media (max-width: 720px) {
+  .m-only { display: block; }
+  body:has(.m-range) { background: var(--ivory); }
+
+  /* retire the desktop-only blocks on phones; their content lives on the product pages */
+  body:has(.m-range) :is(.cflow, .intro-section, .explode) { display: none; }
+  body:has(.m-range) .markets-visual { display: none; }
+
+  /* ---------- hero ---------- */
+  body:has(.m-range) .range-hero { padding: 0; position: relative; background: var(--ivory); }
+  body:has(.m-range) .range-banner { max-width: none; margin: 0; border-radius: 0; box-shadow: none; background: transparent; }
+  body:has(.m-range) .range-banner img { width: 100%; height: auto; aspect-ratio: 780 / 900; object-fit: cover; transition: none; }
+  body:has(.m-range) .range-copy { position: relative; z-index: 3; margin-top: -28px; padding: 0 24px 8px; gap: 10px; }
+  body:has(.m-range) .range-copy .eyebrow { color: var(--gold-text); }
+  body:has(.m-range) .range-copy h1 { font-size: clamp(36px, 11vw, 44px); line-height: 1.04; letter-spacing: -.4px; }
+  body:has(.m-range) .range-copy .hero-lede { font-size: 14.5px; line-height: 1.6; max-width: 34ch; }
+  body:has(.m-range) .range-copy .hero-markets { display: none; }
+  body:has(.m-range) .range-copy .hero-actions { gap: 14px 20px; margin-top: 10px; }
+  body:has(.m-range) .range-copy .solid-button { padding: 13px 22px; font-size: 14px; }
+  body:has(.m-range) .range-copy .text-button { font-size: 14px; color: var(--leaf); border-bottom: 1px solid var(--gold); padding-bottom: 2px; }
+
+  /* ---------- shared bits ---------- */
+  .m-kick { font-size: 10.5px; letter-spacing: .2em; color: var(--gold-text); font-weight: 700; text-transform: uppercase; }
+  .m-only h2 { margin: 8px 0 0; font-family: var(--serif); font-size: 31px; line-height: 1.08; color: var(--leaf); font-weight: 600; }
+  .m-only h2 em { font-style: normal; color: var(--gold-em); }
+  .m-only p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.6; color: #59645b; }
+  .m-pad { padding: 0 24px; position: relative; z-index: 2; }
+  .m-link { display: inline-block; margin-top: 14px; font-size: 14px; color: var(--leaf); border-bottom: 1px solid var(--gold); padding: 8px 0 2px; }
+
+  /* ---------- range ---------- */
+  .m-range { margin-top: 44px; text-align: center; padding: 0 12px; }
+  .m-best { display: flex; gap: 6px; margin-top: 16px; }
+  .m-best a { flex: 1; text-align: center; color: inherit; min-width: 0; }
+  .m-best img { width: 100%; max-width: 118px; height: auto; aspect-ratio: 1; object-fit: contain; display: block; margin: 0 auto; }
+  .m-best b { display: block; font-family: var(--serif); font-size: 16.5px; color: var(--leaf); font-weight: 600; margin-top: -2px; }
+  .m-best span { font-size: 12px; color: #667267; }
+
+  /* ---------- farm story ---------- */
+  .m-story { margin-top: 44px; overflow: hidden; }
+  .m-facts { font-size: 12.5px !important; color: var(--leaf) !important; letter-spacing: .02em; }
+  .m-facts i { color: var(--gold); font-style: normal; margin: 0 4px; }
+  .m-blob { display: block; height: auto; }
+  .m-blob-plant { width: min(360px, 94%); margin: -2px auto 0; }
+  .m-blob-hand { width: min(340px, 88%); margin: 4px auto 14px -6px; }
+
+  /* ---------- gallery ---------- */
+  .m-gallery { margin-top: 40px; text-align: center; padding: 0 24px; }
+  .m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+  .m-grid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; display: block; }
+  .m-gallery .m-follow { font-size: 12.5px; color: #667267; margin-top: 12px; }
+  .m-follow a { color: var(--leaf); font-weight: 600; padding: 10px 2px; }
+
+  /* ---------- sections below, in the same calm tone ---------- */
+  body:has(.m-range) .guide-chips { padding-top: 48px; }
+  body:has(.m-range) .markets-section { padding-top: 48px; padding-bottom: 40px; }
+  body:has(.m-range) .contact-section { padding: 64px 24px 56px; }
+  body:has(.m-range) .contact-grid h2 { font-size: 34px; line-height: 1.1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-blob { animation: none; }
+}
+
+/* soft ivory fade so the logo stays readable over the photo at the very top */
+@media (max-width: 720px) {
+  body:has(.m-range) .range-banner { position: relative; }
+  body:has(.m-range) .range-banner::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 104px; z-index: 1; pointer-events: none; background: linear-gradient(var(--ivory) 30%, rgba(246, 241, 231, 0)); }
+}
