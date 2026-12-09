@@ -120,34 +120,6 @@ function homeMain(ctx) {
       </div>
     </section>
 
-    <section class="m-only m-story" aria-labelledby="m-story-title">
-      <div class="m-pad">
-        <div class="m-kick">The farm</div>
-        <h2 id="m-story-title">A small pod.<br /><em>A lasting impression.</em></h2>
-        <p>Our grandfather started this farm at Muthanmudi, Pallivasal, Idukki about 25 years ago. We pick from August to December, in five rounds, as the pods ripen.</p>
-        <p class="m-facts">5 acres <i>·</i> 25 years <i>·</i> 5 pickings</p>
-      </div>
-      <img class="m-blob m-blob-plant" src="${href(ctx, 'assets/m/plant-m.webp')}" alt="Cardamom plants growing in the shade on our farm in Idukki" width="620" height="741" loading="lazy" decoding="async" />
-      <img class="m-blob m-blob-hand" src="${href(ctx, 'assets/m/hand-m.webp')}" alt="A handful of freshly picked green cardamom pods from our farm" width="620" height="654" loading="lazy" decoding="async" />
-      <div class="m-pad">
-        <div class="m-kick">Picked and sorted</div>
-        <h2>Chosen for colour,<br /><em>aroma and size</em></h2>
-        <p>Pods are picked and sorted by hand, then selected for colour, aroma and condition before they are prepared for sale.</p>
-        <a class="m-link" href="${href(ctx, 'products/')}">View the range</a>
-      </div>
-    </section>
-
-    <section class="m-only m-gallery" aria-labelledby="m-gallery-title">
-      <div class="m-kick">From the farm</div>
-      <h2 id="m-gallery-title">Idukki, <em>as it grows</em></h2>
-      <div class="m-grid">
-        <img src="${href(ctx, 'assets/m/g0.webp')}" alt="Green cardamom pods and a flower on the plant" width="480" height="480" loading="lazy" decoding="async" />
-        <img src="${href(ctx, 'assets/m/g1.webp')}" alt="Black pepper vines with green berries" width="480" height="480" loading="lazy" decoding="async" />
-        <img src="${href(ctx, 'assets/m/g2.webp')}" alt="Cardamom stalks in the shade on the farm" width="480" height="480" loading="lazy" decoding="async" />
-        <img src="${href(ctx, 'assets/m/g3.webp')}" alt="A hand holding green cardamom pods" width="480" height="480" loading="lazy" decoding="async" />
-      </div>
-      <p class="m-follow">Follow <a href="https://www.instagram.com/senvora_spices/" target="_blank" rel="noopener">@senvora_spices</a></p>
-    </section>
 
     <section class="cflow" id="shop-range" aria-labelledby="cflow-title" data-cflow>
       <div class="cflow-head">
@@ -268,6 +240,35 @@ function homeMain(ctx) {
         <a class="solid-button" href="${href(ctx, 'products/green-cardamom/')}">See specifications <span aria-hidden="true">↗</span></a>
       </div>
       <p class="pack-line">Retail packs <strong>25 g to 10 kg</strong> · Wholesale on request · <a href="${href(ctx, 'products/green-cardamom-price-list/')}">Cardamom price today</a> · Now also <a href="${href(ctx, 'products/tea-powder/')}">tea powder</a></p>
+    </section>
+
+    <section class="m-only m-story" aria-labelledby="m-story-title">
+      <div class="m-pad">
+        <div class="m-kick">The farm</div>
+        <h2 id="m-story-title">A small pod.<br /><em>A lasting impression.</em></h2>
+        <p>Our grandfather started this farm at Muthanmudi, Pallivasal, Idukki about 25 years ago. We pick from August to December, in five rounds, as the pods ripen.</p>
+        <p class="m-facts">5 acres <i>·</i> 25 years <i>·</i> 5 pickings</p>
+      </div>
+      <img class="m-blob m-blob-plant" src="${href(ctx, 'assets/m/plant-m.webp')}" alt="Cardamom plants growing in the shade on our farm in Idukki" width="620" height="741" loading="lazy" decoding="async" />
+      <img class="m-blob m-blob-hand" src="${href(ctx, 'assets/m/hand-m.webp')}" alt="A handful of freshly picked green cardamom pods from our farm" width="620" height="654" loading="lazy" decoding="async" />
+      <div class="m-pad">
+        <div class="m-kick">Picked and sorted</div>
+        <h2>Chosen for colour,<br /><em>aroma and size</em></h2>
+        <p>Pods are picked and sorted by hand, then selected for colour, aroma and condition before they are prepared for sale.</p>
+        <a class="m-link" href="${href(ctx, 'products/')}">View the range</a>
+      </div>
+    </section>
+
+    <section class="m-only m-gallery" aria-labelledby="m-gallery-title">
+      <div class="m-kick">From the farm</div>
+      <h2 id="m-gallery-title">Idukki, <em>as it grows</em></h2>
+      <div class="m-grid">
+        <img src="${href(ctx, 'assets/m/g0.webp')}" alt="Green cardamom pods and a flower on the plant" width="480" height="480" loading="lazy" decoding="async" />
+        <img src="${href(ctx, 'assets/m/g1.webp')}" alt="Black pepper vines with green berries" width="480" height="480" loading="lazy" decoding="async" />
+        <img src="${href(ctx, 'assets/m/g2.webp')}" alt="Cardamom stalks in the shade on the farm" width="480" height="480" loading="lazy" decoding="async" />
+        <img src="${href(ctx, 'assets/m/g3.webp')}" alt="A hand holding green cardamom pods" width="480" height="480" loading="lazy" decoding="async" />
+      </div>
+      <p class="m-follow">Follow <a href="https://www.instagram.com/senvora_spices/" target="_blank" rel="noopener">@senvora_spices</a></p>
     </section>
 
     <section class="guide-chips" aria-labelledby="guides-title">

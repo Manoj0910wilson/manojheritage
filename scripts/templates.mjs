@@ -129,13 +129,12 @@ function footer(ctx) {
         <p>Pure cardamom. Rooted in Idukki.</p>
         <p class="footer-small">Premium green cardamom from Idukki, Kerala, India, for buyers in India and importers in the Gulf.</p>
       </div>
-      <div><h3>Products</h3>
+      <div><details class="f-col" open><summary><h3>Products</h3></summary>
         <a href="${href(ctx, 'products/green-cardamom/')}">Whole green cardamom</a>
         <a href="${href(ctx, 'products/green-cardamom-price-list/')}">Cardamom price today</a>
         <a href="${href(ctx, 'products/cardamom-seeds/')}">Cardamom seeds</a>
         <a href="${href(ctx, 'request-a-sample/')}">Request a sample</a>
-      
-        <h3 class="footer-sub">Buyer guides</h3>
+        </details><details class="f-col" open><summary><h3 class="footer-sub">Buyer guides</h3></summary>
         <a href="${href(ctx, 'green-cardamom-guide/')}">Complete cardamom guide</a>
         <a href="${href(ctx, 'journal/how-to-buy-green-cardamom-in-bulk-in-india/')}">Buy cardamom in bulk</a>
         <a href="${href(ctx, 'journal/indian-cardamom-grades-agb-ageb-explained/')}">Cardamom grades</a>
@@ -149,24 +148,25 @@ function footer(ctx) {
         <a href="${href(ctx, 'journal/building-clearer-conversations-across-the-supply-chain/')}">Clear supply-chain talks</a>
         <a href="${href(ctx, 'journal/how-long-does-green-cardamom-last/')}">How long cardamom lasts</a>
         <a href="${href(ctx, 'journal/cardamom-packing-for-export-what-to-specify/')}">Packing for export</a>
-
-        <h3 class="footer-sub">Pepper and tea</h3>
+        </details><details class="f-col" open><summary><h3 class="footer-sub">Pepper and tea</h3></summary>
         <a href="${href(ctx, 'products/black-pepper/')}">Black pepper</a>
         <a href="${href(ctx, 'products/tea-powder/')}">Tea powder</a>
         <a href="${href(ctx, 'journal/black-pepper-price-per-kg-india-what-decides-it/')}">What decides pepper price</a>
         <a href="${href(ctx, 'journal/whole-vs-ground-black-pepper-how-to-buy-and-store/')}">Whole vs ground pepper</a>
         <a href="${href(ctx, 'journal/how-to-make-strong-masala-chai-tea-powder-cardamom/')}">Strong masala chai</a>
         <a href="${href(ctx, 'journal/ctc-tea-powder-how-to-choose-and-store/')}">Choosing CTC tea powder</a>
+        </details>
       </div>
-      <div><h3>Markets</h3>
+      <div><details class="f-col" open><summary><h3>Markets</h3></summary>
         <a href="${href(ctx, 'india/')}">India</a>
         <a href="${href(ctx, 'india/chennai/')}">Chennai</a>
         <a href="${href(ctx, 'india/bengaluru/')}">Bengaluru</a>
         <a href="${href(ctx, 'india/hyderabad/')}">Hyderabad</a>
         <a href="${href(ctx, 'india/north-india/')}">Delhi and North India</a>
         ${markets.map((m) => `<a href="${href(ctx, `markets/${m.slug}/`)}">${m.name}</a>`).join('')}
+        </details>
       </div>
-      <div><h3>Company</h3>
+      <div><details class="f-col" open><summary><h3>Company</h3></summary>
         <a href="${href(ctx, 'about/')}">About us</a>
         <a href="${href(ctx, 'export/')}">Export process</a>
         <a href="${href(ctx, 'faq/')}">FAQ</a>
@@ -174,6 +174,7 @@ function footer(ctx) {
         <a href="${href(ctx, 'journal/')}">Journal</a>
         <a href="${href(ctx, 'contact/')}">Contact</a>
         <a href="${href(ctx, 'ar/')}" hreflang="ar" lang="ar">العربية</a>
+        </details>
       </div>
       <div><h3>Get in touch</h3>
         <a href="mailto:${site.email}">${site.email}</a>
