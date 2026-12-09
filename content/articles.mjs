@@ -617,7 +617,7 @@ export const articles = [
     title: 'Elaichi price today: how to read the Kerala auction rate',
     metaTitle: 'Elaichi Price Today: Kerala Auction Rate',
     faq: [
-      { q: 'What is the elaichi price today?', a: 'Green cardamom is priced per kg and moves with the daily Spices Board auction in Idukki. Senvora Spices publishes retail and wholesale rates by grade (8 mm, 7 mm, 6 mm) on the cardamom price today page, refreshed every few hours.' },
+      { q: 'What is the elaichi price today?', a: 'Green cardamom is priced per kg and moves with the daily Spices Board auction in Idukki. Senvora Spices publishes retail and wholesale rates by grade (8 mm, 7 mm, 6 mm) on the cardamom price today page, refreshed daily.' },
       { q: 'Why is the auction price different from the shop price?', a: 'The auction price is a wholesale rate for lots sold that day. A retail price adds grading, packing, handling and a margin, and small packs carry a higher per-kg cost than bulk.' },
       { q: 'Which size costs more, 8 mm or 7 mm?', a: 'Bolder 8 mm pods are priced higher than 7 mm and 6 mm because of colour, size and aroma. Check the live table for the current gap.' },
       { q: 'Can I buy cardamom in bulk at the wholesale rate?', a: 'Yes. Wholesale starts from 25 kg. Message Senvora Spices on WhatsApp at +91 89395 35151 with your grade and quantity.' },
@@ -626,7 +626,7 @@ export const articles = [
     body: [
       'Quick answer: the price of green cardamom (elaichi) moves with the daily Spices Board e-auction in Kerala. The auction gives a per-kg rate for the lots sold that day. The price you pay is that market rate adjusted for grade, pack size, packing and delivery. Our own rates for each grade are on the {link:products/green-cardamom-price-list/|cardamom price today} page.',
       '## Where the elaichi price comes from',
-      'Most small green cardamom in India is sold through auctions held by licensed auctioneers in the Idukki and Theni region, with the Spices Board of India overseeing them. Each auction reports the quantity sold, the highest price and the average price per kg. Traders, packers and exporters buy from these lots, so the auction rate becomes the base for almost every quote you see.',
+      'Most small green cardamom in India is sold through auctions held by licensed auctioneers in the Idukki and Theni region, with the Spices Board of India overseeing them. Each auction reports the quantity sold, the highest price and the average price per kg. Traders, packers and exporters buy from these lots, so the auction rate becomes the base for almost every quote you see. For the step-by-step, see {link:journal/how-cardamom-auction-works-puttady-bodinayakanur/}.',
       '## Average price and maximum price are not the same',
       'News and price boards often quote the average auction price, which is the weighted average of everything sold. The maximum price is the best lot of the day, usually the boldest and greenest pods. If someone quotes you the maximum price for ordinary pods, or the average for premium pods, the comparison will be wrong. Always ask which one is being quoted, and for which grade.',
       '## Why your price differs from the auction price',
@@ -635,6 +635,35 @@ export const articles = [
       'Compare the same pod size and grade on the same day. Ask for the packing date, and check whether delivery and GST are included. A lower price for older, paler or mixed-size pods is not a better deal. Use {link:journal/how-to-check-cardamom-quality-at-home/|these simple quality tests} when the parcel arrives.',
       '## When to buy',
       'Prices change with supply and demand through the season, so a single day is not a trend. If you buy for a business, ask for a rate you can lock for a set quantity. If you buy for the home, a 100 g or 500 g pack at today\u2019s rate is simple and low-risk. See the {link:products/|shop} for pack sizes from 25 g to 10 kg, or {link:india/bulk-cardamom-wholesale/|bulk wholesale} from 25 kg.',
+    ],
+  },
+  {
+    slug: 'how-cardamom-auction-works-puttady-bodinayakanur',
+    tag: 'Prices',
+    meta: 'Price guide',
+    readTime: '4 min read',
+    title: 'How a cardamom auction works: Puttady and Bodinayakanur',
+    metaTitle: 'How Cardamom Auctions Work in India',
+    faq: [
+      { q: 'Where are cardamom auctions held in India?', a: 'The Spices Board of India runs e-auction centres for small (green) cardamom at Puttady in Idukki, Kerala and at Bodinayakanur in Theni, Tamil Nadu.' },
+      { q: 'Who can bid in a cardamom auction?', a: 'Licensed dealers log in with their own user ID and password and bid on each lot. An ordinary buyer cannot bid directly, which is why most people buy through a trader or a farm supplier.' },
+      { q: 'What does the auction board show?', a: 'For each lot the board shows the lot number, the quantity, the number of bags and the current highest bid. The lot goes to the highest bidder.' },
+      { q: 'Is the auction price the price I pay for cardamom?', a: 'No. The auction gives a wholesale reference rate for that day. Grading, cleaning, food-grade packing, delivery and GST are added to reach a retail or wholesale quote.' },
+    ],
+    summary: 'Quick answer: green cardamom sells by e-auction at Puttady (Idukki) and Bodinayakanur (Theni). Licensed dealers bid per lot, and the result sets the day\u2019s rate.',
+    body: [
+      'Quick answer: most small green cardamom in India is sold through e-auctions run under the Spices Board of India. There are two centres, Puttady in Idukki, Kerala and Bodinayakanur in Theni, Tamil Nadu. Licensed dealers bid on each lot on a screen, and the highest bid wins. The rates that come out of these auctions are what news boards and traders quote as the cardamom price of the day.',
+      '## The two auction centres',
+      'Puttady is in the Idukki hills, the heart of Kerala\u2019s cardamom country. Bodinayakanur is across the border in Theni district of Tamil Nadu. Both are run under the Spices Board, and the two centres can run auctions at the same time. Idukki farms like ours at Muthanmudi grow the cardamom that ends up in these lots.',
+      '## How a lot is sold',
+      'Cardamom comes to the auction in lots, packed in bags. A lot has a number, a quantity and a bag count. Licensed dealers log in with their own user ID and password and place bids. The main board shows the lot number, the quantity, the number of bags and the current highest bid. When bidding closes, the lot goes to the highest bidder.',
+      '## What the daily numbers mean',
+      'After a session, the results are reported as the quantity sold, the highest price and the average price per kg. The average is the weighted price of everything sold, and the highest is the best lot of the day. Read {link:journal/elaichi-price-today-kerala-auction-rate/} to see why the two are different and which one to trust when comparing quotes.',
+      '## Why the auction is not the price you pay',
+      'The auction price is a wholesale reference for lots of unsorted or graded cardamom that day. Your price adds sorting by size, cleaning, food-grade packing, delivery and GST, and a small pack carries more handling per gram than a bulk lot. That is why a 25 g pouch costs more per kg than a 25 kg wholesale order. {link:journal/cardamom-price-per-kg-today-8mm-7mm-6mm/} shows how size changes the rate.',
+      '## What to do with this as a buyer',
+      'Treat the auction as the market signal, and judge a supplier on grade, freshness and honesty about what is in the pack. If you buy for a shop or a kitchen, ask for a quote against the day\u2019s market rate and for the packing date. Our live rates by size are on {link:products/green-cardamom-price-list/}, and wholesale starts from 25 kg. Message us on WhatsApp at +91 89395 35151 with your grade and quantity.',
+      'Source for the auction centres and process: Spices Board of India, e-auction of cardamom (indianspices.com).',
     ],
   },
   {
@@ -648,7 +677,7 @@ export const articles = [
     faq: [
       { q: 'Why is 8 mm cardamom more expensive than 7 mm?', a: 'Pod size, deep green colour and uniformity are rarer in a harvest, so buyers pay more for 8 mm pods. The aroma can be excellent in smaller pods too, so choose by use, not size alone.' },
       { q: 'Which size is best for chai and sweets?', a: '7 mm is the everyday choice: good colour and aroma at a lower price than 8 mm. 6 mm works well in masala blends and grinding.' },
-      { q: 'Where can I see the live price for each size?', a: 'The Senvora Spices cardamom price today page lists retail and wholesale rates per kg for every size, refreshed every few hours.' },
+      { q: 'Where can I see the live price for each size?', a: 'The Senvora Spices cardamom price today page lists retail and wholesale rates per kg for every size, refreshed daily.' },
       { q: 'Is the price per kg lower in bigger packs?', a: 'Yes. Larger packs and wholesale lots (25 kg and above) cost less per kg than 25 g to 500 g pouches, which carry more packing and handling per gram.' },
     ],
     body: [
