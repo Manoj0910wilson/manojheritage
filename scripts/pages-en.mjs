@@ -4,7 +4,7 @@ import { indiaPages, cityPages } from '../content/india.mjs';
 import { shop, priceUpdated } from '../content/shop.mjs';
 import { festiveOn } from '../content/festive.mjs';
 import { festiveHome } from './festive.mjs';
-import { grades, retailPerKg, wholesalePerKg, settings, updatedLabel } from '../content/pricing.mjs';
+import { grades, retailPerKg, wholesalePerKg, settings, updatedLabel, auctionHistory } from '../content/pricing.mjs';
 import {
   site, articles, markets, href, inline, plainText, esc, pageHero, ctaBand, faqList, stepsList, specTable,
   articleBody, enquiryForm, contactDetails, breadcrumbs, organizationLd, websiteLd, breadcrumbLd, faqLd,
@@ -276,6 +276,7 @@ function homeMain(ctx) {
       <h2 id="guides-title">Read before you buy</h2>
       <div class="chip-row">
         <a href="${href(ctx, 'products/green-cardamom-price-list/')}">Cardamom price today</a>
+        <a href="${href(ctx, 'cardamom-price-today-in-idukki/')}">Cardamom price in Idukki</a>
         <a href="${href(ctx, 'journal/indian-cardamom-grades-agb-ageb-explained/')}">Cardamom grades explained</a>
         <a href="${href(ctx, 'journal/how-long-does-green-cardamom-last/')}">How long cardamom lasts</a>
         <a href="${href(ctx, 'journal/how-to-store-green-cardamom-keep-aroma/')}">How to store cardamom</a>
@@ -472,7 +473,7 @@ function priceListMain(ctx) {
   <section class="inner-hero compact">
     ${breadcrumbs(ctx, [{ name: 'Products', path: 'products/' }, { name: 'Price list' }])}
     <h1 class="page-title">Cardamom price <em>today.</em></h1>
-    <p class="page-lede">Today’s green cardamom (elaichi) rate per kg, by size and grade, from Idukki, Kerala. Updated ${priceUpdated}, following the daily Spices Board of India cardamom auction.</p>
+    <p class="page-lede">Today’s green cardamom (elaichi, also written elachi) rate per kg, by size and grade, from Idukki, Kerala. Updated ${priceUpdated}, following the daily Spices Board of India cardamom auction.</p>
   </section>
   <div class="content-wrap">
     <p class="quick-answer"><strong>Quick answer, ${priceUpdated}:</strong> green cardamom (elaichi) from Idukki is ${q8.retail} for 8 mm Extra Bold, ${q7.retail} for 7 mm Bold and ${q6.retail} for 6 mm in a 1 kg retail pack. Wholesale from ${settings.wholesaleMinKg} kg is ${q8.wh} (8 mm), ${q7.wh} (7 mm) and ${q6.wh} (6 mm). Prices follow the Spices Board auction and change often, so confirm on WhatsApp before you pay.</p>
@@ -483,6 +484,7 @@ function priceListMain(ctx) {
       </table>
     </div>
     <p class="price-updated">Retail packs from 25 g to 10 kg get a small per-kg saving on larger packs. Prices change with the daily market. Delivery extra. Final price confirmed on WhatsApp.</p>
+    <p class="price-updated">Want the market rate? See the <a href="${href(ctx, 'cardamom-price-today-in-idukki/')}">cardamom price today in Idukki</a>, with the latest auction average and highest lot.</p>
     <p class="shop-more"><a class="solid-button" href="${href(ctx, 'products/')}">Order retail packs <span aria-hidden="true">↗</span></a></p>
     <section>
       <h2 class="h2-small">Read before you buy</h2>
@@ -491,6 +493,56 @@ function priceListMain(ctx) {
     <section>
       <h2 class="h2-small">Frequently asked questions</h2>
       ${faqList(priceFaq, ctx)}
+    </section>
+  </div>`.replace(/\{link:([^|}]+)\|([^}]+)\}/g, (_, p, l) => `<a href="${href(ctx, p)}">${l}</a>`);
+}
+
+const dShort = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const latestAuc = auctionHistory[0];
+const idukkiNow = latestAuc ? `On ${dShort(latestAuc.date)} the Spices Board small cardamom auction averaged ${inr(Math.round(latestAuc.avg))} per kg, and the highest lot sold for ${inr(Math.round(latestAuc.max))} per kg.` : 'The Spices Board small cardamom auction rate is updated here every day.';
+const idukkiFaq = [
+  { q: 'What is the cardamom price today in Idukki?', a: `${idukkiNow} Graded retail pods cost more than the auction average. See the table below for our rate by size.` },
+  { q: 'Where is cardamom auctioned in Idukki?', a: 'The Spices Board runs an e-auction centre for small (green) cardamom at Puttady in Idukki, Kerala. A second centre works at Bodinayakanur in Theni, Tamil Nadu. See {link:journal/how-cardamom-auction-works-puttady-bodinayakanur/|how the auction works}.' },
+  { q: 'Why is the shop price higher than the auction average?', a: 'The auction average is a wholesale reference for lots of mixed size. A shop price adds sorting by size, cleaning, food-grade packing, delivery and GST, and small packs carry more handling per gram.' },
+  { q: 'What is the difference between the average and the highest price?', a: 'The average is the weighted price of everything sold that day. The highest is the single best lot, usually the boldest and greenest pods. Compare quotes against the average, not the highest.' },
+  { q: 'Can I buy Idukki cardamom straight from the farm?', a: 'Yes. Our green cardamom comes from our own 5-acre farm at Muthanmudi, Idukki. Retail packs start at 25 g and wholesale from 25 kg. Message us on WhatsApp at +91 89395 35151.' },
+];
+
+function idukkiPriceMain(ctx) {
+  const inrk = (n) => inr(n) + ' / kg';
+  const rows = auctionHistory.slice(0, 10).map((h) => `<tr><th scope="row">${dShort(h.date)}</th><td data-label="Average">${inrk(Math.round(h.avg))}</td><td data-label="Highest lot">${inrk(Math.round(h.max))}</td></tr>`).join('');
+  const rate = grades.map((g) => `<tr><th scope="row"><strong>${g.code}</strong> ${g.name}<small>${g.size}</small></th><td data-label="Retail, 1 kg pack">${inrk(retailPerKg(g, 1) - 1)}</td><td data-label="Wholesale, ${settings.wholesaleMinKg} kg and above">${inrk(wholesalePerKg(g))}</td></tr>`).join('');
+  return `
+  <section class="inner-hero compact">
+    ${breadcrumbs(ctx, [{ name: 'Cardamom price today in Idukki' }])}
+    <h1 class="page-title">Cardamom price today <em>in Idukki.</em></h1>
+    <p class="page-lede">The latest Spices Board auction rate for green cardamom (elaichi, also written elachi) in Idukki, Kerala, with the last ten sessions and our farm rate by size. Updated ${priceUpdated}.</p>
+  </section>
+  <div class="content-wrap">
+    <p class="quick-answer"><strong>Quick answer:</strong> ${idukkiNow} That is the wholesale market rate. Pods graded by size and packed for sale cost more, as the table further down shows.</p>
+    <h2 class="h2-small">Idukki auction results, last ten sessions</h2>
+    <div class="price-table-wrap">
+      <table class="price-table">
+        <thead><tr><th scope="col">Auction date</th><th scope="col">Average price</th><th scope="col">Highest lot</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <p class="price-updated">Source: Spices Board of India, small cardamom auction (Puttady, Idukki and Bodinayakanur, Theni). Prices are per kg and change with each session. Auctions are not held every day.</p>
+    <h2 class="h2-small">Our Idukki farm rate by size</h2>
+    <div class="price-table-wrap">
+      <table class="price-table">
+        <thead><tr><th scope="col">Size and grade</th><th scope="col">Retail (1 kg pack)</th><th scope="col">Wholesale (${settings.wholesaleMinKg} kg and above)</th></tr></thead>
+        <tbody>${rate}</tbody>
+      </table>
+    </div>
+    <p class="shop-more"><a class="solid-button" href="${href(ctx, 'products/green-cardamom-price-list/')}">Full price list <span aria-hidden="true">↗</span></a> <a class="text-button" href="${waHello}" target="_blank" rel="noopener">Ask for a quote on WhatsApp <span aria-hidden="true">↗</span></a></p>
+    <section>
+      <h2 class="h2-small">How to read these numbers</h2>
+      <p>The average is the weighted price of everything sold in a session, and the highest lot is the best pods of the day. Quotes should be compared with the average. Read {link:journal/elaichi-price-today-kerala-auction-rate/|how to read the Kerala auction rate} and {link:journal/how-cardamom-auction-works-puttady-bodinayakanur/|how a cardamom auction works}.</p>
+    </section>
+    <section>
+      <h2 class="h2-small">Frequently asked questions</h2>
+      ${faqList(idukkiFaq, ctx)}
     </section>
   </div>`.replace(/\{link:([^|}]+)\|([^}]+)\}/g, (_, p, l) => `<a href="${href(ctx, p)}">${l}</a>`);
 }
@@ -854,7 +906,7 @@ function shippingMain(ctx) {
     <h2>Questions</h2>
     <p>Message us on <a href="${waHello}" target="_blank" rel="noopener">WhatsApp</a> or write to <a href="mailto:${site.email}">${site.email}</a>.</p>
     ${faqList(shippingFaq, ctx)}
-  </div>`;
+  </div>`.replace(/\{link:([^|}]+)\|([^}]+)\}/g, (_, p, l) => `<a href="${href(ctx, p)}">${l}</a>`);
 }
 
 function faqMain(ctx) {
@@ -1014,7 +1066,8 @@ export function englishPages() {
     product: { name: 'Whole green cardamom', description: 'Whole dried green cardamom pods (Elettaria cardamomum) from Idukki, Kerala, India, selected for colour and aroma and prepared for export.', category: 'Spices' },
     render: greenMain,
   });
-  add({ path: 'products/green-cardamom-price-list/', alternates: { en: 'products/green-cardamom-price-list/', ar: 'ar/green-cardamom-price/' }, alt: 'ar/green-cardamom-price/', title: 'Cardamom Price Today: Elaichi Rate per Kg', description: 'Cardamom price today: green elaichi rate per kg by size and grade (8 mm, 7 mm, 6 mm). Retail and wholesale from Idukki, following the Spices Board auction.', crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Price list' }], faq: priceFaq, jsonld: priceLd, render: priceListMain });
+  add({ path: 'cardamom-price-today-in-idukki/', title: 'Cardamom Price Today in Idukki, per Kg', description: 'Cardamom price today in Idukki: latest Spices Board auction average and highest rate per kg, recent sessions and our farm rates by size. Updated daily.', keywords: ['cardamom price today in idukki', 'idukki cardamom price', 'elachi price today', 'cardamom auction price idukki'], crumbs: [{ name: 'Cardamom price today in Idukki' }], faq: idukkiFaq, render: idukkiPriceMain });
+  add({ path: 'products/green-cardamom-price-list/', alternates: { en: 'products/green-cardamom-price-list/', ar: 'ar/green-cardamom-price/' }, alt: 'ar/green-cardamom-price/', title: 'Cardamom Price Today: Elaichi Rate per Kg', keywords: ['cardamom price today', 'elaichi price today', 'elachi price per kg', 'green cardamom price per kg'], description: 'Cardamom price today: green elaichi rate per kg by size and grade (8 mm, 7 mm, 6 mm). Retail and wholesale from Idukki, following the Spices Board auction.', crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Price list' }], faq: priceFaq, jsonld: priceLd, render: priceListMain });
   add({ path: 'products/black-pepper/', title: 'Black Pepper: Whole Peppercorns from Kerala', description: 'Buy whole black pepper (kali mirch) from Kerala in 100 g, 250 g, 500 g and 1 kg pouches. Add to cart and order on WhatsApp.', keywords: ['black pepper', 'kali mirch', 'Kerala black pepper', 'buy black pepper online'], crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Black pepper' }], faq: pepperFaq, jsonld: () => productLd(shop[2], 'products/black-pepper/', 'Senvora whole black pepper (kali mirch), Kerala', 'Whole black peppercorns, sourced from Kerala, in 100 g to 1 kg pouches.', 'assets/packs/pepper-100g-v2.webp'), render: pepperMain });
   add({ path: 'products/tea-powder/', title: 'Tea Powder: Wholesale and Retail', description: 'Tea powder from Senvora Spices for wholesale and retail buyers, supplied alongside green cardamom from Idukki, Kerala. Request a quote.', crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Tea powder' }], faq: teaFaq, jsonld: () => productLd(shop[1], 'products/tea-powder/', 'Senvora tea powder for daily chai', 'Premium tea powder for strong everyday chai, in 250 g to 1 kg pouches. Wholesale on request.', 'assets/packs/tea-250g.webp'), render: teaMain });
   add({ path: 'products/cardamom-seeds/', title: 'Cardamom Seeds from Idukki, Kerala', description: 'Selected cardamom seeds from Idukki, Kerala for aroma-led food and beverage applications. Availability and specification confirmed on enquiry.', crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Cardamom seeds' }], faq: seedsFaq, render: seedsMain });
