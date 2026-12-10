@@ -7,13 +7,16 @@ export const guidePage = {
   kicker: 'Guide · Green cardamom',
   h1: 'Green cardamom (elaichi):<br /><em>the buyer’s guide.</em>',
   lede: 'Quick answer: green cardamom is the dried fruit pod of Elettaria cardamomum, a spice grown in warm, humid hills such as Idukki in Kerala and prized for its sweet, floral aroma in tea, coffee, sweets and rice dishes.',
-  glance: [['Also called', 'Elaichi (Hindi), elakkai (Tamil), elakka (Malayalam), هيل (Arabic)'], ['Botanical name', 'Elettaria cardamomum'], ['Grown in', 'Warm, humid, shaded hills, including Idukki, Kerala'], ['Sold as', 'Whole pods, graded by size and colour'], ['Main uses', 'Tea, coffee, sweets, rice dishes, baking']],
+  glance: [['Also called', 'Elaichi or elachi (Hindi), hari elaichi, elakkai (Tamil), elakka (Malayalam), هيل (Arabic)'], ['Botanical name', 'Elettaria cardamomum'], ['Grown in', 'Warm, humid, shaded hills, including Idukki, Kerala'], ['Sold as', 'Whole pods, graded by size and colour'], ['Main uses', 'Tea, coffee, sweets, rice dishes, baking']],
   faqTitle: 'Common questions about green cardamom',
   cta: { kicker: 'Buyer guide', title: 'Ready to buy green cardamom?', text: 'Tell us your size, quantity and destination and we will reply with options and a sample.' },
   sections: [
     { h: 'What is green cardamom?', p: [
       'Green cardamom is a spice made from the small, oval seed pods of a plant in the ginger family. Inside each pod are tiny dark seeds that carry the aroma. It is often called the “queen of spices” because of its fragrance and value.',
       'It is the cardamom used in chai, Arabic coffee, kheer, biryani and many sweets. It is a different spice from black cardamom, which is larger and smoky. Read the {link:journal/green-vs-black-cardamom-differences/|differences between green and black cardamom}.' ] },
+    { h: 'What is elaichi? Elachi, hari elaichi and choti elaichi', p: [
+      'Elaichi (also spelled elachi) is the Hindi word for cardamom. In Indian shops and markets, green cardamom is usually called hari elaichi or choti elaichi, meaning green or small cardamom. The large, dark, smoky pod is badi elaichi, which is black cardamom and a different spice. In Malayalam it is elakka, in Tamil elakkai, and in Arabic hail.',
+      'So when you search for elaichi, elachi or green cardamom you are looking for the same pod. See {link:journal/cardamom-names-elaichi-elakka-hail/|cardamom names in other languages} and {link:journal/buy-cardamom-online-india-elaichi/|how to buy elaichi online in India}. For today\u2019s rate, see the {link:products/green-cardamom-price-list/|cardamom price list} and the {link:cardamom-price-today-in-idukki/|cardamom price today in Idukki}.' ] },
     { h: 'Where it grows', p: [
       'Green cardamom needs warm, humid, shaded hill country with steady rain. In India the best-known growing areas are in the Western Ghats, including Idukki in Kerala. Guatemala is also a major source for world markets, and our {link:journal/indian-vs-guatemalan-cardamom/|origin comparison} explains what importers should look at.',
       'Learn more about {link:journal/why-idukki-cardamom-has-a-character-of-its-own/|why Idukki cardamom has a character of its own}.' ] },
