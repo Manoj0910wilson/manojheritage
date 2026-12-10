@@ -370,7 +370,9 @@ export function faqLd(items) {
 
 /* ---------- full document ---------- */
 export function layout(ctx, page, mainHtml) {
-  const title = page.title.includes(site.name) ? page.title : `${page.title} | ${site.name}`;
+  // Add the brand only when the whole title still fits in a search result (about 60 characters).
+  const branded = `${page.title} | ${site.name}`;
+  const title = page.title.includes(site.name) || (branded.length > 60 && page.title.length <= 60) ? page.title : branded;
   const canonical = absUrl(ctx.path);
   const desc = esc(page.description);
   const keywords = page.keywords?.length ? `<meta name="keywords" content="${esc(page.keywords.join(', '))}" />` : '';
