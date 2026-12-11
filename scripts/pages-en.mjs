@@ -500,8 +500,20 @@ function priceListMain(ctx) {
 const dShort = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const latestAuc = auctionHistory[0];
 const idukkiNow = latestAuc ? `On ${dShort(latestAuc.date)} the Spices Board small cardamom auction averaged ${inr(Math.round(latestAuc.avg))} per kg, and the highest lot sold for ${inr(Math.round(latestAuc.max))} per kg.` : 'The Spices Board small cardamom auction rate is updated here every day.';
+const idukkiTrend = (() => {
+  const h = auctionHistory;
+  if (h.length < 3) return '';
+  const prev = h[1];
+  const win = h.slice(1, 8);
+  const base = win.reduce((t, x) => t + x.avg, 0) / win.length;
+  const d1 = ((h[0].avg - prev.avg) / prev.avg) * 100;
+  const d7 = ((h[0].avg - base) / base) * 100;
+  const word = (v, up, down) => (Math.abs(v) < 0.05 ? 'unchanged' : `${Math.abs(v).toFixed(1)}% ${v > 0 ? up : down}`);
+  return `The average is ${word(d1, 'higher', 'lower')} than the previous session on ${dShort(prev.date)}, and ${word(d7, 'above', 'below')} the average of the ${win.length} sessions before it.`;
+})();
 const idukkiFaq = [
   { q: 'What is the cardamom price today in Idukki?', a: `${idukkiNow} Graded retail pods cost more than the auction average. See the table below for our rate by size.` },
+  { q: 'Is the cardamom price going up or down?', a: `${idukkiTrend} Auction rates move from session to session with supply and demand, so look at several sessions together, not one day.` },
   { q: 'Where is cardamom auctioned in Idukki?', a: 'The Spices Board runs an e-auction centre for small (green) cardamom at Puttady in Idukki, Kerala. A second centre works at Bodinayakanur in Theni, Tamil Nadu. See {link:journal/how-cardamom-auction-works-puttady-bodinayakanur/|how the auction works}.' },
   { q: 'Why is the shop price higher than the auction average?', a: 'The auction average is a wholesale reference for lots of mixed size. A shop price adds sorting by size, cleaning, food-grade packing, delivery and GST, and small packs carry more handling per gram.' },
   { q: 'What is the difference between the average and the highest price?', a: 'The average is the weighted price of everything sold that day. The highest is the single best lot, usually the boldest and greenest pods. Compare quotes against the average, not the highest.' },
@@ -519,7 +531,7 @@ function idukkiPriceMain(ctx) {
     <p class="page-lede">The latest Spices Board auction rate for green cardamom (elaichi, also written elachi) in Idukki, Kerala, with the last ten sessions and our farm rate by size. Updated ${priceUpdated}.</p>
   </section>
   <div class="content-wrap">
-    <p class="quick-answer"><strong>Quick answer:</strong> ${idukkiNow} That is the wholesale market rate. Pods graded by size and packed for sale cost more, as the table further down shows.</p>
+    <p class="quick-answer"><strong>Quick answer:</strong> ${idukkiNow} ${idukkiTrend} That is the wholesale market rate. Pods graded by size and packed for sale cost more, as the table further down shows.</p>
     <h2 class="h2-small">Idukki auction results, last ten sessions</h2>
     <div class="price-table-wrap">
       <table class="price-table">
