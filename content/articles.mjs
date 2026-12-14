@@ -508,9 +508,10 @@ export const articles = [
     meta: 'Buyer guide',
     readTime: '2 min read',
     title: 'How long does green cardamom last? Shelf life and storage',
-    metaTitle: 'How Long Does Green Cardamom Last?',
-    summary: 'Quick answer: stored whole, sealed, cool and dry, green cardamom keeps its aroma for many months; ground cardamom fades much sooner.',
+    metaTitle: 'Green Cardamom Shelf Life and Expiry Date',
+    summary: 'Quick answer: whole green cardamom has no fixed expiry date. Sealed, cool and dry, it keeps its aroma for many months; ground cardamom fades much sooner.',
     faq: [
+      { q: 'What is the expiry date of cardamom?', a: 'Whole cardamom does not spoil on a fixed day, so there is no true expiry date. It slowly loses aroma. Go by the packing date and by smell: fresh pods smell strong and sweet. Treat any date printed on a pack as a best-before guide. Ground cardamom fades sooner than pods.' },
       { q: 'How long does whole green cardamom last?', a: 'Kept sealed in a cool, dry place away from light, whole pods hold their fragrance for many months. Seeds and ground cardamom lose aroma sooner.' },
       { q: 'What shortens the shelf life of cardamom?', a: 'Moisture is the biggest risk, followed by heat, direct sunlight and strong nearby smells. Opening the container often also lets aroma escape.' },
       { q: 'How can I tell if cardamom has gone stale?', a: 'Pale pods that feel damp or smell weak when lightly crushed have usually lost quality. A good pod smells strong and sweet.' },
@@ -569,7 +570,7 @@ export const articles = [
     readTime: '2 min read',
     title: 'Cardamom in other languages: elaichi, elakka and hail',
     metaTitle: 'Cardamom Names: Elaichi, Elakka, Hail in Arabic',
-    summary: 'Quick answer: cardamom is elaichi in Hindi, elakka in Malayalam, elakkai in Tamil and hail in Arabic.',
+    summary: 'Quick answer: cardamom is elaichi in Hindi, elakka in Malayalam, elakkai in Tamil and hail (\u0647\u064a\u0644) in Arabic.',
     body: [
       'Buyers from India and the Gulf often search for the same spice under different names. Knowing them helps you read quotations, labels and recipes.',
       '## Names in Indian languages',
