@@ -336,7 +336,7 @@ export function organizationLd() {
     '@type': 'Organization',
     '@id': `${site.url}/#organization`,
     name: site.name,
-    alternateName: ['Senvora Spices Idukki', 'Senvora Spices Kerala'],
+    alternateName: ['Senvora Spices Idukki', 'Senvora Spices Kerala', 'Heritage Spices'],
     url: `${site.url}/`,
     address: { '@type': 'PostalAddress', addressLocality: 'Idukki', addressRegion: 'Kerala', addressCountry: 'IN' },
     logo: absUrl('assets/senvora-logo-square.png'),

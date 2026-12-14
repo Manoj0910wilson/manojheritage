@@ -72,6 +72,7 @@ const homeFaq = [
   { q: 'Do you sell cardamom wholesale or for export?', a: 'Yes. Wholesale prices apply from 25 kg, and we quote Gulf export orders on request. See {link:india/bulk-cardamom-wholesale/|bulk and wholesale} and the {link:export/|export process}.' },
 ];
 const aboutFaq = [
+  { q: 'Is Senvora Spices the same business as Heritage Spices?', a: 'Yes. Senvora Spices was earlier called Heritage Spices. It is the same family, the same farm at Muthanmudi, Pallivasal, Idukki, and the same WhatsApp number. Only the name and the website address changed, to senvoraspices.com.' },
   { q: 'Who runs Senvora Spices?', a: 'Senvora Spices is a family-run business founded by Manoj. The family has farmed cardamom at Muthanmudi, Pallivasal, Idukki for about 25 years, since his grandfather started the farm.' },
   { q: 'Where is the Senvora Spices farm?', a: 'Our own 5-acre cardamom farm is at Muthanmudi, Pallivasal, in the Idukki district of Kerala. The business address is in Chennai, Tamil Nadu.' },
   { q: 'When is the cardamom harvested?', a: 'We pick from August to December, in 5 rounds, as the pods ripen.' },
