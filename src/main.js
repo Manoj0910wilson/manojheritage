@@ -419,10 +419,8 @@ document.querySelectorAll('[data-ex-tab]').forEach((tab) => {
   });
 });
 
-/* Footer: on phones the link groups start folded so the footer stays short */
+/* Footer: link groups start folded so the footer stays short */
 {
-  const mq = window.matchMedia('(max-width: 720px)');
-  const fold = () => document.querySelectorAll('.site-footer .f-col').forEach((d) => { d.open = !mq.matches; });
+  const fold = () => document.querySelectorAll('.site-footer .f-col').forEach((d) => { d.open = false; });
   fold();
-  if (mq.addEventListener) mq.addEventListener('change', fold);
 }
