@@ -768,6 +768,13 @@ function marketsIndexMain(ctx) {
     .replace(/\{link:([^|}]+)\|([^}]+)\}/g, (_, p, l) => `<a href="${href(ctx, p)}">${l}</a>`);
 }
 
+const regionalLinks = [
+  { path: 'india/chennai/', label: 'Tamil Nadu (Chennai)' },
+  { path: 'india/bengaluru/', label: 'Karnataka (Bengaluru)' },
+  { path: 'india/hyderabad/', label: 'Telangana (Hyderabad)' },
+  { path: 'india/north-india/', label: 'Delhi and North India' },
+];
+
 function indiaMain(ctx, d) {
   return `
   ${pageHero(ctx, { kicker: d.kicker, h1: d.h1, lede: d.lede, crumbs: d.crumbs || (d.path === 'india/' ? [{ name: 'India' }] : [{ name: 'India', path: 'india/' }, { name: d.crumbName }]) })}
@@ -775,6 +782,7 @@ function indiaMain(ctx, d) {
     <div>
       <section class="prose">${d.sections.map((x) => `<h2>${esc(x.h)}</h2>${x.p.map((t) => `<p>${inline(t, ctx)}</p>`).join('')}`).join('')}</section>
       <section><h2 class="h2-small">${esc(d.faqTitle || 'Questions from Indian buyers')}</h2>${faqList(d.faq, ctx)}</section>
+      ${regionalLinks.some((r) => r.path === d.path) ? `<section><h2 class="h2-small">Other regions in India</h2><div class="chip-row"><a href="${href(ctx, 'india/')}">All India</a>${regionalLinks.filter((r) => r.path !== d.path).map((r) => `<a href="${href(ctx, r.path)}">${r.label}</a>`).join('')}</div></section>` : ''}
     </div>
     <aside class="side-card">
       <p class="eyebrow">At a glance</p>

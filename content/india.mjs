@@ -10,7 +10,7 @@ export const indiaPages = [
     kicker: 'Market · India',
     h1: 'Idukki green cardamom<br /><em>for buyers across India.</em>',
     lede: 'Whole green cardamom (elaichi) from the hills of Idukki, Kerala, for wholesalers, masala and tea blenders, sweet makers, hotels and food businesses in every Indian state.',
-    glance: [['Market', 'India'], ['Key cities', 'Mumbai, Delhi, Hyderabad, Chennai, Bengaluru, Kolkata, Kochi'], ['Product', 'Whole green cardamom from Idukki, Kerala'], ['Dispatch', 'Road, rail or courier, agreed per order'], ['Billing', 'Tax invoice, as applicable']],
+    glance: [['Market', 'India'], ['Coverage', 'All Indian states and union territories'], ['Key cities', 'Mumbai, Delhi, Hyderabad, Chennai, Bengaluru, Kolkata, Kochi'], ['Product', 'Whole green cardamom from Idukki, Kerala'], ['Dispatch', 'Road, rail or courier, agreed per order'], ['Billing', 'Tax invoice, as applicable']],
     sections: [
       { h: 'Why buy cardamom direct from Idukki', p: [
         'Idukki is the heart of Kerala’s cardamom country. Buying close to the source means fewer hands between the farm and your warehouse, a clearer story about where your cardamom was grown, and a conversation directly with the people who select it.',
@@ -23,12 +23,16 @@ export const indiaPages = [
         'Regular buyers can discuss repeat supply so that stock is planned ahead of festivals and wedding seasons, when demand rises. Read our {link:products/green-cardamom/|green cardamom specification page} for what to ask us, and our guide on {link:journal/how-to-buy-green-cardamom-in-bulk-in-india/|how to buy green cardamom in bulk}.' ] },
       { h: 'Buyer guides', p: [
         'New to buying elaichi in bulk? Start with our {link:green-cardamom-guide/|complete green cardamom guide}, then read about {link:journal/indian-cardamom-grades-agb-ageb-explained/|cardamom grades}, {link:journal/green-vs-black-cardamom-differences/|green vs black cardamom} and {link:journal/how-to-store-green-cardamom-keep-aroma/|storage}.' ] },
-      { h: 'Buy retail in your city', p: [
-        'Cooking or reselling in a city? See our pages for {link:india/chennai/|Chennai}, {link:india/bengaluru/|Bengaluru}, {link:india/hyderabad/|Hyderabad} and {link:india/north-india/|Delhi and North India}, or choose a size and weight directly in our {link:products/|shop}.' ] },
+      { h: 'Buy green cardamom state by state', p: [
+        'We supply buyers in every Indian state and union territory. Tell us your state, city and quantity, and we reply with the size, packing and delivery options that suit you. These pages cover the regions we get asked about most:',
+        'Tamil Nadu and Puducherry: see {link:india/chennai/|green cardamom for Chennai and Tamil Nadu}. Karnataka: see {link:india/bengaluru/|green cardamom for Bengaluru and Karnataka}. Telangana and Andhra Pradesh: see {link:india/hyderabad/|green cardamom for Hyderabad and Telangana}.',
+        'Delhi, Haryana (including Gurgaon), Punjab, Uttar Pradesh, Rajasthan and the rest of the north: see {link:india/north-india/|green cardamom for Delhi and North India}.',
+        'Kerala, Maharashtra, Gujarat, West Bengal, Odisha, Assam and every other state: message us on WhatsApp with your quantity and we will quote for your location. You can also choose a size and weight directly in our {link:products/|shop}.' ] },
       { h: 'Looking at export too?', p: [
         'The same cardamom is available to importers abroad. See our pages for the {link:markets/uae/|UAE}, {link:markets/saudi-arabia/|Saudi Arabia} and the wider {link:markets/|Gulf}.' ] },
     ],
     faq: [
+      { q: 'Do you supply green cardamom to my state?', a: 'Yes. We supply buyers in every Indian state and union territory, including Tamil Nadu, Karnataka, Telangana, Maharashtra, Gujarat, Delhi, Haryana, Uttar Pradesh, Rajasthan and West Bengal. Tell us your state, city and quantity, and we will reply with options and delivery details.' },
       { q: 'Do you sell to buyers inside India?', a: 'Yes. India is one of our main markets. We supply wholesalers, blenders, sweet makers, hotels and food businesses.' },
       { q: 'Can I get a sample before a bulk order?', a: 'Yes. Send your requirements through the sample request page and we will tell you how a sample can reach you.' },
       { q: 'Do you publish prices?', a: 'Retail pack prices (25 g to 10 kg) are on our Products page. For wholesale, cardamom prices change with grade, size and season, so we quote on request for your quantity and city.' },

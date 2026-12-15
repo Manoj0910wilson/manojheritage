@@ -159,11 +159,7 @@ function footer(ctx) {
         </details>
       </div>
       <div><details class="f-col" open><summary><h3>Markets</h3></summary>
-        <a href="${href(ctx, 'india/')}">India</a>
-        <a href="${href(ctx, 'india/chennai/')}">Chennai</a>
-        <a href="${href(ctx, 'india/bengaluru/')}">Bengaluru</a>
-        <a href="${href(ctx, 'india/hyderabad/')}">Hyderabad</a>
-        <a href="${href(ctx, 'india/north-india/')}">Delhi and North India</a>
+        <a href="${href(ctx, 'india/')}">India (all states)</a>
         ${markets.map((m) => `<a href="${href(ctx, `markets/${m.slug}/`)}">${m.name}</a>`).join('')}
         </details>
       </div>
