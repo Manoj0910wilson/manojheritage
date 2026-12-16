@@ -522,6 +522,31 @@ const idukkiFaq = [
   { q: 'Can I buy Idukki cardamom straight from the farm?', a: 'Yes. Our green cardamom comes from our own 5-acre farm at Muthanmudi, Idukki. Retail packs start at 25 g and wholesale from 25 kg. Message us on WhatsApp at +91 89395 35151.' },
 ];
 
+function idukkiDatasetLd() {
+  const h = auctionHistory;
+  if (!h.length) return [];
+  const first = h[h.length - 1].date;
+  const last = h[0].date;
+  return [{
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'Idukki green cardamom auction prices (Spices Board e-auction), per kg',
+    description: `Average and highest price per kg of small cardamom at the Spices Board e-auctions (Puttady, Idukki and Bodinayakanur, Theni), ${h.length} recent sessions, compiled by Senvora Spices. Updated daily.`,
+    url: absUrl('cardamom-price-today-in-idukki/'),
+    inLanguage: 'en',
+    keywords: ['cardamom price today in Idukki', 'cardamom auction price', 'elaichi price per kg', 'Spices Board e-auction'],
+    temporalCoverage: `${first}/${last}`,
+    spatialCoverage: { '@type': 'Place', name: 'Idukki, Kerala, India' },
+    creator: { '@type': 'Organization', name: 'Senvora Spices', url: absUrl('') },
+    isBasedOn: 'https://indianspices.com/marketing/e-auction',
+    dateModified: last,
+    variableMeasured: [
+      { '@type': 'PropertyValue', name: 'Average auction price', unitText: 'INR per kg' },
+      { '@type': 'PropertyValue', name: 'Highest lot price', unitText: 'INR per kg' },
+    ],
+  }];
+}
+
 function idukkiPriceMain(ctx) {
   const inrk = (n) => inr(n) + ' / kg';
   const rows = auctionHistory.slice(0, 10).map((h) => `<tr><th scope="row">${dShort(h.date)}</th><td data-label="Average">${inrk(Math.round(h.avg))}</td><td data-label="Highest lot">${inrk(Math.round(h.max))}</td></tr>`).join('');
@@ -926,7 +951,7 @@ function shippingMain(ctx) {
     <h2>Wholesale and export orders</h2>
     <p>Wholesale quantities and Gulf export orders follow terms we agree with you in writing, including price basis, packing, payment and shipping. See our {link:export/|export process}.</p>
     <h2>Questions</h2>
-    <p>Message us on <a href="${waHello}" target="_blank" rel="noopener">WhatsApp</a> or write to <a href="mailto:${site.email}">${site.email}</a>.</p>
+    <p>Message us on <a href="${waHello}" target="_blank" rel="noopener">WhatsApp</a> or write to <a href="mailto:${site.email}">${site.email}</a>. More answers are in our {link:faq/|general FAQ}.</p>
     ${faqList(shippingFaq, ctx)}
   </div>`.replace(/\{link:([^|}]+)\|([^}]+)\}/g, (_, p, l) => `<a href="${href(ctx, p)}">${l}</a>`);
 }
@@ -1088,7 +1113,7 @@ export function englishPages() {
     product: { name: 'Whole green cardamom', description: 'Whole dried green cardamom pods (Elettaria cardamomum) from Idukki, Kerala, India, selected for colour and aroma and prepared for export.', category: 'Spices' },
     render: greenMain,
   });
-  add({ path: 'cardamom-price-today-in-idukki/', title: 'Cardamom Price Today in Idukki, per Kg', description: 'Cardamom price today in Idukki: latest Spices Board auction average and highest rate per kg, recent sessions and our farm rates by size. Updated daily.', keywords: ['cardamom price today in idukki', 'idukki cardamom price', 'elachi price today', 'cardamom auction price idukki'], crumbs: [{ name: 'Cardamom price today in Idukki' }], faq: idukkiFaq, render: idukkiPriceMain });
+  add({ path: 'cardamom-price-today-in-idukki/', title: 'Cardamom Price Today in Idukki, per Kg', description: 'Cardamom price today in Idukki: latest Spices Board auction average and highest rate per kg, recent sessions and our farm rates by size. Updated daily.', keywords: ['cardamom price today in idukki', 'idukki cardamom price', 'elachi price today', 'cardamom auction price idukki'], crumbs: [{ name: 'Cardamom price today in Idukki' }], faq: idukkiFaq, jsonld: () => idukkiDatasetLd(), render: idukkiPriceMain });
   add({ path: 'products/green-cardamom-price-list/', alternates: { en: 'products/green-cardamom-price-list/', ar: 'ar/green-cardamom-price/' }, alt: 'ar/green-cardamom-price/', title: 'Cardamom Price Today: Elaichi Rate per Kg', keywords: ['cardamom price today', 'elaichi price today', 'elachi price per kg', 'green cardamom price per kg'], description: 'Cardamom price today: green elaichi rate per kg by size and grade (8 mm, 7 mm, 6 mm). Retail and wholesale from Idukki, following the Spices Board auction.', crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Price list' }], faq: priceFaq, jsonld: priceLd, render: priceListMain });
   add({ path: 'products/black-pepper/', title: 'Black Pepper: Whole Peppercorns from Kerala', description: 'Buy whole black pepper (kali mirch) from Kerala in 100 g, 250 g, 500 g and 1 kg pouches. Add to cart and order on WhatsApp.', keywords: ['black pepper', 'kali mirch', 'Kerala black pepper', 'buy black pepper online'], crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Black pepper' }], faq: pepperFaq, jsonld: () => productLd(shop[2], 'products/black-pepper/', 'Senvora whole black pepper (kali mirch), Kerala', 'Whole black peppercorns, sourced from Kerala, in 100 g to 1 kg pouches.', 'assets/packs/pepper-100g-v2.webp'), render: pepperMain });
   add({ path: 'products/tea-powder/', title: 'Tea Powder: Wholesale and Retail', description: 'Tea powder from Senvora Spices for wholesale and retail buyers, supplied alongside green cardamom from Idukki, Kerala. Request a quote.', crumbs: [{ name: 'Products', path: 'products/' }, { name: 'Tea powder' }], faq: teaFaq, jsonld: () => productLd(shop[1], 'products/tea-powder/', 'Senvora tea powder for daily chai', 'Premium tea powder for strong everyday chai, in 250 g to 1 kg pouches. Wholesale on request.', 'assets/packs/tea-250g.webp'), render: teaMain });

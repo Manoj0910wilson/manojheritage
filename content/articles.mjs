@@ -387,6 +387,7 @@ export const articles = [
       'Settle payment terms, delivery terms (FOB, CFR or CIF for export), packing and what happens if the lot does not match the sample.',
       '## Talk to Senvora Spices',
       'We supply whole green cardamom from Idukki to buyers in {link:india/|India} and the {link:markets/|Gulf}. Read our {link:journal/how-to-buy-green-cardamom-in-bulk-in-india/|bulk buying checklist}, then {link:request-a-sample/|request a sample}.',
+      'A reliable supplier shows the date on every rate. Ours are on {link:cardamom-price-today-in-idukki/|cardamom price today in Idukki} and the {link:products/green-cardamom-price-list/|price list}. More answers are in our {link:faq/|FAQ}.',
     ],
   },
   {
@@ -456,6 +457,7 @@ export const articles = [
       { q: 'When is the cardamom harvest in Kerala?', a: 'There is no single day. Pods are picked by hand in rounds over many months, with the main picking in the later part of the year. On our farm in Muthanmudi, Idukki, we pick from August to December in 5 rounds.' },
       { q: 'Why is cardamom picked in rounds?', a: 'Pods on one plant ripen at different times, so pickers return to the same plants again and again to cut each pod at the right stage.' },
       { q: 'How does the season affect what I can buy?', a: 'Availability and quality can vary through the season. If you need a particular size or steady supply, tell your supplier the quantity and timing early.' },
+      'Each picking reaches the auction ring within days. The result is on {link:cardamom-price-today-in-idukki/|cardamom price today in Idukki}.',
     ],
     body: [
       'Buyers often ask when the new crop arrives. In Idukki and the wider Kerala cardamom hills, harvesting is not a single day. Pods are picked by hand in rounds, roughly every few weeks, over many months, with the main picking falling in the later part of the year.',
@@ -595,6 +597,7 @@ export const articles = [
       { q: 'Which cardamom should I buy for chai and sweets?', a: 'Small green cardamom (elaichi). 7 mm is the everyday size, 8 mm suits gifting and premium use, and 6 mm or smaller suits grinding and blends.' },
       { q: 'How much does cardamom cost?', a: 'The price follows the daily Spices Board auction and then changes by grade and pack size. See our live grade-wise green cardamom prices.' },
       { q: 'Do you deliver across India?', a: 'Yes, we send by tracked courier across India, including Chennai, Bengaluru, Hyderabad, Delhi and North India. Payment is in advance and the delivery charge is confirmed on WhatsApp.' },
+      'Before you order, check the day\'s auction on {link:cardamom-price-today-in-idukki/|cardamom price today in Idukki}. Delivery and replacement terms are in {link:faq/|our FAQ}.',
     ],
     body: [
       'Quick answer: for the best aroma, buy whole green cardamom (elaichi) from a grower or packer in Kerala, pick the pod size that suits your use, and compare quotes for the same grade on the same day. Senvora Spices sells from our own farm in Idukki. See the live {link:products/|shop prices}.',
@@ -680,6 +683,7 @@ export const articles = [
       { q: 'Which size is best for chai and sweets?', a: '7 mm is the everyday choice: good colour and aroma at a lower price than 8 mm. 6 mm works well in masala blends and grinding.' },
       { q: 'Where can I see the live price for each size?', a: 'The Senvora Spices cardamom price today page lists retail and wholesale rates per kg for every size, refreshed daily.' },
       { q: 'Is the price per kg lower in bigger packs?', a: 'Yes. Larger packs and wholesale lots (25 kg and above) cost less per kg than 25 g to 500 g pouches, which carry more packing and handling per gram.' },
+      'For the latest auction average and the last ten sessions, see {link:cardamom-price-today-in-idukki/|cardamom price today in Idukki}.',
     ],
     body: [
       'Quick answer: green cardamom is priced per kg by pod size and quality. In general 8 mm (extra bold) costs the most, 7 mm (bold) is close to the day\'s auction average, and 6 mm and smaller cost less. Check the live rates on our {link:products/green-cardamom-price-list/|cardamom price today} page.',
@@ -915,6 +919,7 @@ export const articles = [
       { q: 'Does the cardamom price go up in December?', a: 'It can. Demand for sweets, baking and wedding cooking rises around Christmas, New Year and the wedding season, while the quantity at auction changes from week to week. Check the live rate before you buy.' },
       { q: 'When is the cardamom harvest in Idukki?', a: 'On our farm in Muthanmudi, Idukki, we pick from August to December in 5 rounds as the pods ripen. Timing differs from farm to farm and year to year.' },
       { q: 'Should I buy cardamom now or wait?', a: 'Nobody can time the market exactly. Buy what you need for the next few months, compare the same grade on the same day, and avoid stocking more than you can store well.' },
+      'You can follow the daily movement on {link:cardamom-price-today-in-idukki/|cardamom price today in Idukki}.',
     ],
     body: [
       'Quick answer: the green cardamom price is not fixed. It moves with the quantity that reaches the Spices Board auction and with how much buyers want, and demand tends to rise before Christmas, New Year and the wedding season. For today’s rate, see the {link:products/green-cardamom-price-list/|cardamom price today} page.',
@@ -942,6 +947,7 @@ export const articles = [
       { q: 'How do I find the price per kg from a 100 g pack?', a: 'Multiply the pack price by 10. A 100 g pack at a given price costs ten times that per kg.' },
       { q: 'Is a bigger pack always cheaper per kg?', a: 'Usually, because packing and handling are spread over more grams. But a bigger pack only saves money if you use it while it is still fresh.' },
       { q: 'Which pack size should a home cook buy?', a: 'For daily chai and cooking, 50 g to 100 g is enough for a month or two. For baking and festive cooking, 250 g to 500 g is common. Keep it airtight.' },
+      'To see how the daily auction affects shelf prices, read {link:cardamom-price-today-in-idukki/|cardamom price today in Idukki}.',
     ],
     body: [
       'Quick answer: to compare cardamom prices, convert every pack to a price per kg. Multiply a 100 g price by 10, a 250 g price by 4 and a 500 g price by 2. Then compare packs of the same size and grade.',
