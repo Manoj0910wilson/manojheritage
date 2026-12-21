@@ -217,6 +217,7 @@ export const articles = [
       'Demand rises around Diwali, Eid and the wedding season. If you buy regularly, agree quantities early with your supplier so stock is ready when you need it.',
       '## Buying direct from Idukki',
       'Senvora Spices supplies whole green cardamom from Idukki, Kerala to buyers across India. Read about {link:india/|buying cardamom in India} or our {link:india/bulk-cardamom-wholesale/|wholesale supply}, check the {link:products/green-cardamom/|green cardamom specification page}, and {link:request-a-sample/|request a sample} with your size, quantity and city.',
+      'For powder, masala or extracts, ask about the lower rejects grade too: {link:journal/broken-cardamom-pods-for-grinding-rejects-grade/|broken cardamom for grinding}.',
     ],
   },
   {
@@ -262,6 +263,8 @@ export const articles = [
       'In general, AGEB is the largest and most striking grade, AGB is a slightly smaller bold pod, and AGS and smaller grades follow. Each trader and market sets its own millimetre ranges, so never assume that one supplier’s AGB matches another’s. Ask for the size range in millimetres and a physical sample.',
       '## Bigger is not always better',
       'Larger pods look impressive and are often chosen for retail packs and gifting. Coffee, chai and masala blenders may prefer a smaller grade with excellent aroma and good uniformity, which can suit their use just as well. Choose the grade for your use, not for the name.',
+      '## Trade shorthand you may hear',
+      'Buyers and traders often write sizes in short forms. "8++" or "8+" usually means pods of 8 mm and above, "7.5 mm" means pods between 7 and 8 mm, and a "mixed lot" is an ungraded mix of sizes, for example 5 to 8 mm, sold at a lower rate. These are habits, not a legal standard, so the ranges differ between traders. Always ask for the exact size range and a photo of the pods beside a ruler. On our list, 8 mm Extra Bold covers 8 mm and above, 7 mm Bold covers 7 to 8 mm and 6 mm covers 6 to 7 mm. Broken and light pods are a separate lower grade, explained in {link:journal/broken-cardamom-pods-for-grinding-rejects-grade/|broken cardamom for grinding}.',
       '## What else to check besides grade',
       'Grade only describes size and general appearance. Also check colour, aroma, moisture, the share of broken or empty pods and cleanliness. Our {link:journal/how-to-buy-green-cardamom-in-bulk-in-india/|bulk buying checklist} covers these, and {link:journal/green-cardamom-sizes-explained/|this guide} explains size more broadly.',
       '## Ask Senvora Spices',
@@ -457,7 +460,6 @@ export const articles = [
       { q: 'When is the cardamom harvest in Kerala?', a: 'There is no single day. Pods are picked by hand in rounds over many months, with the main picking in the later part of the year. On our farm in Muthanmudi, Idukki, we pick from August to December in 5 rounds.' },
       { q: 'Why is cardamom picked in rounds?', a: 'Pods on one plant ripen at different times, so pickers return to the same plants again and again to cut each pod at the right stage.' },
       { q: 'How does the season affect what I can buy?', a: 'Availability and quality can vary through the season. If you need a particular size or steady supply, tell your supplier the quantity and timing early.' },
-      'Each picking reaches the auction ring within days. The result is on {link:cardamom-price-today-in-idukki/|cardamom price today in Idukki}.',
     ],
     body: [
       'Buyers often ask when the new crop arrives. In Idukki and the wider Kerala cardamom hills, harvesting is not a single day. Pods are picked by hand in rounds, roughly every few weeks, over many months, with the main picking falling in the later part of the year.',
@@ -473,6 +475,7 @@ export const articles = [
       'Ask your supplier about the age of the lot you are buying, how it was dried and how it has been stored. Our guide to {link:journal/how-to-store-green-cardamom-keep-aroma/|storing green cardamom} explains how aroma is kept.',
       '## Plan ahead with Senvora Spices',
       'We confirm current availability on enquiry. Read why {link:journal/why-idukki-cardamom-has-a-character-of-its-own/|Idukki cardamom is distinctive}, then {link:request-a-sample/|request a sample}.',
+      'Each picking reaches the auction ring within days. The result is on {link:cardamom-price-today-in-idukki/|cardamom price today in Idukki}.',
     ],
   },
   {
@@ -502,6 +505,7 @@ export const articles = [
       'Arabic coffee and chai makers usually prefer whole pods. Bakers and some blenders may prefer seeds or powder for convenience. Restaurants often keep pods and grind small amounts as required. Retail packers often buy whole pods and repack. If you are unsure, {link:request-a-sample/|ask for a sample} and compare.',
       '## Which is best for bulk buyers?',
       'Most importers and blenders start with whole pods because they are easier to grade, store and verify. Read our {link:green-cardamom-guide/|complete green cardamom guide} for more, or {link:request-a-sample/|send your requirements}.',
+      'If you grind your own powder, broken and light pods are a cheaper input. See {link:journal/broken-cardamom-pods-for-grinding-rejects-grade/|broken cardamom for grinding} for what to check.',
     ],
   },
   {
@@ -597,7 +601,6 @@ export const articles = [
       { q: 'Which cardamom should I buy for chai and sweets?', a: 'Small green cardamom (elaichi). 7 mm is the everyday size, 8 mm suits gifting and premium use, and 6 mm or smaller suits grinding and blends.' },
       { q: 'How much does cardamom cost?', a: 'The price follows the daily Spices Board auction and then changes by grade and pack size. See our live grade-wise green cardamom prices.' },
       { q: 'Do you deliver across India?', a: 'Yes, we send by tracked courier across India, including Chennai, Bengaluru, Hyderabad, Delhi and North India. Payment is in advance and the delivery charge is confirmed on WhatsApp.' },
-      'Before you order, check the day\'s auction on {link:cardamom-price-today-in-idukki/|cardamom price today in Idukki}. Delivery and replacement terms are in {link:faq/|our FAQ}.',
     ],
     body: [
       'Quick answer: for the best aroma, buy whole green cardamom (elaichi) from a grower or packer in Kerala, pick the pod size that suits your use, and compare quotes for the same grade on the same day. Senvora Spices sells from our own farm in Idukki. See the live {link:products/|shop prices}.',
@@ -611,6 +614,7 @@ export const articles = [
       'Choose a size and weight in our {link:products/|shop} and send the order on WhatsApp. For 25 kg and above, see {link:india/bulk-cardamom-wholesale/|bulk cardamom wholesale}. We deliver across India, including Chennai, Bengaluru, Hyderabad, Delhi and North India.',
       '## Storing it',
       'Keep it airtight, cool and dark. See {link:journal/how-to-store-green-cardamom-keep-aroma/|how to store green cardamom}.',
+      'Before you order, check the day\'s auction on {link:cardamom-price-today-in-idukki/|cardamom price today in Idukki}. Delivery and replacement terms are in {link:faq/|our FAQ}.',
     ],
   },
   {
@@ -683,7 +687,6 @@ export const articles = [
       { q: 'Which size is best for chai and sweets?', a: '7 mm is the everyday choice: good colour and aroma at a lower price than 8 mm. 6 mm works well in masala blends and grinding.' },
       { q: 'Where can I see the live price for each size?', a: 'The Senvora Spices cardamom price today page lists retail and wholesale rates per kg for every size, refreshed daily.' },
       { q: 'Is the price per kg lower in bigger packs?', a: 'Yes. Larger packs and wholesale lots (25 kg and above) cost less per kg than 25 g to 500 g pouches, which carry more packing and handling per gram.' },
-      'For the latest auction average and the last ten sessions, see {link:cardamom-price-today-in-idukki/|cardamom price today in Idukki}.',
     ],
     body: [
       'Quick answer: green cardamom is priced per kg by pod size and quality. In general 8 mm (extra bold) costs the most, 7 mm (bold) is close to the day\'s auction average, and 6 mm and smaller cost less. Check the live rates on our {link:products/green-cardamom-price-list/|cardamom price today} page.',
@@ -695,6 +698,7 @@ export const articles = [
       'The per-kg price of a 25 g pouch is higher than a 1 kg pack, and a 25 kg wholesale lot is cheaper again, because packing, labelling and handling are spread over fewer grams. See {link:products/|our retail packs} or {link:india/bulk-cardamom-wholesale/|bulk wholesale}.',
       '## How to choose',
       'Buy 8 mm when appearance and gifting matter, 7 mm for everyday cooking and 6 mm for blends. Compare quotes on the same day, because auction prices move daily. To judge quality yourself, use {link:journal/how-to-check-cardamom-quality-at-home/|how to check cardamom quality at home}.',
+      'For the latest auction average and the last ten sessions, see {link:cardamom-price-today-in-idukki/|cardamom price today in Idukki}.',
     ],
   },
   {
@@ -919,7 +923,6 @@ export const articles = [
       { q: 'Does the cardamom price go up in December?', a: 'It can. Demand for sweets, baking and wedding cooking rises around Christmas, New Year and the wedding season, while the quantity at auction changes from week to week. Check the live rate before you buy.' },
       { q: 'When is the cardamom harvest in Idukki?', a: 'On our farm in Muthanmudi, Idukki, we pick from August to December in 5 rounds as the pods ripen. Timing differs from farm to farm and year to year.' },
       { q: 'Should I buy cardamom now or wait?', a: 'Nobody can time the market exactly. Buy what you need for the next few months, compare the same grade on the same day, and avoid stocking more than you can store well.' },
-      'You can follow the daily movement on {link:cardamom-price-today-in-idukki/|cardamom price today in Idukki}.',
     ],
     body: [
       'Quick answer: the green cardamom price is not fixed. It moves with the quantity that reaches the Spices Board auction and with how much buyers want, and demand tends to rise before Christmas, New Year and the wedding season. For today’s rate, see the {link:products/green-cardamom-price-list/|cardamom price today} page.',
@@ -933,6 +936,7 @@ export const articles = [
       'Compare the same grade on the same day. Ask for a rate you can lock for a set quantity if you buy for a business. For home use, a smaller pack at today’s rate costs less than carrying a large stock that loses aroma, as explained in {link:journal/how-to-store-green-cardamom-keep-aroma/|how to store green cardamom}.',
       '## Today’s rate',
       'Senvora Spices lists retail and wholesale rates by grade on the {link:products/green-cardamom-price-list/|price list}, and you can order on WhatsApp at +91 89395 35151.',
+      'You can follow the daily movement on {link:cardamom-price-today-in-idukki/|cardamom price today in Idukki}.',
     ],
   },
   {
@@ -947,7 +951,6 @@ export const articles = [
       { q: 'How do I find the price per kg from a 100 g pack?', a: 'Multiply the pack price by 10. A 100 g pack at a given price costs ten times that per kg.' },
       { q: 'Is a bigger pack always cheaper per kg?', a: 'Usually, because packing and handling are spread over more grams. But a bigger pack only saves money if you use it while it is still fresh.' },
       { q: 'Which pack size should a home cook buy?', a: 'For daily chai and cooking, 50 g to 100 g is enough for a month or two. For baking and festive cooking, 250 g to 500 g is common. Keep it airtight.' },
-      'To see how the daily auction affects shelf prices, read {link:cardamom-price-today-in-idukki/|cardamom price today in Idukki}.',
     ],
     body: [
       'Quick answer: to compare cardamom prices, convert every pack to a price per kg. Multiply a 100 g price by 10, a 250 g price by 4 and a 500 g price by 2. Then compare packs of the same size and grade.',
@@ -961,6 +964,39 @@ export const articles = [
       'Whole cardamom keeps its aroma best when it is sealed and used within a few months. A pack you finish is better value than a bigger one that goes stale. See {link:journal/how-long-does-green-cardamom-last/|how long green cardamom lasts}.',
       '## See today’s pack prices',
       'Senvora Spices sells 25 g, 50 g, 100 g, 250 g, 500 g and 1 kg or larger packs. See the {link:products/|retail packs} for current prices and the {link:products/green-cardamom-price-list/|price list} for per-kg rates by grade.',
+      'To see how the daily auction affects shelf prices, read {link:cardamom-price-today-in-idukki/|cardamom price today in Idukki}.',
+    ],
+  },
+  {
+    slug: 'broken-cardamom-pods-for-grinding-rejects-grade',
+    tag: 'Quality',
+    meta: 'Buyer guide',
+    readTime: '4 min read',
+    title: 'Broken and rejected green cardamom: is it good for grinding?',
+    metaTitle: 'Broken Cardamom for Grinding: Rejects Grade',
+    summary: 'Quick answer: broken, split and light pods are sold as a cheaper rejects grade. They suit powder, masala and extracts if the aroma is strong.',
+    faq: [
+      { q: 'What is rejects grade green cardamom?', a: 'Rejects are the split, broken and light pods that are sorted out when green cardamom is graded by size. They are sold at a lower price than graded pods and are used for grinding, masala blends and extracts.' },
+      { q: 'Is broken cardamom as aromatic as whole pods?', a: 'It can be, because split pods still hold seeds, and the seeds carry the flavour. Light pods hold fewer seeds, so aroma per kilo can be lower. Judge a sample by smell, not by looks.' },
+      { q: 'Is broken cardamom cheaper than graded pods?', a: 'Yes, rejects are normally priced below the graded sizes. See the cardamom price list for the current rate by grade.' },
+      { q: 'What is the minimum order for rejects?', a: 'Our wholesale orders start from 25 kg. Message us on WhatsApp with the quantity, and we will quote and tell you how a sample can be arranged.' },
+    ],
+    body: [
+      'When green cardamom is sorted, the neat, even pods go into the sized grades such as 8 mm, 7 mm and 6 mm. What is left, the split, broken and light pods, is sold as a lower grade. Traders call it rejects, broken or lower grade. For buyers who grind the cardamom anyway, it can be a sensible way to lower the cost.',
+      '## What rejects means',
+      'The word sounds worse than it is. Rejects are pods that miss the size and shape of the graded lots, not pods that have gone bad. On our {link:products/green-cardamom-price-list/|price list} the Rejects line is described as split, broken and light pods, for powder, extracts and bulk processing.',
+      '## Is it good for grinding?',
+      'It can be. The flavour of cardamom comes from the seeds inside the pod, and a split pod still holds its seeds. A light pod, though, holds fewer seeds, so you may get less aroma from the same weight. That is why you should judge a lot by smelling it, not by how it looks. A good sample smells strong, sweet and fresh when you rub a pinch between your fingers.',
+      '## What to check before you buy',
+      'Smell first: the aroma should be sweet and fresh, with no musty or stale note. Look at the colour, because pale or faded pods suggest age. Ask about moisture, since damp pods spoil. Check for stalks, dust, stones and loose husk. Ask how much of the lot is loose seed and how much is husk, because that changes how much usable spice you get. Always buy against a sample, as in our guide to {link:journal/how-to-buy-green-cardamom-in-bulk-in-india/|buying green cardamom in bulk}.',
+      '## How it differs from graded pods',
+      'Graded pods give you a uniform size, which matters when you sell or show whole pods, for example for gifting, Arabic coffee or retail packs. Rejects give you irregular pieces at a lower price per kilo, which is fine when the pods are crushed or ground before use. The usual choice for a blender or a mill is to buy rejects for the ground part of the product and graded pods only where whole pods must be seen. See {link:journal/indian-cardamom-grades-agb-ageb-explained/|how the grades are named}.',
+      '## Storage and grinding',
+      'Keep broken pods sealed, cool and dry, and grind only what you need soon, because ground cardamom loses its aroma faster than whole pods. Our article on {link:journal/cardamom-pods-vs-seeds-vs-powder/|pods, seeds and powder} explains the difference, and {link:journal/how-to-store-green-cardamom-keep-aroma/|how to store green cardamom} covers the rest.',
+      '## Who it suits',
+      'Masala and tea-masala makers, mills that sell cardamom powder, bakeries that grind their own spice, and processors who make extracts. It is not the right choice for gift packs, retail pouches that show whole pods, or any use where a uniform look matters.',
+      '## Ask Senvora Spices',
+      'We can quote rejects grade on request. Wholesale starts from 25 kg, and for wholesale quantities we can arrange a sample so you can check the aroma yourself. Message us on WhatsApp at +91 89395 35151 with your quantity and city, or see our {link:india/bulk-cardamom-wholesale/|bulk cardamom page}.',
     ],
   },
 ];
