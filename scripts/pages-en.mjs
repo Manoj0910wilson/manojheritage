@@ -2,9 +2,12 @@ import { marketsAr } from '../content/markets-ar.mjs';
 import { guidePage } from '../content/guide.mjs';
 import { indiaPages, cityPages } from '../content/india.mjs';
 import { shop, priceUpdated } from '../content/shop.mjs';
+
+// When the latest auction is older than the update date (no new session published), say so instead of implying a fresh auction.
+const priceBasis = auctionLabel === updatedLabel ? `Updated ${priceUpdated}, following the daily Spices Board of India cardamom auction.` : `Checked ${priceUpdated}. Based on the latest Spices Board of India cardamom auction (${auctionLabel}).`;
 import { festiveOn } from '../content/festive.mjs';
 import { festiveHome } from './festive.mjs';
-import { grades, retailPerKg, wholesalePerKg, settings, updatedLabel, auctionHistory } from '../content/pricing.mjs';
+import { grades, retailPerKg, wholesalePerKg, settings, updatedLabel, auctionLabel, auctionHistory } from '../content/pricing.mjs';
 import {
   site, articles, markets, href, inline, plainText, esc, pageHero, ctaBand, faqList, stepsList, specTable,
   articleBody, enquiryForm, contactDetails, breadcrumbs, organizationLd, websiteLd, breadcrumbLd, faqLd,
@@ -474,7 +477,7 @@ function priceListMain(ctx) {
   <section class="inner-hero compact">
     ${breadcrumbs(ctx, [{ name: 'Products', path: 'products/' }, { name: 'Price list' }])}
     <h1 class="page-title">Cardamom price <em>today.</em></h1>
-    <p class="page-lede">Today’s green cardamom (elaichi, also written elachi) rate per kg, by size and grade, from Idukki, Kerala. Updated ${priceUpdated}, following the daily Spices Board of India cardamom auction.</p>
+    <p class="page-lede">Today’s green cardamom (elaichi, also written elachi) rate per kg, by size and grade, from Idukki, Kerala. ${priceBasis}</p>
   </section>
   <div class="content-wrap">
     <p class="quick-answer"><strong>Quick answer, ${priceUpdated}:</strong> green cardamom (elaichi) from Idukki is ${q8.retail} for 8 mm Extra Bold, ${q7.retail} for 7 mm Bold and ${q6.retail} for 6 mm in a 1 kg retail pack. Wholesale from ${settings.wholesaleMinKg} kg is ${q8.wh} (8 mm), ${q7.wh} (7 mm) and ${q6.wh} (6 mm). Prices follow the Spices Board auction and change often, so confirm on WhatsApp before you pay.</p>
@@ -606,7 +609,7 @@ function productsIndexMain(ctx) {
   </section>
   <div class="content-wrap">
     <div class="shop-grid">${shop.map((p) => orderPanel(ctx, p)).join('')}</div>
-    <p class="price-updated">Prices updated ${priceUpdated}. They follow the daily Spices Board of India cardamom auction.</p>
+    <p class="price-updated">${priceBasis}</p>
     <section class="how-order" aria-label="How ordering works">
       <h2 class="h2-small">How ordering works</h2>
       <ol class="how-steps">
@@ -651,7 +654,7 @@ function productSpecPage(ctx, prod, { crumb, rows, faq, links }) {
         ${specTable(rows)}
       </aside>
     </div>
-    <p class="price-updated">${prod.id === 'black-pepper' ? 'Prices follow the public market rate and can change.' : `Prices updated ${priceUpdated}.`}</p>
+    <p class="price-updated">${prod.id === 'black-pepper' ? 'Prices follow the public market rate and can change.' : (prod.id === 'green-cardamom' ? priceBasis : `Prices updated ${priceUpdated}.`)}</p>
     <p class="shop-more">${links}</p>
     <section>
       <h2 class="h2-small">Frequently asked questions</h2>
