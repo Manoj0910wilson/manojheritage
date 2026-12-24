@@ -284,7 +284,7 @@ Size
 8 mm · 8 mm and above7 mm · 7 to 8 mm6 mm · 6 to 7 mm5 mm · 4 to 5 mmRejects · split, broken and light pods
 
 Weight
-25 g · ₹11950 g · ₹189100 g · ₹339250 g · ₹849500 g · ₹1,5991 kg · ₹3,0692 kg · ₹6,0793 kg · ₹9,1194 kg · ₹11,9995 kg · ₹14,9996 kg · ₹17,7597 kg · ₹20,7198 kg · ₹23,3599 kg · ₹26,27910 kg · ₹29,199
+25 g · ₹11950 g · ₹189100 g · ₹339250 g · ₹839500 g · ₹1,5991 kg · ₹3,0692 kg · ₹6,0593 kg · ₹9,0894 kg · ₹11,9595 kg · ₹14,9496 kg · ₹17,6997 kg · ₹20,6498 kg · ₹23,2799 kg · ₹26,18910 kg · ₹29,099
 
 Quantity
 1
@@ -305,7 +305,7 @@ Retail packs25 g to 10 kg
 Wholesale25 kg and above, see price list
 SamplesAvailable on request
 
-Checked 24 December 2026. Based on the latest Spices Board of India cardamom auction (23 December 2026).
+Updated 24 December 2026, following the daily Spices Board of India cardamom auction.
 
 Grade-wise price list · buyer’s guide · grades · storage · bulk and wholesale
 
@@ -364,9 +364,9 @@ Source: https://senvoraspices.com/products/green-cardamom-price-list/
 
 # Cardamom price today.
 
-Today’s green cardamom (elaichi, also written elachi) rate per kg, by size and grade, from Idukki, Kerala. Checked 24 December 2026. Based on the latest Spices Board of India cardamom auction (23 December 2026).
+Today’s green cardamom (elaichi, also written elachi) rate per kg, by size and grade, from Idukki, Kerala. Updated 24 December 2026, following the daily Spices Board of India cardamom auction.
 
-Quick answer, 24 December 2026: green cardamom (elaichi) from Idukki is ₹4,399 / kg for 8 mm Extra Bold, ₹3,069 / kg for 7 mm Bold and ₹2,579 / kg for 6 mm in a 1 kg retail pack. Wholesale from 25 kg is ₹4,130 / kg (8 mm), ₹2,670 / kg (7 mm) and ₹2,250 / kg (6 mm). Prices follow the Spices Board auction and change often, so confirm on WhatsApp before you pay.
+Quick answer, 24 December 2026: green cardamom (elaichi) from Idukki is ₹4,399 / kg for 8 mm Extra Bold, ₹3,069 / kg for 7 mm Bold and ₹2,579 / kg for 6 mm in a 1 kg retail pack. Wholesale from 25 kg is ₹4,130 / kg (8 mm), ₹2,670 / kg (7 mm) and ₹2,240 / kg (6 mm). Prices follow the Spices Board auction and change often, so confirm on WhatsApp before you pay.
 
 Size and grade | Best for | Retail (1 kg pack) | Wholesale (25 kg and above) | Quote |
 
@@ -385,13 +385,13 @@ Quote ↗ |
 6 mm Standard6 to 7 mm |
 Masala blends, bulk processing |
 ₹2,579 / kg |
-₹2,250 / kg |
+₹2,240 / kg |
 Quote ↗ |
 
 5 mm Small pods4 to 5 mm |
 Spice mixes, grinding, tea masala |
-₹2,369 / kg |
-₹2,060 / kg |
+₹2,359 / kg |
+₹2,050 / kg |
 Quote ↗ |
 
 Rejects Broken piecessplit, broken and light pods |
@@ -454,12 +454,13 @@ Source: https://senvoraspices.com/cardamom-price-today-in-idukki/
 
 The latest Spices Board auction rate for green cardamom (elaichi, also written elachi) in Idukki, Kerala, with the last ten sessions and our farm rate by size. Updated 24 December 2026.
 
-Quick answer: On 23 Dec 2026 the Spices Board small cardamom auction averaged ₹2,671 per kg, and the highest lot sold for ₹3,142 per kg. The average is 0.6% lower than the previous session on 22 Dec 2026, and 2.1% above the average of the 7 sessions before it. That is the wholesale market rate. Pods graded by size and packed for sale cost more, as the table further down shows.
+Quick answer: On 24 Dec 2026 the Spices Board small cardamom auction averaged ₹2,640 per kg, and the highest lot sold for ₹3,073 per kg. The average is 1.2% lower than the previous session on 23 Dec 2026, and 0.7% above the average of the 7 sessions before it. That is the wholesale market rate. Pods graded by size and packed for sale cost more, as the table further down shows.
 
 ## Idukki auction results, last ten sessions
 
 Auction date | Average price | Highest lot |
 
+24 Dec 2026 | ₹2,640 / kg | ₹3,073 / kg |
 23 Dec 2026 | ₹2,671 / kg | ₹3,142 / kg |
 22 Dec 2026 | ₹2,687 / kg | ₹3,702 / kg |
 17 Dec 2026 | ₹2,662 / kg | ₹3,153 / kg |
@@ -469,7 +470,6 @@ Auction date | Average price | Highest lot |
 12 Dec 2026 | ₹2,626 / kg | ₹3,115 / kg |
 11 Dec 2026 | ₹2,631 / kg | ₹3,313 / kg |
 10 Dec 2026 | ₹2,709 / kg | ₹3,519 / kg |
-9 Dec 2026 | ₹2,684 / kg | ₹3,104 / kg |
 
 Source: Spices Board of India, small cardamom auction (Puttady, Idukki and Bodinayakanur, Theni). Prices are per kg and change with each session. Auctions are not held every day.
 
@@ -479,8 +479,8 @@ Size and grade | Retail (1 kg pack) | Wholesale (25 kg and above) |
 
 8 mm Extra Bold (AGEB)8 mm and above | ₹4,399 / kg | ₹4,130 / kg |
 7 mm Bold (AGB / AGS)7 to 8 mm | ₹3,069 / kg | ₹2,670 / kg |
-6 mm Standard6 to 7 mm | ₹2,579 / kg | ₹2,250 / kg |
-5 mm Small pods4 to 5 mm | ₹2,369 / kg | ₹2,060 / kg |
+6 mm Standard6 to 7 mm | ₹2,579 / kg | ₹2,240 / kg |
+5 mm Small pods4 to 5 mm | ₹2,359 / kg | ₹2,050 / kg |
 Rejects Broken piecessplit, broken and light pods | ₹1,689 / kg | ₹1,470 / kg |
 
 Full price list ↗ Ask for a quote on WhatsApp ↗
@@ -493,11 +493,11 @@ The average is the weighted price of everything sold in a session, and the highe
 
 What is the cardamom price today in Idukki?
 
-On 23 Dec 2026 the Spices Board small cardamom auction averaged ₹2,671 per kg, and the highest lot sold for ₹3,142 per kg. Graded retail pods cost more than the auction average. See the table below for our rate by size.
+On 24 Dec 2026 the Spices Board small cardamom auction averaged ₹2,640 per kg, and the highest lot sold for ₹3,073 per kg. Graded retail pods cost more than the auction average. See the table below for our rate by size.
 
 Is the cardamom price going up or down?
 
-The average is 0.6% lower than the previous session on 22 Dec 2026, and 2.1% above the average of the 7 sessions before it. Auction rates move from session to session with supply and demand, so look at several sessions together, not one day.
+The average is 1.2% lower than the previous session on 23 Dec 2026, and 0.7% above the average of the 7 sessions before it. Auction rates move from session to session with supply and demand, so look at several sessions together, not one day.
 
 Why does the cardamom price fall?
 
